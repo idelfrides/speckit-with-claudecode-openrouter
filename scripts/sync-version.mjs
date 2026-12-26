@@ -46,27 +46,27 @@ function formatVersion(version) {
 }
 
 function updateAppVersion(jsText, versionFull) {
+  // Verifica primeiro se a constante existe (evita falso erro de idempotência).
+  if (!/const APP_VERSION = 'v\d+\.\d+\.\d+';/.test(jsText)) {
+    throw new Error('Não foi possível encontrar a constante APP_VERSION no js/app.js');
+  }
   // Substitui: const APP_VERSION = 'v1.1.0';  ->  const APP_VERSION = 'v1.2.0';
-  const newJsText = jsText.replace(
+  return jsText.replace(
     /const APP_VERSION = 'v\d+\.\d+\.\d+';/,
     `const APP_VERSION = '${versionFull}';`
   );
-  if (newJsText === jsText) {
-    throw new Error('Não foi possível encontrar a constante APP_VERSION no js/app.js');
-  }
-  return newJsText;
 }
 
 function updateCacheBust(htmlText, versionNoV) {
+  // Verifica primeiro se a tag existe (evita falso erro de idempotência).
+  if (!/<script src="js\/app\.js\?v=[^"]*">/.test(htmlText)) {
+    throw new Error('Não foi possível encontrar a tag <script src="js/app.js..."> no HTML');
+  }
   // Substitui: <script src="js/app.js?v=11">  ->  <script src="js/app.js?v=1.2.0">
-  const newHtmlText = htmlText.replace(
+  return htmlText.replace(
     /<script src="js\/app\.js\?v=[^"]*">/,
     `<script src="js/app.js?v=${versionNoV}">`
   );
-  if (newHtmlText === htmlText) {
-    throw new Error('Não foi possível encontrar a tag <script src="js/app.js..."> no HTML');
-  }
-  return newHtmlText;
 }
 
 function main() {
