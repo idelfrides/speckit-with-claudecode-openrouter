@@ -1,0 +1,86 @@
+# Backlog & Melhorias — Release v1.2.0
+
+**Branch**: `feature/melhorias_v2`
+**Data**: 2026-12-25
+**Status**: Planejado — backlog de melhorias e documentação para a Release v1.2.0 do portal Spec Kit + Claude Code + OpenRouter Guide, após a conclusão da v1.1.0 na branch `feature/melhorias_v2`.
+**Contexto**: Este documento registra inicialmente os itens planejados para a Release v1.2.0. Nenhum arquivo de código (`index.html`, `css/`, `js/` nem artefatos da v1.1.0) é alterado por este documento; ele serve apenas como registro de backlog para implementação posterior.
+
+---
+
+## Convenções adotadas
+
+- **Ordem LIFO (Last In, First Out):** os itens mais recentes ficam sempre no topo do arquivo.
+- **Numeração contínua:** continuação da Release v1.1.0 (`FEAT-14` → `FEAT-15`+).
+- **Flag de execução obrigatória:** cada item informa `Execução: [Manual | Automático]`.
+
+---
+
+### FEAT-19 — Mecanismo de controle e apresentação da release atual (`{vx.y.z}`) no portal | Status: `[PLANEJADO]` | Execução: `Automático`
+
+- **Status:** `[PLANEJADO]`
+- **Execução:** `Automático`
+- **Contexto / Problema Observado:** O portal não exibe de forma centralizada a release vigente (`{vx.y.z}`), dificultando que visitantes e o autor identifiquem a versão atual do portal.
+- **Especificação da Solução:** Implementar uma fonte única de controle da versão e apresentá-la no portal no formato `{vx.y.z}`.
+- **Critérios de Aceitação:**
+  - Release atual exibida no portal no formato `{vx.y.z}`;
+  - Versão controlada a partir de um ponto único (single source of truth).
+
+### FEAT-18 — Adicionar nome do portal no topo do rodapé e link "Autor" para `autor.html` no `index.html` | Status: `[PLANEJADO]` | Execução: `Automático`
+
+- **Status:** `[PLANEJADO]`
+- **Execução:** `Automático`
+- **Contexto / Problema Observado:** O `<footer>` do `index.html` não exibe o nome do portal nem um link para a página dedicada do autor (`autor.html`).
+- **Especificação da Solução:** Incluir o nome do portal no topo do rodapé de `index.html` e adicionar um link "Autor" apontando para `autor.html`.
+- **Critérios de Aceitação:**
+  - Nome do portal visível no topo do `<footer>` de `index.html`;
+  - Link "Autor" presente no rodapé e navegando para `autor.html`.
+
+### FEAT-17 — Adicionar processo detalhado de criação de conta gratuita e API Key no OpenRouter na seção P2 | Status: `[PLANEJADO]` | Execução: `Automático`
+
+- **Status:** `[PLANEJADO]`
+- **Execução:** `Automático`
+- **Contexto / Problema Observado:** A seção P2 (OpenRouter Brasil 2026) ainda não traz um processo detalhado de criação de conta gratuita e geração de API Key no OpenRouter.
+- **Especificação da Solução:** Acrescentar à seção P2 um passo a passo detalhado para criar uma conta gratuita no OpenRouter e gerar a API Key.
+- **Critérios de Aceitação:**
+  - Seção P2 contém processo detalhado de criação de conta gratuita no OpenRouter;
+  - Processo inclui geração da API Key;
+  - Conteúdo em Português do Brasil (pt-BR) e com link oficial do OpenRouter.
+
+### FEAT-16 — Controle automático e rotação de API Key do OpenRouter (3 contas) | Status: `[PLANEJADO]` | Execução: `Automático`
+
+- **Status:** `[PLANEJADO]`
+- **Execução:** `Automático`
+- **Contexto / Problema Observado:** O portal não possui mecanismo automático de controle nem rotação entre múltiplas contas (API Keys) do OpenRouter.
+- **Especificação da Solução:** Implementar controle automático e rotação de API Key do OpenRouter entre 3 contas.
+- **Critérios de Aceitação:**
+  - Rotação automática entre 3 API Keys do OpenRouter implementada;
+  - Mecanismo de controle de chave ativa funcionando sem intervenção manual.
+
+### FEAT-15 — Aplicar mecanismos para obter métricas do portal (GA4 / Search Console) | Status: `[CONCLUÍDO]` | Execução: `Automático`
+
+- **Status:** `[CONCLUÍDO]`
+- **Execução:** `Automático`
+- **Contexto / Problema Observado:** O portal não coleta métricas de tráfego nem de desempenho de busca, pois não está integrado ao Google Analytics 4 (GA4) nem ao Google Search Console.
+- **Especificação da Solução:** Aplicar mecanismos de coleta de métricas do portal via GA4 e Search Console.
+- **Critérios de Aceitação:**
+  - Integração com Google Analytics 4 (GA4) para métricas de tráfego;
+  - Integração com Google Search Console para métricas de busca;
+  - Query strings de cache-busting (`?v=`) incrementadas em `index.html` ao alterar qualquer arquivo em `css/*` ou `js/*`.
+
+### DOCS-01 — Criação e consolidação do novo workflow Git em `docs/GIT_DEV_WORKFLOW.md` e referência no `WORKFLOW.md` | Status: `[CONCLUÍDO na branch feature/melhorias_v2]` | Execução: `Manual`
+
+- **Status:** `[CONCLUÍDO na branch feature/melhorias_v2]`
+- **Execução:** `Manual`
+- **Contexto:** Novo workflow Git criado e consolidado em `docs/GIT_DEV_WORKFLOW.md`, com referência no `WORKFLOW.md`, na branch `feature/melhorias_v2`.
+- **Especificação da Solução:** Documentação já consolidada; não há implementação pendente neste item.
+- **Critérios de Aceitação:**
+  - `docs/GIT_DEV_WORKFLOW.md` existente e consolidado na branch `feature/melhorias_v2`;
+  - Referência ao workflow presente no `WORKFLOW.md`.
+
+---
+
+## Observações
+
+- Este documento é um **backlog formal** para a Release v1.2.0. Os itens FEAT-15 a FEAT-19 estão com status **[PLANEJADO]** e aguardam definição de cronograma pelo autor; o item DOCS-01 está **[CONCLUÍDO na branch feature/melhorias_v2]**.
+- Nenhum arquivo da Release v1.1.0 foi alterado por este documento; `specs/001-spec-drive-portal/ISSUES_RELEASE_v110.md` foi mantido 100% intacto.
+- Após revisão deste backlog, as melhorias planejadas poderão ser implementadas incrementalmente, respeitando a constituição e o design system do projeto.
