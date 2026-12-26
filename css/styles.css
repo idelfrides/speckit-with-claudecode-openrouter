@@ -554,6 +554,7 @@ p {
   transition: var(--transition);
   padding: 0;
   position: relative;
+  overflow: visible;
   flex-shrink: 0;
 }
 
@@ -605,16 +606,16 @@ p {
   stroke: var(--bg-canvas);
 }
 
-/* Tooltip animado via pseudo-elemento ::after (attr data-tooltip) */
+/* Tooltip animado via pseudo-elemento ::after (attr data-tooltip) — posicionado ACIMA do ícone */
 .copy-btn[data-tooltip]::after {
   content: attr(data-tooltip);
   position: absolute;
-  top: calc(100% + 8px);
+  bottom: calc(100% + 8px);
   left: 50%;
-  transform: translateX(-50%) translateY(8px);
-  background: var(--bg-surface);
+  transform: translateX(-50%) translateY(6px);
+  background: linear-gradient(135deg, rgba(5, 8, 17, 0.92), rgba(5, 8, 17, 0.85));
   color: var(--text-primary);
-  border: 1px solid var(--accent-primary);
+  border: 1px solid rgba(0, 240, 255, 0.35);
   border-radius: var(--radius-tag);
   padding: 0.25rem 0.6rem;
   font-size: 0.7rem;
@@ -624,7 +625,25 @@ p {
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.22s ease, transform 0.22s ease;
-  z-index: var(--z-modal);
+  z-index: 2100;
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.25);
+}
+
+/* Seta indicadora voltada para baixo (fica entre o botão e o tooltip) */
+.copy-btn[data-tooltip]::before {
+  content: "";
+  position: absolute;
+  bottom: calc(100% + 2px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 6px solid rgba(0, 240, 255, 0.35);
+  opacity: 0;
+  transition: opacity 0.22s ease;
+  z-index: 2100;
 }
 
 .copy-btn[data-tooltip]:hover::after,
@@ -633,11 +652,20 @@ p {
   transform: translateX(-50%) translateY(0);
 }
 
+.copy-btn[data-tooltip]:hover::before,
+.copy-btn[data-tooltip]:focus-visible::before {
+  opacity: 1;
+}
+
 .copy-btn.copied[data-tooltip]::after {
   content: "Copiado!";
   color: var(--accent-secondary);
   border-color: var(--accent-secondary);
   box-shadow: 0 0 12px var(--shadow-glow-accent);
+}
+
+.copy-btn.copied[data-tooltip]::before {
+  border-top-color: var(--accent-secondary);
 }
 
 /* ---------- Posicionamento dos botões de cópia ---------- */

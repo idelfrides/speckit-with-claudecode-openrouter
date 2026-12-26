@@ -15,6 +15,20 @@
 
 ---
 
+### FEAT-20 — Corrigir tooltip de hover dos ícones "Copiar comando" (eliminar duplicidade e posicionar acima) | Status: `[CONCLUÍDO na branch feature/melhorias_v2]` | Execução: `Automático`
+
+- **Status:** `[CONCLUÍDO na branch feature/melhorias_v2]`
+- **Execução:** `Automático`
+- **Contexto / Problema Observado:** Os botões/ícones de "Copiar comando" exibiam o atributo `title="..."` nativo, que gera um segundo balão de tooltip padrão do navegador (sistema) abaixo do ícone, duplicando o tooltip estilizado já existente via CSS (`::after` com `data-tooltip`). Isso causava redundância visual e posicionamento incorreto.
+- **Especificação da Solução:** Remover o atributo `title="..."` de todos os botões `.copy-btn` (preservando `aria-label` para acessibilidade e `data-tooltip` para o tooltip estilizado). Reestilizar o tooltip via pseudo-elemento `::after` (e `::before` para a seta) posicionado **acima** do ícone (`bottom: calc(100% + 8px)`, `left: 50%`, `transform: translateX(-50%)`), com pequeno triângulo indicador voltado para baixo, `white-space: nowrap`, `pointer-events: none`, fundo escuro translúcido/glassmórfico, borda fina ciano (`rgba(0, 240, 255, 0.35)`), texto legível e transição suave no hover/focus-visible. Garantir `z-index` adequado (`2100`) e `overflow: visible` no `.copy-btn` para evitar cortes por containers com `overflow: hidden`. O feedback de cópia ("Copiado!") continua funcionando normalmente via `mostrarFeedbackCopia()`.
+- **Critérios de Aceitação:**
+  - Nenhum ícone de copiar comando possui atributo `title` nativo (zero tooltip duplicado do navegador);
+  - Apenas o tooltip estilizado no tema *Cyber Dark Electric Neon* aparece, sempre acima do ícone, sem cortes em desktop (`1440px+`) nem mobile (`360px`);
+  - Acessibilidade (`aria-label="Copiar comando"` / `"Copiar configuração"`) mantida;
+  - Ação de copiar + feedback visual ("Copiado!") continuam funcionando normalmente;
+  - `cache-busting` (`?v=`) do CSS incrementado em `index.html` e `autor.html`;
+  - Sem alterações em outras classes CSS, HTML, JS, Google Analytics ou layout da FEAT-18.
+
 ### FEAT-19 — Mecanismo de controle e apresentação da release atual (`{vx.y.z}`) no portal | Status: `[CONCLUÍDO na branch feature/melhorias_v2]` | Execução: `Automático`
 
 - **Status:** `[CONCLUÍDO na branch feature/melhorias_v2]`
@@ -96,6 +110,6 @@
 
 ## Observações
 
-- Este documento é um **backlog formal** para a Release v1.2.0. Os itens FEAT-15, FEAT-17, FEAT-18 e FEAT-19 estão concluídos (**[CONCLUÍDO na branch feature/melhorias_v2]**); o item FEAT-16 está com status **[PLANEJADO]** e aguarda definição de cronograma pelo autor; o item DOCS-01 está **[CONCLUÍDO na branch feature/melhorias_v2]**.
+- Este documento é um **backlog formal** para a Release v1.2.0. Os itens FEAT-15, FEAT-17, FEAT-18, FEAT-19 e FEAT-20 estão concluídos (**[CONCLUÍDO na branch feature/melhorias_v2]**); o item FEAT-16 está com status **[PLANEJADO]** e aguarda definição de cronograma pelo autor; o item DOCS-01 está **[CONCLUÍDO na branch feature/melhorias_v2]**.
 - Nenhum arquivo da Release v1.1.0 foi alterado por este documento; `specs/001-spec-drive-portal/ISSUES_RELEASE_v110.md` foi mantido 100% intacto.
 - Após revisão deste backlog, as melhorias planejadas poderão ser implementadas incrementalmente, respeitando a constituição e o design system do projeto.
