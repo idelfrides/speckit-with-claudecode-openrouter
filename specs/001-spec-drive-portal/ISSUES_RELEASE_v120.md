@@ -15,6 +15,31 @@
 
 ---
 
+### FEAT-16 — Proxy local de rotação e failover de API Key do OpenRouter (3 contas) | Status: `[CONCLUÍDO na branch feature/melhorias_v2]` | Execução: `Automático`
+
+- **Status:** `[CONCLUÍDO na branch feature/melhorias_v2]`
+- **Execução:** `Automático`
+- **Contexto / Problema Observado:** O portal não possui mecanismo automático de controle nem rotação entre múltiplas contas (API Keys) do OpenRouter, dificultando o uso contínuo de modelos gratuitos (`:free`) quando uma chave atinge o limite diário ou expira.
+- **Especificação da Solução:** Criar proxy local em Python (FastAPI + httpx) em `tools/openrouter-proxy/main.py` com:
+  - `KeyManager` que carrega até 3 API Keys (`OPENROUTER_API_KEYS` ou `OPENROUTER_API_KEY_1..N`), mantém estado em memória (`active`, `cooldown`, `disabled`) e faz rotação automática:
+    - `401`/`403` → marca como `disabled` e tenta a próxima;
+    - `402` → marca como `disabled` (sem créditos) e tenta a próxima;
+    - `429` → coloca em `cooldown` respeitando `Retry-After` (fallback `COOLDOWN_SECONDS`) e tenta a próxima;
+    - `5xx`/timeout/erro de conexão → failover temporário para a próxima chave na mesma requisição.
+  - Quando todas falham, retorna HTTP `503` com resumo do motivo de cada chave.
+  - Rota catch-all (`/{path:path}`) suportando `GET`, `POST`, `OPTIONS`, etc., repassando query params, body e headers (substituindo `Authorization: Bearer <chave_ativa>` e removendo headers hop-by-hop).
+  - Suporte a streaming (`stream: true` / `text/event-stream`) com `StreamingResponse` + `httpx`, verificando o status HTTP antes de iniciar o stream para failover transparente em `401`/`402`/`403`/`429`/`5xx`.
+  - Endpoint `GET /health` com status geral e lista de chaves (apenas rótulo e sufixo mascarado).
+  - Endpoint `POST /admin/reset` para reativar chaves `disabled`.
+  - Dependências mínimas e fixadas (`fastapi`, `uvicorn[standard]`, `httpx`, `python-dotenv`).
+  - `.env.example` versionado sem segredos; `.env`, `.venv/` e `__pycache__/` protegidos pelo `.gitignore`.
+- **Critérios de Aceitação:**
+  - Rotação correta para `401`/`403`/`402` (`disabled`), `429` (`cooldown` com `Retry-After`) e `5xx`/timeout (failover);
+  - Streaming SSE preservado e status HTTP checado antes de abrir o stream;
+  - Nenhuma chave exposta em logs ou no `/health` (sempre mascarada);
+  - `.gitignore` protege `.env` e `.venv/` e nenhum arquivo do portal estático foi modificado;
+  - `scripts/sync-version.mjs`, `js/app.js`, `js/data.js`, `index.html`, `autor.html`, `css/` não foram alterados.
+
 ### FEAT-22 — Sincronização automática de APP_VERSION via hook pre-commit no Release Flow | Status: `[CONCLUÍDO na branch feature/melhorias_v2]` | Execução: `Automático`
 
 - **Status:** `[CONCLUÍDO na branch feature/melhorias_v2]`
@@ -153,6 +178,6 @@
 
 ## Observações
 
-- Este documento é um **backlog formal** para a Release v1.2.0. Os itens FEAT-15, FEAT-17, FEAT-18, FEAT-19, FEAT-20, FEAT-21, FEAT-22 e BUG-04 estão concluídos (**[CONCLUÍDO na branch feature/melhorias_v2]**); o item FEAT-16 está com status **[PLANEJADO]** e aguarda definição de cronograma pelo autor; o item DOCS-01 está **[CONCLUÍDO na branch feature/melhorias_v2]**.
+- Este documento é um **backlog formal** para a Release v1.2.0. Os itens FEAT-15, FEAT-16, FEAT-17, FEAT-18, FEAT-19, FEAT-20, FEAT-21, FEAT-22 e BUG-04 estão concluídos (**[CONCLUÍDO na branch feature/melhorias_v2]**); o item DOCS-01 está **[CONCLUÍDO na branch feature/melhorias_v2]**.
 - Nenhum arquivo da Release v1.1.0 foi alterado por este documento; `specs/001-spec-drive-portal/ISSUES_RELEASE_v110.md` foi mantido 100% intacto.
 - Após revisão deste backlog, as melhorias planejadas poderão ser implementadas incrementalmente, respeitando a constituição e o design system do projeto.
