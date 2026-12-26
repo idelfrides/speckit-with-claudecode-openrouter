@@ -15,15 +15,20 @@
 
 ---
 
-### FEAT-19 — Mecanismo de controle e apresentação da release atual (`{vx.y.z}`) no portal | Status: `[PLANEJADO]` | Execução: `Automático`
+### FEAT-19 — Mecanismo de controle e apresentação da release atual (`{vx.y.z}`) no portal | Status: `[CONCLUÍDO na branch feature/melhorias_v2]` | Execução: `Automático`
 
-- **Status:** `[PLANEJADO]`
+- **Status:** `[CONCLUÍDO na branch feature/melhorias_v2]`
 - **Execução:** `Automático`
 - **Contexto / Problema Observado:** O portal não exibe de forma centralizada a release vigente (`{vx.y.z}`), dificultando que visitantes e o autor identifiquem a versão atual do portal.
-- **Especificação da Solução:** Implementar uma fonte única de controle da versão e apresentá-la no portal no formato `{vx.y.z}`.
+- **Especificação da Solução:** Criar uma fonte única de versão (`const APP_VERSION = 'v1.1.0'` + `RELEASES_URL` para as Releases do GitHub) em `js/app.js` e popular dinamicamente todos os elementos com o atributo `data-app-version` (preenchendo o texto com `APP_VERSION` e, se for tag `<a>`, garantindo `href = RELEASES_URL`, `target="_blank"` e `rel="noopener noreferrer"`). A função roda em `DOMContentLoaded` via `init()` tanto em `index.html` quanto em `autor.html`. Apresentação híbrida (Opção C): navbar com badge minimalista clicável (`v1.1.0`) ao lado do nome do portal no topo esquerdo, e rodapé com a mesma versão clicável de forma discreta abaixo do nome do portal da FEAT-18. Estilização via classes isoladas `.version-badge`, `.version-badge--nav` e `.version-badge--footer` no tema *Cyber Dark Electric Neon*, com cor esmeralda/neon green (`#34D399`), tipografia monoespaçada, formato pílula e fundo glassmórfico suave, diferenciando-se sutilmente do ciano principal (`#00F0FF`).
 - **Critérios de Aceitação:**
-  - Release atual exibida no portal no formato `{vx.y.z}`;
-  - Versão controlada a partir de um ponto único (single source of truth).
+  - Constante única `APP_VERSION = 'v1.1.0'` em `js/app.js` (futuras releases alteram apenas 1 linha);
+  - Todos os elementos `[data-app-version]` preenchidos dinamicamente com `v1.1.0` em `index.html` e `autor.html`;
+  - Badge clicável `v1.1.0` ao lado da logo na navbar de ambas as páginas, linkando para as Releases do GitHub;
+  - Versão exibida no rodapé de ambas as páginas, abaixo do nome do portal (FEAT-18), também clicável para as Releases do GitHub;
+  - Badge com estilo diferenciado (esmeralda monoespaçada em pílula, `#34D399`), sem alterar classes CSS existentes;
+  - Sem regressão visual no mobile (`360px`) nem desktop (`1440px+`) na navbar, seções P1/P2 ou rodapé da FEAT-18;
+  - Sem toque na FEAT-18.
 
 ### FEAT-18 — Adicionar nome do portal no topo do rodapé e link "Autor" para `autor.html` no `index.html` | Status: `[CONCLUÍDO na branch feature/melhorias_v2]` | Execução: `Automático`
 
@@ -91,6 +96,6 @@
 
 ## Observações
 
-- Este documento é um **backlog formal** para a Release v1.2.0. Os itens FEAT-15, FEAT-17 e FEAT-18 estão concluídos (**[CONCLUÍDO na branch feature/melhorias_v2]**); os itens FEAT-16 e FEAT-19 estão com status **[PLANEJADO]** e aguardam definição de cronograma pelo autor; o item DOCS-01 está **[CONCLUÍDO na branch feature/melhorias_v2]**.
+- Este documento é um **backlog formal** para a Release v1.2.0. Os itens FEAT-15, FEAT-17, FEAT-18 e FEAT-19 estão concluídos (**[CONCLUÍDO na branch feature/melhorias_v2]**); o item FEAT-16 está com status **[PLANEJADO]** e aguarda definição de cronograma pelo autor; o item DOCS-01 está **[CONCLUÍDO na branch feature/melhorias_v2]**.
 - Nenhum arquivo da Release v1.1.0 foi alterado por este documento; `specs/001-spec-drive-portal/ISSUES_RELEASE_v110.md` foi mantido 100% intacto.
 - Após revisão deste backlog, as melhorias planejadas poderão ser implementadas incrementalmente, respeitando a constituição e o design system do projeto.

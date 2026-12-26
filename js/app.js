@@ -11,6 +11,8 @@
   // ---------- Constantes ----------
   const STORAGE_KEY = 'speckit_checklist_progress';
   const FALLBACK_MSG = 'Em breve — conteúdo deste comando será adicionado em uma próxima atualização.';
+  const APP_VERSION = 'v1.1.0';
+  const RELEASES_URL = 'https://github.com/idelfrides/poc-speckit-with-claudecode-openrouter/releases';
 
   // ---------- Estado ----------
   let estado = {
@@ -38,6 +40,19 @@
     navMenuLinks: document.querySelectorAll('.nav-menu a')
   };
 
+  // ---------- FEAT-19: Fonte única de versão da aplicação ----------
+  // Todas as alterações de release exigem editar apenas esta linha (APP_VERSION).
+  function aplicarVersaoApp() {
+    document.querySelectorAll('[data-app-version]').forEach((el) => {
+      el.textContent = APP_VERSION;
+      if (el.tagName === 'A') {
+        el.href = RELEASES_URL;
+        el.target = '_blank';
+        el.rel = 'noopener noreferrer';
+      }
+    });
+  }
+
   // ---------- Inicialização ----------
   function init() {
     carregarProgresso();
@@ -54,6 +69,7 @@
     configurarAccordionRequisitos();
     configurarRetryRateLimit();
     configurarEstadoAtivoNavbar();
+    aplicarVersaoApp();
     renderizarPaginaAutor();
   }
 

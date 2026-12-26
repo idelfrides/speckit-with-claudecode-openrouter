@@ -1953,6 +1953,59 @@ details[open] > .sys-req-summary .sys-req-toggle .sys-req-chevron {
   }
 }
 
+/* ---------- FEAT-19: Badge de versão da release ---------- */
+.version-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.65rem;
+  line-height: 1;
+  vertical-align: middle;
+  min-width: 2.2rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(5, 150, 105, 0.08));
+  border: 1px solid rgba(52, 211, 153, 0.4);
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  color: #34D399;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: none;
+  font-style: normal;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.version-badge::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #34D399;
+  box-shadow: 0 0 6px #34D399;
+}
+
+.version-badge--nav {
+  margin-left: 0.6rem;
+}
+
+.version-badge--footer {
+  margin-top: 0.5rem;
+  display: inline-block;
+}
+
+.version-badge:hover,
+.version-badge:focus-visible {
+  color: #6EE7B7;
+  border-color: rgba(52, 211, 153, 0.75);
+  background: rgba(16, 185, 129, 0.22);
+  box-shadow: 0 0 14px rgba(16, 185, 129, 0.35);
+  transform: translateY(-1px);
+}
+
 /* ---------- FEAT-18: Nome do portal e link Autor no rodapé ---------- */
 .footer-brand-wrap {
   text-align: center;
