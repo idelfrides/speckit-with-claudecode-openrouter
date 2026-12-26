@@ -15,6 +15,22 @@
 
 ---
 
+### FEAT-22 — Sincronização automática de APP_VERSION via hook pre-commit no Release Flow | Status: `[CONCLUÍDO na branch feature/melhorias_v2]` | Execução: `Automático`
+
+- **Status:** `[CONCLUÍDO na branch feature/melhorias_v2]`
+- **Execução:** `Automático`
+- **Contexto / Problema Observado:** Durante o Release Flow, o autor precisava alterar manualmente o `APP_VERSION` e o `?v=` do cache-busting em `index.html` e `autor.html` antes de criar a tag `vx.y.z`, gerando risco de esquecimento e inconsistência entre a versão do portal e o CHANGELOG.md.
+- **Especificação da Solução:** Criar script `scripts/sync-version.mjs` que lê a primeira versão semântica do `CHANGELOG.md`, atualiza `APP_VERSION` no `js/app.js` e o `?v=` da tag `<script>` em `index.html` e `autor.html`. Criar hook `.githooks/pre-commit` que dispara apenas em branches `release/*` com `CHANGELOG.md` staged, executando o script e incluindo os arquivos alterados no mesmo commit `chore(release): prepare x.y.z`. Documentar o fluxo na seção 7 do `docs/GIT_DEV_WORKFLOW.md`.
+- **Critérios de Aceitação:**
+  - Script extrai corretamente a versão semântica do `CHANGELOG.md` (ignora `Unreleased`);
+  - Script é idempotente (rodar duas vezes não gera alterações extras);
+  - Script falha com mensagem clara e exit code != 0 se não encontrar versão válida;
+  - Hook `.githooks/pre-commit` dispara apenas em branches `release/*` com `CHANGELOG.md` staged;
+  - Fora dessas condições, o hook sai com `exit 0` sem alterar nada;
+  - `APP_VERSION` e `?v=` são atualizados no mesmo commit do `chore(release): prepare x.y.z`;
+  - `docs/GIT_DEV_WORKFLOW.md` seção 7 documenta o fluxo com o hook ativo;
+  - Zero alterações em `CHANGELOG.md`, `index.html`, `autor.html`, `css/` ou no valor atual `v1.1.0` na branch `feature/melhorias_v2` (não estamos em `release/*`).
+
 ### BUG-04 — Corrigir orientação do tooltip de ícones "Copiar comando" (divs 2. Python, 5. Claude Code CLI e 6. Instalar e Inicializar o Spec Kit) | Status: `[CONCLUÍDO na branch feature/melhorias_v2]` | Execução: `Automático`
 
 - **Status:** `[CONCLUÍDO na branch feature/melhorias_v2]`
@@ -137,6 +153,6 @@
 
 ## Observações
 
-- Este documento é um **backlog formal** para a Release v1.2.0. Os itens FEAT-15, FEAT-17, FEAT-18, FEAT-19, FEAT-20, FEAT-21 e BUG-04 estão concluídos (**[CONCLUÍDO na branch feature/melhorias_v2]**); o item FEAT-16 está com status **[PLANEJADO]** e aguarda definição de cronograma pelo autor; o item DOCS-01 está **[CONCLUÍDO na branch feature/melhorias_v2]**.
+- Este documento é um **backlog formal** para a Release v1.2.0. Os itens FEAT-15, FEAT-17, FEAT-18, FEAT-19, FEAT-20, FEAT-21, FEAT-22 e BUG-04 estão concluídos (**[CONCLUÍDO na branch feature/melhorias_v2]**); o item FEAT-16 está com status **[PLANEJADO]** e aguarda definição de cronograma pelo autor; o item DOCS-01 está **[CONCLUÍDO na branch feature/melhorias_v2]**.
 - Nenhum arquivo da Release v1.1.0 foi alterado por este documento; `specs/001-spec-drive-portal/ISSUES_RELEASE_v110.md` foi mantido 100% intacto.
 - Após revisão deste backlog, as melhorias planejadas poderão ser implementadas incrementalmente, respeitando a constituição e o design system do projeto.

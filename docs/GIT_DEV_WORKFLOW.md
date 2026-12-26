@@ -58,6 +58,7 @@
 3. `git cherry-pick -x <sha>` nos commits aprovados (em ordem lógica de dependência)
 4. Atualizar o `CHANGELOG.md` (promover entradas consolidadas)
 5. Commit: `git commit -m "chore(release): prepare x.y.z"`
+   - **Nota:** Com o hook `pre-commit` ativado (`git config core.hooksPath .githooks`), basta atualizar o `CHANGELOG.md` e executar este commit. O hook `pre-commit` dispara automaticamente (somente em branches `release/*` com `CHANGELOG.md` staged), executa `scripts/sync-version.mjs` e sincroniza `APP_VERSION` no `js/app.js` e o `?v=` do cache-busting em `index.html` e `autor.html` — tudo no mesmo commit. Dessa forma, a tag anotada `vx.y.z` (passo 6) e o fast-forward na `main` (passo 8) saem 100% sincronizados.
 6. Tag anotada: `git tag -a vx.y.z -m "Release x.y.z"`
 7. Push branch + tag: `git push origin release/x.y.z --tags`
 8. Fast-forward `main` ← `release/x.y.z` (PR `release/x.y.z` → `main`)
