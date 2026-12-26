@@ -35,16 +35,21 @@
   - Nome do portal visível no topo do `<footer>` de `index.html`;
   - Link "Autor" presente no rodapé e navegando para `autor.html`.
 
-### FEAT-17 — Adicionar processo detalhado de criação de conta gratuita e API Key no OpenRouter na seção P2 | Status: `[PLANEJADO]` | Execução: `Automático`
+### FEAT-17 — Adicionar processo detalhado de criação de conta gratuita e API Key no OpenRouter na seção P2 | Status: `[CONCLUÍDO na branch feature/melhorias_v2]` | Execução: `Automático`
 
-- **Status:** `[PLANEJADO]`
+- **Status:** `[CONCLUÍDO na branch feature/melhorias_v2]`
 - **Execução:** `Automático`
 - **Contexto / Problema Observado:** A seção P2 (OpenRouter Brasil 2026) ainda não traz um processo detalhado de criação de conta gratuita e geração de API Key no OpenRouter.
-- **Especificação da Solução:** Acrescentar à seção P2 um passo a passo detalhado para criar uma conta gratuita no OpenRouter e gerar a API Key.
+- **Especificação da Solução:** Acrescentar à seção P2 um passo a passo detalhado para criar uma conta gratuita no OpenRouter e gerar a API Key, reutilizando o acordeão `.sys-req-*` da seção de instalação, reordenado ANTES do card de variáveis de ambiente e estilizado com 4 passos numerados (01–04) no tema *Cyber Dark Electric Neon*.
 - **Critérios de Aceitação:**
   - Seção P2 contém processo detalhado de criação de conta gratuita no OpenRouter;
   - Processo inclui geração da API Key;
-  - Conteúdo em Português do Brasil (pt-BR) e com link oficial do OpenRouter.
+  - Conteúdo em Português do Brasil (pt-BR) e com link oficial do OpenRouter;
+  - Acordeão expansível com toggle de texto e rotação do chevron, idêntico ao da seção de instalação;
+  - Bloco posicionado ANTES do card "Variáveis de Ambiente do OpenRouter" (fluxo: conta/chave primeiro, configuração depois);
+  - 4 etapas numeradas (01–04) com pílula `#00F0FF`, fundo glassmórfico, borda ciano translúcida e largura total;
+  - Passo 03 exibe os campos do modal em grade responsiva (`360px` a `1440px+`) com obrigatórios destacados e valores em `<code>`;
+  - Passo 04 inclui callout de atenção (borda âmbar `#FBBF24`) avisando que a chave é exibida apenas uma vez.
 
 ### FEAT-16 — Controle automático e rotação de API Key do OpenRouter (3 contas) | Status: `[PLANEJADO]` | Execução: `Automático`
 
@@ -81,6 +86,6 @@
 
 ## Observações
 
-- Este documento é um **backlog formal** para a Release v1.2.0. Os itens FEAT-15 a FEAT-19 estão com status **[PLANEJADO]** e aguardam definição de cronograma pelo autor; o item DOCS-01 está **[CONCLUÍDO na branch feature/melhorias_v2]**.
+- Este documento é um **backlog formal** para a Release v1.2.0. Os itens FEAT-15 e FEAT-17 estão concluídos (**[CONCLUÍDO]**); os itens FEAT-16, FEAT-18 e FEAT-19 estão com status **[PLANEJADO]** e aguardam definição de cronograma pelo autor; o item DOCS-01 está **[CONCLUÍDO na branch feature/melhorias_v2]**.
 - Nenhum arquivo da Release v1.1.0 foi alterado por este documento; `specs/001-spec-drive-portal/ISSUES_RELEASE_v110.md` foi mantido 100% intacto.
 - Após revisão deste backlog, as melhorias planejadas poderão ser implementadas incrementalmente, respeitando a constituição e o design system do projeto.

@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=45">
+  <link rel="stylesheet" href="css/styles.css?v=46">
 </head>
 <body>
 
@@ -342,6 +342,80 @@
 
       <p>Redirecione a base URL da API do Claude Code CLI para a OpenRouter e utilize modelos gratuitos (<code>:free</code>). Configure as variáveis de ambiente abaixo:</p>
 
+      <details class="card sys-req-accordion">
+        <summary class="sys-req-summary" aria-expanded="false">
+          <h3>Criar Conta Gratuita e API Key no OpenRouter</h3>
+          <div class="sys-req-toggle" data-estado="fechado">
+            <span class="sys-req-hint" id="sys-req-hint-openrouter">Clique para expandir</span>
+            <svg class="sys-req-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </summary>
+        <div class="sys-req-body">
+          <div class="sys-req-steps">
+            <!-- Etapa 01 -->
+            <div class="or-step">
+              <div class="or-step-header">
+                <span class="or-step-badge">01</span>
+                <h4 class="or-step-title">Acesse o OpenRouter e crie uma conta gratuita</h4>
+              </div>
+              <p class="or-step-desc">Acesse <a href="https://openrouter.ai" target="_blank" rel="noopener noreferrer">https://openrouter.ai</a> e cadastre-se com Google, GitHub ou e-mail.</p>
+            </div>
+
+            <!-- Etapa 02 -->
+            <div class="or-step">
+              <div class="or-step-header">
+                <span class="or-step-badge">02</span>
+                <h4 class="or-step-title">Acesse as chaves do Workspace</h4>
+              </div>
+              <p class="or-step-desc">No menu lateral esquerdo, vá em <strong>Keys</strong> (<code>openrouter.ai/workspaces/default/keys</code>) e clique no botão <strong>+ New key</strong>, no canto superior direito.</p>
+            </div>
+
+            <!-- Etapa 03 -->
+            <div class="or-step">
+              <div class="or-step-header">
+                <span class="or-step-badge">03</span>
+                <h4 class="or-step-title">Preencha o modal <em>Create API key</em></h4>
+              </div>
+              <div class="or-fields">
+                <div class="or-field">
+                  <span class="or-field-label">Name <span class="or-field-required">obrigatório</span></span>
+                  <span class="or-field-value"><code>speckit-claudecode-OR-v1</code></span>
+                  <span class="or-field-desc">nome identificador da chave</span>
+                </div>
+                <div class="or-field">
+                  <span class="or-field-label">Tags <span class="or-field-optional">opcional</span></span>
+                  <span class="or-field-desc">par Key / Value (optional) + botão Add para organizar por projeto/ambiente</span>
+                </div>
+                <div class="or-field">
+                  <span class="or-field-label">Expiration <span class="or-field-required">obrigatório</span></span>
+                  <span class="or-field-desc">clique em Select expiration e escolha o prazo de validade</span>
+                </div>
+                <div class="or-field">
+                  <span class="or-field-label">Credit limit <span class="or-field-required">obrigatório</span></span>
+                  <span class="or-field-desc">defina um teto de uso baixo/controlado (contas gratuitas)</span>
+                </div>
+                <div class="or-field">
+                  <span class="or-field-label">Reset limit every... <span class="or-field-optional">opcional</span></span>
+                  <span class="or-field-desc">mantenha N/A ou escolha a frequência de renovação</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Etapa 04 -->
+            <div class="or-step or-step-callout">
+              <div class="or-step-header">
+                <span class="or-step-badge">04</span>
+                <h4 class="or-step-title">Crie e copie a chave</h4>
+              </div>
+              <div class="or-callout">
+                <span class="or-callout-icon">!</span>
+                <p class="or-callout-msg">Clique em <strong>Create</strong> e copie a chave gerada imediatamente (<code>sk-or-v1-...</code>). Ela é <strong>exibida apenas uma vez</strong> — configure-a na variável <code>ANTHROPIC_AUTH_TOKEN</code>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </details>
+
       <div class="card">
         <div class="card-header has-copy-btn">
           <h3>Variáveis de Ambiente do OpenRouter (.claude/settings.json)</h3>
@@ -489,6 +563,6 @@ export CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY=1" data-tooltip="Copiar config
   </button>
 
   <script src="js/data.js?v=1"></script>
-  <script src="js/app.js?v=8"></script>
+  <script src="js/app.js?v=9"></script>
 </body>
 </html>

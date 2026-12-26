@@ -1766,3 +1766,189 @@ details[open] > .sys-req-summary .sys-req-toggle .sys-req-chevron {
   color: #F59E0B !important; /* Laranja */
   display: inline-block;
 }
+
+/* ---------- FEAT-17: Passos estilizados do acordeão "Criar Conta Gratuita e API Key no OpenRouter" ---------- */
+.sys-req-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+}
+
+.or-step {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(0, 240, 255, 0.18);
+  border-radius: var(--radius-card);
+  padding: 1rem 1.25rem;
+  transition: var(--transition);
+}
+
+.or-step:hover {
+  border-color: rgba(0, 240, 255, 0.35);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.or-step-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.or-step-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--radius-badge);
+  background: var(--accent-primary);
+  color: var(--text-on-accent);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  box-shadow: 0 0 14px var(--shadow-glow);
+}
+
+.or-step-title {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.or-step-title em {
+  color: var(--accent-secondary);
+  font-style: italic;
+}
+
+.or-step-desc {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.or-step-desc code {
+  color: var(--accent-primary);
+  font-size: 0.85em;
+}
+
+.or-fields {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.or-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.15);
+  border: 1px solid rgba(0, 240, 255, 0.12);
+  border-radius: var(--radius-tag);
+  padding: 0.625rem 0.875rem;
+}
+
+.or-field-label {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  line-height: 1;
+}
+
+.or-field-required {
+  color: var(--accent-warning);
+  font-size: 0.7rem;
+  font-weight: 700;
+  margin-left: 0.15rem;
+}
+
+.or-field-optional {
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  font-weight: 600;
+  margin-left: 0.15rem;
+  opacity: 0.8;
+}
+
+.or-field-value {
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  font-family: var(--font-mono);
+  line-height: 1.4;
+}
+
+.or-field-value code {
+  color: var(--accent-primary);
+  font-size: 0.9em;
+}
+
+.or-field-desc {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.or-step-callout {
+  border-color: rgba(251, 191, 36, 0.35);
+}
+
+.or-callout {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+  background: rgba(251, 191, 36, 0.06);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  border-radius: var(--radius-card);
+}
+
+.or-callout-icon {
+  flex-shrink: 0;
+  color: #FBBF24;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.or-callout-msg {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.or-callout-msg code {
+  color: var(--accent-primary);
+  font-size: 0.9em;
+}
+
+.or-callout-msg strong {
+  color: var(--text-primary);
+}
+
+/* Grade de campos em 2 colunas a partir de 768px, 3 colunas a partir de 1024px */
+@media (min-width: 768px) {
+  .or-fields {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .or-fields {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
