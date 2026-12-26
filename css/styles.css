@@ -657,6 +657,60 @@ p {
   opacity: 1;
 }
 
+/* ---------- BUG-04: Tooltip do lado esquerdo (apenas divs 2. Python, 5. Claude Code CLI e 6. Instalar e Inicializar o Spec Kit) ---------- */
+.copy-btn.tooltip-left[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  right: calc(100% + 8px);
+  left: auto;
+  bottom: auto;
+  top: 50%;
+  transform: translateY(-50%);
+  background: linear-gradient(135deg, rgba(5, 8, 17, 0.92), rgba(5, 8, 17, 0.85));
+  color: var(--text-primary);
+  border: 1px solid rgba(0, 240, 255, 0.35);
+  border-radius: var(--radius-tag);
+  padding: 0.25rem 0.6rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+  z-index: 2100;
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.25);
+}
+
+.copy-btn.tooltip-left[data-tooltip]::before {
+  content: "";
+  position: absolute;
+  right: calc(100% + 2px);
+  top: 50%;
+  left: auto;
+  bottom: auto;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border-right: 6px solid rgba(0, 240, 255, 0.35);
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  opacity: 0;
+  transition: opacity 0.22s ease;
+  z-index: 2100;
+}
+
+.copy-btn.tooltip-left[data-tooltip]:hover::after,
+.copy-btn.tooltip-left[data-tooltip]:focus-visible::after {
+  opacity: 1;
+  transform: translateY(-50%);
+}
+
+.copy-btn.tooltip-left[data-tooltip]:hover::before,
+.copy-btn.tooltip-left[data-tooltip]:focus-visible::before {
+  opacity: 1;
+}
+
 .copy-btn.copied[data-tooltip]::after {
   content: "Copiado!";
   color: var(--accent-secondary);

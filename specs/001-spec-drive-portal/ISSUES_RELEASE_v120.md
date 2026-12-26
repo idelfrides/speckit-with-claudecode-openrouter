@@ -15,6 +15,19 @@
 
 ---
 
+### BUG-04 — Corrigir orientação do tooltip de ícones "Copiar comando" (divs 2. Python, 5. Claude Code CLI e 6. Instalar e Inicializar o Spec Kit) | Status: `[CONCLUÍDO na branch feature/melhorias_v2]` | Execução: `Automático`
+
+- **Status:** `[CONCLUÍDO na branch feature/melhorias_v2]`
+- **Execução:** `Automático`
+- **Contexto / Problema Observado:** Os ícones de "Copiar comando" exibiam o tooltip **acima** do ícone em todas as divs. Nas seções **2. Python**, **5. Claude Code CLI** e **6. Instalar e Inicializar o Spec Kit**, o posicionamento acima causava sobreposição/corte visual em certas condições de layout, prejudicando a leitura do texto do tooltip.
+- **Especificação da Solução:** Adicionar a classe modificadora `.tooltip-left` aos 8 ícones de copiar dessas 3 divs (2 do Python, 3 do Claude Code CLI, 3 do Instalar e Inicializar o Spec Kit) e criar as regras CSS `.copy-btn.tooltip-left[data-tooltip]::after` e `::before` para reposicionar o tooltip **do lado esquerdo** do ícone (`right: calc(100% + 8px)`, `top: 50%`, `transform: translateY(-50%)`), com a seta indicadora (`::before`) apontando para a **direita** (em direção ao ícone). Manter o mesmo estilo *Cyber Dark Electric Neon* (fundo escuro glassmórfico, borda ciano, tipografia, `white-space: nowrap`, transição suave e feedback "Copiado!"). Os demais ícones de copiar do portal continuam com o tooltip acima do ícone (`FEAT-20`).
+- **Critérios de Aceitação:**
+  - Todos os ícones de copiar das divs **2. Python**, **5. Claude Code CLI** e **6. Instalar e Inicializar o Spec Kit** exibem o tooltip **do lado esquerdo** do ícone, centralizado verticalmente, mantendo o estilo atual e sem cortes (`overflow`);
+  - Os demais ícones de copiar do portal continuam exibindo o tooltip **acima** do ícone (`FEAT-20`);
+  - A acessibilidade (`aria-label`), a ação de copiar e o feedback visual ("Copiado!") continuam funcionando;
+  - Zero regressão em outras seções ou estilos;
+  - `cache-busting` (`?v=`) do CSS incrementado em `index.html`.
+
 ### FEAT-21 — Adicionar comportamento de expandir/retrair no botão da Matriz de Tecnologias | Status: `[CONCLUÍDO na branch feature/melhorias_v2]` | Execução: `Automático`
 
 - **Status:** `[CONCLUÍDO na branch feature/melhorias_v2]`
@@ -124,6 +137,6 @@
 
 ## Observações
 
-- Este documento é um **backlog formal** para a Release v1.2.0. Os itens FEAT-15, FEAT-17, FEAT-18, FEAT-19, FEAT-20 e FEAT-21 estão concluídos (**[CONCLUÍDO na branch feature/melhorias_v2]**); o item FEAT-16 está com status **[PLANEJADO]** e aguarda definição de cronograma pelo autor; o item DOCS-01 está **[CONCLUÍDO na branch feature/melhorias_v2]**.
+- Este documento é um **backlog formal** para a Release v1.2.0. Os itens FEAT-15, FEAT-17, FEAT-18, FEAT-19, FEAT-20, FEAT-21 e BUG-04 estão concluídos (**[CONCLUÍDO na branch feature/melhorias_v2]**); o item FEAT-16 está com status **[PLANEJADO]** e aguarda definição de cronograma pelo autor; o item DOCS-01 está **[CONCLUÍDO na branch feature/melhorias_v2]**.
 - Nenhum arquivo da Release v1.1.0 foi alterado por este documento; `specs/001-spec-drive-portal/ISSUES_RELEASE_v110.md` foi mantido 100% intacto.
 - Após revisão deste backlog, as melhorias planejadas poderão ser implementadas incrementalmente, respeitando a constituição e o design system do projeto.
