@@ -121,26 +121,18 @@ git pull
 # 2. Criar a branch da funcionalidade
 git checkout -b feat/melhorias_v2
 
-# 3. Desenvolver e commitar (commit de feature, antes do squash da PR) e enviar para remote
-git commit -m "feat(workflow): adicionar GIT_WORKFLOW.md e atualizar diagrama"
+# 3. Desenvolver e revisar seu trabalho
+
+# 4. Adicionar os arquivos editados, novos, removidos um por um para staging area
+git add [FULLPATH_OF_FILE]
+
+# 5. Commitar (commit de feature, antes do squash da PR) e enviar para remote
+git commit -m "feat(workflow): adicionar GIT_DEV_WORKFLOW.md e atualizar diagrama"
 git push -u origin feat/melhorias_v2
 
-# 4. Abrir Pull Request contra feature/develop com merge "Squash and merge"
+# 6. Abrir Pull Request contra feature/develop com merge "Squash and merge"
 
-# 1. Partir da base de desenvolvimento
-git checkout feature/develop
-git pull origin feature/develop
-
-# 2. Criar a branch da funcionalidade
-git checkout -b feature/melhoria-dashboard
-
-# 3. Desenvolver e commitar (commit de feature, antes do squash da PR)
-git add .
-git commit -m "feat: adicionar dashboard de métricas"
-
-# 4. Abrir Pull Request contra feature/develop com merge "Squash and merge"
-
-# 5. Após revisão e o merge, promover para produção (main), para isso  -->  Próxima etapa é criar uma release/xyz -> main
+# 7. Após revisão e o merge, promover para produção (main), para isso  -->  Próxima etapa é criar uma release/xyz -> main
 ```
 
 ### Release:
