@@ -25,15 +25,20 @@
   - Release atual exibida no portal no formato `{vx.y.z}`;
   - Versão controlada a partir de um ponto único (single source of truth).
 
-### FEAT-18 — Adicionar nome do portal no topo do rodapé e link "Autor" para `autor.html` no `index.html` | Status: `[PLANEJADO]` | Execução: `Automático`
+### FEAT-18 — Adicionar nome do portal no topo do rodapé e link "Autor" para `autor.html` no `index.html` | Status: `[CONCLUÍDO na branch feature/melhorias_v2]` | Execução: `Automático`
 
-- **Status:** `[PLANEJADO]`
+- **Status:** `[CONCLUÍDO na branch feature/melhorias_v2]`
 - **Execução:** `Automático`
-- **Contexto / Problema Observado:** O `<footer>` do `index.html` não exibe o nome do portal nem um link para a página dedicada do autor (`autor.html`).
-- **Especificação da Solução:** Incluir o nome do portal no topo do rodapé de `index.html` e adicionar um link "Autor" apontando para `autor.html`.
+- **Contexto / Problema Observado:** O `<footer>` do `index.html` não exibia o nome do portal nem o link "Autor" na linha dos demais links do rodapé. O `<footer>` da `autor.html` também não exibia o nome do portal.
+- **Especificação da Solução:** Exibir o nome do portal ("Spec Kit Guide", idêntico ao da navbar) no topo do rodapé de `index.html` e `autor.html`, como um link grande, centralizado e responsivo (`font-size: clamp(1.4rem, 3.2vw, 2.2rem)`, `text-align: center`, `display: inline-block`) apontando para o topo de `index.html`. Em `index.html`, adicionar o link "Autor" (`<a href="autor.html">Autor</a>`) no mesmo parágrafo e estilo dos demais links do rodapé (`GitHub Spec Kit · Claude Code CLI · OpenRouter · Autor`). Estilização via classes isoladas `.footer-brand-wrap` e `.footer-brand` em `css/styles.css` (sem modificar classes existentes).
 - **Critérios de Aceitação:**
-  - Nome do portal visível no topo do `<footer>` de `index.html`;
-  - Link "Autor" presente no rodapé e navegando para `autor.html`.
+  - Nome do portal visível no topo do `<footer>` de `index.html`, grande (`clamp`), centralizado e responsivo;
+  - Nome do portal funciona como link para o topo de `index.html` (`href="index.html"`);
+  - Nome do portal visível no topo do `<footer>` de `autor.html`, grande e centralizado, linkando para `index.html`;
+  - Link "Autor" presente no rodapé de `index.html` na mesma linha e estilo de `GitHub Spec Kit · Claude Code CLI · OpenRouter · Autor`;
+  - Sem CSS inline; todo estilo em `css/styles.css`, mapeado a tokens `:root`;
+  - Sem alterações em `<head>` (exceto `?v=` do CSS), Google Analytics, navbar, seções P1/P2, scripts JS ou qualquer funcionalidade já validada.
+  - Sem toque na FEAT-19.
 
 ### FEAT-17 — Adicionar processo detalhado de criação de conta gratuita e API Key no OpenRouter na seção P2 | Status: `[CONCLUÍDO na branch feature/melhorias_v2]` | Execução: `Automático`
 
@@ -86,6 +91,6 @@
 
 ## Observações
 
-- Este documento é um **backlog formal** para a Release v1.2.0. Os itens FEAT-15 e FEAT-17 estão concluídos (**[CONCLUÍDO]**); os itens FEAT-16, FEAT-18 e FEAT-19 estão com status **[PLANEJADO]** e aguardam definição de cronograma pelo autor; o item DOCS-01 está **[CONCLUÍDO na branch feature/melhorias_v2]**.
+- Este documento é um **backlog formal** para a Release v1.2.0. Os itens FEAT-15, FEAT-17 e FEAT-18 estão concluídos (**[CONCLUÍDO na branch feature/melhorias_v2]**); os itens FEAT-16 e FEAT-19 estão com status **[PLANEJADO]** e aguardam definição de cronograma pelo autor; o item DOCS-01 está **[CONCLUÍDO na branch feature/melhorias_v2]**.
 - Nenhum arquivo da Release v1.1.0 foi alterado por este documento; `specs/001-spec-drive-portal/ISSUES_RELEASE_v110.md` foi mantido 100% intacto.
 - Após revisão deste backlog, as melhorias planejadas poderão ser implementadas incrementalmente, respeitando a constituição e o design system do projeto.
