@@ -15,6 +15,20 @@
 
 ---
 
+### FEAT-21 — Adicionar comportamento de expandir/retrair no botão da Matriz de Tecnologias | Status: `[CONCLUÍDO na branch feature/melhorias_v2]` | Execução: `Automático`
+
+- **Status:** `[CONCLUÍDO na branch feature/melhorias_v2]`
+- **Execução:** `Automático`
+- **Contexto / Problema Observado:** A seção **Matriz de Tecnologias, Versões e Links Oficiais** exibia todos os cards imediatamente ao carregar a página, sem opção de colapsar/expandir. Não havia um controle para mostrar ou ocultar todos os itens de uma vez.
+- **Especificação da Solução:** Implementar um controle de toggle (expandir/retrair) no botão "Todos" da Matriz de Tecnologias. No estado inicial (repouso), a matriz inicia colapsada/invisível com o botão exibindo **"Ver Todos"** (`aria-expanded="false"`) e estilo neutro. Ao clicar em "Ver Todos", todos os itens são exibidos, o botão muda para **"Retrair Todos"** (`aria-expanded="true"`) com realce de estado ativo. Ao clicar em "Retrair Todos", todos os itens são ocultados e o botão retorna ao estado inicial. Os filtros de categoria existentes continuam funcionando: ao clicar em uma categoria, apenas essa categoria é exibida e o botão toggle volta ao estado de repouso ("Ver Todos", `aria-expanded="false"`), sem quebrar ou dessincronizar.
+- **Critérios de Aceitação:**
+  - Ao carregar a página, a Matriz de Tecnologias inicia colapsada/invisível e o botão exibe **"Ver Todos"** em estado neutro (`aria-expanded="false"`);
+  - Ao clicar em "Ver Todos", todos os itens aparecem com transição suave, o texto muda para **"Retrair Todos"** e o botão ganha realce de estado ativo (`aria-expanded="true"`);
+  - Ao clicar em "Retrair Todos", todos os itens são ocultados e o botão retorna exatamente ao estado inicial (**"Ver Todos"**, cor neutra, `aria-expanded="false"`);
+  - Os filtros de categoria existentes continuam funcionando: ao clicar em uma categoria, apenas essa categoria é exibida e o botão toggle volta ao estado de repouso, sem dessincronização;
+  - `cache-busting` (`?v=`) do CSS e JS incrementado em `index.html` e `autor.html`;
+  - Sem alterações em outras seções, classes CSS existentes (exceto `.tech-grid.matriz-collapsed`), Google Analytics, navbar, rodapé ou badges de versão.
+
 ### FEAT-20 — Corrigir tooltip de hover dos ícones "Copiar comando" (eliminar duplicidade e posicionar acima) | Status: `[CONCLUÍDO na branch feature/melhorias_v2]` | Execução: `Automático`
 
 - **Status:** `[CONCLUÍDO na branch feature/melhorias_v2]`
@@ -110,6 +124,6 @@
 
 ## Observações
 
-- Este documento é um **backlog formal** para a Release v1.2.0. Os itens FEAT-15, FEAT-17, FEAT-18, FEAT-19 e FEAT-20 estão concluídos (**[CONCLUÍDO na branch feature/melhorias_v2]**); o item FEAT-16 está com status **[PLANEJADO]** e aguarda definição de cronograma pelo autor; o item DOCS-01 está **[CONCLUÍDO na branch feature/melhorias_v2]**.
+- Este documento é um **backlog formal** para a Release v1.2.0. Os itens FEAT-15, FEAT-17, FEAT-18, FEAT-19, FEAT-20 e FEAT-21 estão concluídos (**[CONCLUÍDO na branch feature/melhorias_v2]**); o item FEAT-16 está com status **[PLANEJADO]** e aguarda definição de cronograma pelo autor; o item DOCS-01 está **[CONCLUÍDO na branch feature/melhorias_v2]**.
 - Nenhum arquivo da Release v1.1.0 foi alterado por este documento; `specs/001-spec-drive-portal/ISSUES_RELEASE_v110.md` foi mantido 100% intacto.
 - Após revisão deste backlog, as melhorias planejadas poderão ser implementadas incrementalmente, respeitando a constituição e o design system do projeto.

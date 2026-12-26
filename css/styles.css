@@ -1426,6 +1426,43 @@ a.btn-primary:focus-visible {
   gap: 1rem;
 }
 
+/* ---------- FEAT-21: Colapso da Matriz de Tecnologias ---------- */
+.tech-grid.matriz-collapsed > .link-card {
+  display: none !important;
+}
+
+/* ---------- FEAT-21: Estilo do botão toggle "Ver Todos" / "Retrair Todos" ---------- */
+.tech-filter[data-categoria="todos"][aria-expanded="false"],
+.tech-filter[data-categoria="todos"].matriz-btn-repouso {
+  color: #00F0FF !important;
+  background: rgba(0, 240, 255, 0.14) !important;
+  border-color: rgba(0, 240, 255, 0.6) !important;
+  font-weight: 600 !important;
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.18) !important;
+  transition: all 0.2s ease !important;
+}
+
+.tech-filter[data-categoria="todos"][aria-expanded="false"]:hover,
+.tech-filter[data-categoria="todos"][aria-expanded="false"]:focus-visible {
+  background: rgba(0, 240, 255, 0.24) !important;
+  box-shadow: 0 0 14px rgba(0, 240, 255, 0.35) !important;
+}
+
+.tech-filter[data-categoria="todos"][aria-expanded="true"] {
+  color: var(--accent-warning) !important;
+  background: rgba(245, 158, 11, 0.16) !important;
+  border-color: rgba(245, 158, 11, 0.65) !important;
+  font-weight: 600 !important;
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.22) !important;
+  transition: all 0.2s ease !important;
+}
+
+.tech-filter[data-categoria="todos"][aria-expanded="true"]:hover,
+.tech-filter[data-categoria="todos"][aria-expanded="true"]:focus-visible {
+  background: rgba(245, 158, 11, 0.26) !important;
+  box-shadow: 0 0 14px rgba(245, 158, 11, 0.4) !important;
+}
+
 /* ---------- Rodapé ---------- */
 footer {
   position: relative;
