@@ -5,6 +5,35 @@ Todas as mudanças notáveis neste projeto serão documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+
+---
+
+## [1.2.0] - 2026-12-26
+
+### Added
+- **Proxy local OpenRouter com rotação automática de chaves (`FEAT-16`):** Serviço em FastAPI + `httpx` (`tools/openrouter-proxy/main.py`, `requirements.txt`, `.env.example`, `README.md`) que intercepta requisições do Claude Code, descarta o token *placeholder* e injeta a chave real ativa do `.env`, com rotação/failover automático por status HTTP (`200`, `401`/`403`, `429` com *cooldown*, `5xx`), endpoint `/health` com identificadores mascarados e comandos rápidos de diagnóstico (`curl /health`, `tail -f /tmp/openrouter-proxy.log`, `pgrep`, `pkill`).
+- **Sincronização de versão automatizada (`FEAT-22`):** Script centralizado de controle de versão (`scripts/sync-version.mjs`) integrado via *pre-commit hook* (`.githooks/pre-commit`, `scripts/setup-hooks.sh`), com badge estilizada da release.
+- **Toggle na Matriz de Tecnologias (`FEAT-21`):** Ação **Ver Todos / Retrair Todos** (`css/styles.css`, `js/app.js`) com filtro alinhado às cores do tema.
+- **Reposicionamento de tooltip nos ícones de copiar (`FEAT-20`):** Ajuste do *hover* para exibição acima dos ícones de cópia e remoção de tooltip duplicado (`css/styles.css`, `js/app.js`).
+- **Controle centralizado e badge da release (`FEAT-19`):** Exibição padronizada e estilizada da versão ativa no portal (`css/styles.css`, `js/app.js`, `index.html`).
+- **Nome do portal centralizado e link Autor (`FEAT-18`):** Padronização do título do portal e adição do link para a página do autor (`index.html`, `autor.html`).
+- **Integração Google Analytics 4 (`FEAT-15`):** Instrumentação de métricas com a tag `G-DJM08H661L` (`index.html`, `js/app.js`).
+- **Documentação da estratégia de proxy local (`DOCS-02`):** Nova seção em `WORKFLOW.md` e entrada resumida com link direto em `README.md`, detalhando o fluxo ponta a ponta (`Fish Shell → Claude Code → Proxy FastAPI → OpenRouter API`), imagem de arquitetura, regras de segurança/isolamento e tabela de diagnóstico.
+- **Fluxo Git dedicado (`docs/GIT_DEV_WORKFLOW.md`):** Documentação completa do fluxo de branches, PRs e releases movida para `docs/` e referenciada no `WORKFLOW.md`.
+- **Backlog da release v1.2.0 (`specs/001-spec-drive-portal/ISSUES_RELEASE_v120.md`):** Registro técnico das entregas e pendências da release.
+- **Checklist de qualidade do proxy (`checklists/openrouter-proxy.md`):** Novo checklist com 15 itens (`CHK001`–`CHK015`) cobrindo completude, clareza, consistência, critérios de aceitação, *edge cases* de failover/*cooldown*, segurança e rastreabilidade entre `spec.md`, `WORKFLOW.md` e `README.md`, todos revisados contra o diff real.
+
+### Changed
+- **Estilização e reordenação do guia OpenRouter (`FEAT-17`):** Etapas do guia reestilizadas e reposicionadas antes da seção de variáveis de ambiente (`index.html`, `css/styles.css`).
+- **Simplificação de steps duplicados:** Remoção de etapas redundantes na interface e na lógica de renderização (`css/styles.css`, `js/app.js`).
+- **Regras de desenvolvimento no `WORKFLOW.md`:** Atualização das diretrizes gerais, diagrama do fluxo, convenção de branches/PRs e referência ao `docs/GIT_DEV_WORKFLOW.md`.
+- **Reforço da constituição (`.specify/memory/constitution.md`):** Inclusão das regras de preservação de estado aprovado, garantia de não-piora e revisão obrigatória por subagente revisor.
+- **Saneamento das specs (`spec.md`, `plan.md`, `data-model.md`, `tasks.md`):** Correção de inconsistências e duplicações apontadas pelo `/speckit-analyze`, incluindo alinhamento do ID do modelo Opus, remoção de referências órfãs (`A1–A10`, `A5`), reescrita da Phase 5 como validação pós-implementação e referência explícita à `FEAT-16` no `FR-004`.
+
+### Fixed
+- **Tooltip *hover* à esquerda (`BUG-04`):** Correção do posicionamento nas divs 2, 5 e 6 do Guia de Instalação (`css/styles.css`).
+- **Idempotência do script de versão (`FEAT-22`):** Correção em `scripts/sync-version.mjs` para evitar execuções duplicadas no *pre-commit hook*.
+
 ---
 
 ## [1.1.0] - 2026-12-11
@@ -46,6 +75,8 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR
 ### Corrigido / Mitigado
 - **`BUG-01` (Mitigação Temporária):** Comentados os botões *"Copiar comando"* e *"Copiar configuração"* no `index.html` devido a falha intermitente de cópia em parte dos cards, preservando a integridade visual da interface até a correção definitiva na `v1.1.0`.
 
+
 [Unreleased]: https://github.com/idelfrides/speckit-with-claudecode-openrouter/compare/v1.0.0...HEAD
+[1.2.0]: https://github.com/idelfrides/speckit-with-claudecode-openrouter/pull/5
 [1.1.0]: https://github.com/idelfrides/speckit-with-claudecode-openrouter/pull/2
 [1.0.0]: https://github.com/idelfrides/speckit-with-claudecode-openrouter/pull/1
