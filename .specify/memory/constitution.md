@@ -66,7 +66,7 @@ Respeitar sempre os artefatos gerados em `.specify/` (`constitution.md`, `spec.m
 
 A constituição supreende todas as outras práticas do projeto. Alterações exigem documentação, aprovação e plano de migração. Toda revisão de código ou pull request deve verificar a conformidade com a constituição. A complexidade introduzida deve ser justificada. O versionamento segue semântica: MAJOR para remoções ou redefinições incompatíveis, MINOR para novos princípios ou expansões materiais, PATCH para esclarecimentos e ajustes de texto.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-05 | **Last Amended**: 2026-12-06
+**Version**: 1.0.0 | **Ratified**: 2026-12-05 | **Last Amended**: 2026-12-26
 
 ## Regras Consolidadas e Correções Invioláveis (Não Regredir)
 
@@ -81,4 +81,14 @@ c) **Alto contraste obrigatório** em botões `:hover` e itens `.active`: texto 
 d) **Página `autor.html` sempre com layout em coluna única centralizada**, imagem alinhada à largura do texto, fundo limpo sem orbs/gradientes brilhantes atrás da biografia, e logotipos padronizados (LinkedIn, GitHub, Lattes).
 
 e) **Responsividade Mobile-First estrita (360px a 1920px+)** com `overflow-x: clip` e menu drawer desacoplado do contexto de empilhamento do `<header>`.
+
+## Regras de Preservação e Não-Regressão
+
+As regras abaixo são permanentes e não devem ser revertidas sob qualquer hipótese. Elas complementam as Regras Consolidadas e Correções Invioláveis e se aplicam a toda e qualquer tarefa, feature ou correção executada no portal.
+
+1. **Preservação do estado aprovado:** É proibido alterar, remover ou degradar qualquer funcionalidade, layout, estilo ou seção já funcionando, validada e aprovada. Toda nova tarefa deve ser estritamente aditiva e cirúrgica, modificando apenas o escopo solicitado.
+
+2. **Garantia de não-piora:** O estado do portal nunca pode piorar em relação ao commit anterior. Caso uma alteração afete arquivos compartilhados (ex.: `index.html`, `autor.html`, `css/styles.css`, `js/`), o impacto deve ser isolado e o cache-busting (`?v=`) atualizado quando aplicável.
+
+3. **Revisão obrigatória por subagente revisor:** Antes de declarar qualquer tarefa, feature ou correção como concluída, o agente executor deve acionar um **subagente revisor** para auditar o `git diff` completo, verificar ausência de regressões e validar aderência ao escopo. Qualquer problema apontado pelo revisor deve ser corrigido e revalidado antes de encerrar.
 

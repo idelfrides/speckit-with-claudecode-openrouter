@@ -4,96 +4,57 @@ Guia oficial de fluxo de branches, Pull Requests (Squash and merge), cherry-pick
 
 ## Diagrama do Fluxo de Desenvolvimento
 
-![Workflow de Desenvolvimento — Spec Kit Guide](https://raw.githubusercontent.com/idelfrides/portfolio-assets/main/spec3kit_assets/workflow_dev_portal_spec3kit.png)
+![Workflow de Desenvolvimento — Spec Kit Guide](https://raw.githubusercontent.com/idelfrides/portfolio-assets/main/spec3kit_assets/workflow_dev_portal_spec3kit_v2.png)
 
 Diagrama oficial hospedado no repositório de ativos externos `portfolio-assets`.
 
-## Fluxo 1 — Novas Funcionalidades (`feature/*`)
+ 
+ ---
 
-- **Branch base de origem:** `feature/develop`
-- **Padrão de nomenclatura:** `feature/[NOME_DA_BRANCH]` (ex.: `feature/melhorias_v1`)
-- **Destino da Pull Request:** `feature/develop`
-- **Tipo de Merge obrigatório na PR:** **Squash and merge**
-- **Promoção para produção (`main`):** realizar `cherry-pick` dos commits consolidados para a `main`, atualizar o `CHANGELOG.md` e criar a tag semântica da release (`vX.Y.Z`).
+## Regras Gerais e Completas de Desenvolvimento (com exemplos)
 
-## Fluxo 2 — Correções e Ajustes em Produção (`fix/*`, `hotfix/*`, `docs/*`)
+- **Fluxo completo de Git (branches, commits, PRs, releases, hotfix, SemVer e rollback):** consulte [`docs/GIT_DEV_WORKFLOW.md`](./docs/GIT_DEV_WORKFLOW.md).
 
-- **Branch base de origem:** `main`
-- **Padrão de nomenclatura:** `fix/[NOME_DA_BRANCH]`, `hotfix/[NOME_DA_BRANCH]` ou `docs/[NOME_DA_BRANCH]`
-- **Destino da Pull Request:** `main`
-- **Tipo de Merge obrigatório na PR:** **Squash and merge**
-- **Pós-merge em produção:** atualizar o `CHANGELOG.md`, criar a tag da release na `main` e realizar `cherry-pick` do commit de correção de volta para `feature/develop` para manter os ambientes sincronizados.
 
-## Tabela Resumo Comparativa
+---
+## Proxy Local OpenRouter e Rotação Automática de API Keys (FEAT-16)
 
-| Item | Fluxo 1 — Funcionalidades (`feature/*`) | Fluxo 2 — Correções (`fix/*`, `hotfix/*`, `docs/*`) |
-| :--- | :--- | :--- |
-| **Branch base de origem** | `feature/develop` | `main` |
-| **Padrão de branch** | `feature/[nome]` | `fix/[nome]`, `hotfix/[nome]` ou `docs/[nome]` |
-| **Destino da Pull Request** | `feature/develop` | `main` |
-| **Tipo de Merge obrigatório** | Squash and merge | Squash and merge |
-| **Tag / Changelog** | Tag `vX.Y.Z` + `CHANGELOG.md` na promoção para `main` | Tag de release + `CHANGELOG.md` após merge em `main` |
-| **Sincronização via cherry-pick** | Commits consolidados → `main` | Commit de correção → `feature/develop` |
+![Claude Code & OpenRouter Proxy Architecture](https://raw.githubusercontent.com/idelfrides/portfolio-assets/main/spec3kit_assets/claude-code-openrouter-proxy-architecture.png)
 
-## Exemplos Práticos de Comandos Git
+### Visão geral e fluxo ponta a ponta
 
-### Fluxo 1 — Nova funcionalidade
+O fluxo conecta o Claude Code à OpenRouter através de um proxy local em FastAPI, com rotação automática de API keys com base no status HTTP retornado:
 
-```bash
-# 1. Partir da base de desenvolvimento
-git checkout feature/develop
-git pull origin feature/develop
+1. **Fish Shell (`~/.config/fish/config.fish`):** a função `claude` verifica `http://127.0.0.1:4000/health`; se o proxy não estiver rodando, inicia `tools/openrouter-proxy/.venv/bin/uvicorn main:app --host 127.0.0.1 --port 4000` em segundo plano (`nohup` + `disown`) e aguarda até 5s pelo healthcheck.
+2. **Claude Code:** recebe `ANTHROPIC_BASE_URL="http://127.0.0.1:4000"` e `ANTHROPIC_AUTH_TOKEN` (placeholder) diretamente na execução de `command claude $argv` (sem `env` antes do builtin `command` no Fish), pulando a tela de login.
+3. **Proxy Local (`tools/openrouter-proxy/`, FastAPI + httpx):** intercepta as requisições HTTP, descarta o token placeholder e injeta a chave real ativa do arquivo `.env`.
+4. **Rotação e Failover automático por status HTTP:**
+   - `200 OK`: contabiliza uso (`use_count`) na chave ativa e retorna a resposta.
+   - `401` / `403`: desabilita a chave inválida/revogada e aciona a próxima chave ativa.
+   - `429`: coloca a chave em cooldown temporário (`COOLDOWN_SECONDS=60`, `main.py:38`) e faz failover automático.
+   - `5xx`: tenta novamente utilizando a próxima chave disponível.
+   - **Seleção da chave ativa:** `select_key` escolhe a primeira chave disponível em ordem, ignorando chaves desabilitadas ou em cooldown (`main.py:124`).
+5. **OpenRouter API:** recebe a requisição autenticada e retorna a resposta do modelo LLM.
+   - **Modelo de referência:** `ANTHROPIC_DEFAULT_OPUS_MODEL` utiliza `nvidia/nemotron-3-ultra:free` (alinhado em `data-model.md`, `CLAUDE.md` e `README.md`).
 
-# 2. Criar a branch da funcionalidade
-git checkout -b feature/melhoria-dashboard
+### Segurança e isolamento
 
-# 3. Desenvolver e commitar (commit de feature, antes do squash da PR)
-git add .
-git commit -m "feat: adicionar dashboard de métricas"
+- Chaves reais ficam apenas em `tools/openrouter-proxy/.env` (ignorado pelo Git).
+- Logs e `/health` exibem apenas identificadores mascarados (ex.: `Key #1 (...887c)`).
+- Variáveis de ambiente injetadas apenas no escopo da execução do `claude`.
 
-# 4. Abrir Pull Request contra feature/develop com merge "Squash and merge"
+### Comandos rápidos de operação e diagnóstico
 
-# 5. Após o merge, promover para produção (main)
-git checkout main
-git pull origin main
-git cherry-pick <hash-do-commit-consolidado>
-git push origin main
+| Ação | Comando |
+|------|---------|
+| Verificar saúde/chaves | `curl -s http://127.0.0.1:4000/health` |
+| Ver logs em tempo real | `tail -f /tmp/openrouter-proxy.log` |
+| Listar processo ativo | `pgrep -af "uvicorn main:app"` |
+| Encerrar proxy em background | `pkill -f "uvicorn main:app"` |
 
-# 6. Atualizar CHANGELOG.md e criar tag semântica
-git tag v1.1.0
-git push origin v1.1.0
-```
-
-### Fluxo 2 — Correção em produção
-
-```bash
-# 1. Partir da produção
-git checkout main
-git pull origin main
-
-# 2. Criar a branch de correção
-git checkout -b fix/correcao-botao-copiar
-
-# 3. Corrigir e commitar
-git add .
-git commit -m "fix: corrigir botão copiar comando"
-
-# 4. Abrir Pull Request contra main com merge "Squash and merge"
-
-# 5. Após o merge em main, atualizar CHANGELOG.md, tag e sincronizar com develop
-git cherry-pick <hash-do-commit-de-correcao>
-git checkout feature/develop
-git pull origin feature/develop
-git cherry-pick <hash-do-commit-de-correcao>
-git push origin feature/develop
-```
-
-## Regras Gerais
-
-- Todas as Pull Requests usam **Squash and merge**; nenhum merge direto (merge commit) ou rebase and merge nas branches protegidas.
-- Nunca commitar diretamente em `main` nem em `feature/develop`; todo código passa por Pull Request.
-- Tags semânticas seguem o formato `vX.Y.Z` (versionamento semântico).
+---
 
 ## Referência Rápida
 
-Consulte também [`CLAUDE.md`](./CLAUDE.md) — seção **"Convenção de Branches e Pull Requests"**.
+- **Fluxo completo de Git (branches, commits, PRs, releases, hotfix, SemVer e rollback):** consulte [`docs/GIT_DEV_WORKFLOW.md`](./docs/GIT_DEV_WORKFLOW.md).
+- **Convenções do projeto:** consulte também `CLAUDE.md` — seção *"Convenção de Branches e Pull Requests"*.

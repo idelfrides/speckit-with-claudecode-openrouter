@@ -3,6 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-DJM08H661L"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-DJM08H661L');
+  </script>
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
   <link rel="apple-touch-icon" href="favicon.ico">
@@ -12,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=41">
+  <link rel="stylesheet" href="css/styles.css?v=46">
   <link rel="stylesheet" href="css/autor_style.css?v=1">
 </head>
 <body class="autor-page">
@@ -30,6 +38,7 @@
   <header>
     <div class="logo">
       <a href="index.html"><span class="accent">&lt;/&gt;</span> Spec Kit Guide</a>
+      <a href="https://github.com/idelfrides/poc-speckit-with-claudecode-openrouter/releases" target="_blank" rel="noopener noreferrer" class="version-badge version-badge--nav" data-app-version>v1.1.0</a>
     </div>
     <button class="hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false">
       <span></span><span></span><span></span>
@@ -87,6 +96,10 @@
 
   <!-- Rodapé -->
   <footer>
+    <div class="footer-brand-wrap">
+      <a href="index.html" class="footer-brand">Spec Kit Guide</a>
+      <a href="https://github.com/idelfrides/poc-speckit-with-claudecode-openrouter/releases" target="_blank" rel="noopener noreferrer" class="version-badge version-badge--footer" data-app-version>v1.1.0</a>
+    </div>
     <p>Workflow Spec Kit + Claude Code + OpenRouter — Português do Brasil (pt-BR) &middot; 2026</p>
     <p class="copyright">© 2026 Idelfrides Jorge — Spec Kit + Claude Code + OpenRouter Guide. Todos os direitos reservados.</p>
     <p>
@@ -104,6 +117,6 @@
   </button>
 
   <script src="js/data.js"></script>
-  <script src="js/app.js?v=2"></script>
+  <script src="js/app.js?v=1.1.0"></script>
 </body>
 </html>

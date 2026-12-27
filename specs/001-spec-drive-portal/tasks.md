@@ -25,7 +25,7 @@
 **Purpose**: Project initialization and visual design tokens extracted from the local design system skill.
 
 - [x] T001 Create directory structure `css/` and `js/` at repository root
-- [x] T002 Read `.claude/skills/design-system-neon-cyan/SKILL.md` and extract color tokens (--bg-primary #0B0E14, --bg-surface #1F428C, --accent-primary #00FEFC, --accent-secondary #00F0FF, --accent-tertiary #00F0FF, --accent-success #00FEFC, --text-primary #F4F6FB, --text-secondary #C9D6EA, --text-muted #8FA8C4, --border rgba(0, 254, 252, 0.3)) into `css/styles.css`
+- [x] T002 Read `.claude/skills/design-system-cyber-dark-electric-neon/SKILL.md` and extract color tokens (--bg-primary #0B0E14, --bg-surface #1F428C, --accent-primary #00FEFC, --accent-secondary #00F0FF, --accent-tertiary #00F0FF, --accent-success #00FEFC, --text-primary #F4F6FB, --text-secondary #C9D6EA, --text-muted #8FA8C4, --border rgba(0, 254, 252, 0.3)) into `css/styles.css`
 - [x] T003 [P] Extract typography and spacing tokens from `SKILL.md` into `css/styles.css`
 - [x] T004 [P] Extract visual effect tokens (glowing neon shadows, hover scale(1.02), transitions all 0.3s ease, glassmorphism backdrop-filter, animated background) into `css/styles.css`
 - [x] T005 [P] Extract Mobile-First rules (breakpoints 360px to 1920px+, mobile-first media queries) into `css/styles.css`
@@ -104,7 +104,7 @@
 **Purpose**: Features adicionais implementadas e validadas para a Release v1.0.0, sincronizadas com os specs.
 
 - [x] T040 [FEAT-05] Implement persistent Scroll-Spy (`configurarEstadoAtivoNavbar` in `js/app.js`) with `IntersectionObserver` and simultaneous sync between desktop and drawer mobile links per FR-008
-- [x] T041 [FEAT-08] Implement collapsible System Requirements accordion (`<details>`/`<summary>` with `.sys-req-*` classes) in `#instalacao` section of `index.html`, styled exclusively in `css/styles.css` per A5
+- [x] T041 [FEAT-08] Implement collapsible System Requirements accordion (`<details>`/`<summary>` with `.sys-req-*` classes) in `#instalacao` section of `index.html`, styled exclusively in `css/styles.css` per regra a) da Constitution (CSS exclusivamente em `css/styles.css`)
 
 ---
 
@@ -112,7 +112,7 @@
 
 **Purpose**: Improvements and validation affecting all user stories; final gate before implementation is considered complete.
 
-- [x] T025 Review adherence to `checklists/requirements.md` (spec-quality checklist) and resolve any `[Gap]`, `[Ambiguity]`, `[Conflict]` items — resolved per `/speckit-analyze` (A1–A10)
+- [x] T025 Review adherence to `checklists/requirements.md` (spec-quality checklist) and resolve any `[Gap]`, `[Ambiguity]`, `[Conflict]` items — resolved per `/speckit-analyze` report (duplication, terminology, ambiguity, and data-consistency findings remediated)
 - [x] T026 Test responsiveness from 360px to 1920px+ (mobile hamburger menu, touch targets, layout integrity at all breakpoints) — validated
 - [x] T027 Ensure full compatibility for static deployment on GitHub Pages (root-level `index.html`, `css/`, `js/`, no backend, no bundler, no database) — validated
 
@@ -213,13 +213,13 @@ O estado atual da branch `feature/multiTheme` contempla os 5 temas oficiais de D
 
 **Outcome**: `tasks_appended` — all implementation code exists in the repository root (`index.html`, `css/styles.css`, `css/autor_style.css`, `js/data.js`, `js/app.js`) and has been validated for Release v1.0.0. All tasks below are completed.
 
-- [x] T028 Implement Hero & SDD section in `index.html` (SDD definition, anti-hallucination benefit) per FR-001, FR-002 — completed (v1.0.0)
-- [x] T029 Implement interactive 9-command `/speckit-*` flow diagram in `js/app.js` (highlights selected command, correct order) per FR-002, SC-001 — completed (v1.0.0)
-- [x] T030 Implement Installation & Dependencies section in `index.html` with "Copiar comando" buttons per FR-003, FR-010 — completed (v1.0.0)
-- [x] T031 Implement Free Claude Code via OpenRouter Brazil 2026 section in `index.html` (8 env vars/models, `:free` models, rate-limit best practices) per FR-004, SC-003 — completed (v1.0.0)
-- [x] T032 Implement Interactive `/speckit-*` Laboratory in `index.html`/`js/app.js` (command selector, involved `.specify/` files, example prompts, progress checklist) per FR-005 — completed (v1.0.0)
-- [x] T033 Implement progress checklist persisted in `localStorage` (key `speckit_checklist_progress`) per FR-007, SC-004 — completed (v1.0.0)
-- [x] T034 Implement Technologies Matrix (filterable cards/table: name, version, official link, category incl. OpenRouter free setup) per FR-006, FR-010, SC-006 — completed (v1.0.0)
+- [x] T028 Verify Hero & SDD section in `index.html` implements FR-001, FR-002 (SDD definition, anti-hallucination benefit, interactive 9-command diagram) — validated (v1.0.0)
+- [x] T029 Verify interactive 9-command `/speckit-*` flow diagram in `js/app.js` implements FR-002, SC-001 (highlights selected command, correct order) — validated (v1.0.0)
+- [x] T030 Verify Installation & Dependencies section in `index.html` implements FR-003, FR-010 ("Copiar comando" buttons per command) — validated (v1.0.0)
+- [x] T031 Verify Free Claude Code via OpenRouter Brazil 2026 section in `index.html` implements FR-004, SC-003 (8 env vars/models, `:free` models, rate-limit best practices) — validated (v1.0.0)
+- [x] T032 Verify Interactive `/speckit-*` Laboratory in `index.html`/`js/app.js` implements FR-005 (command selector, involved `.specify/` files, example prompts, progress checklist) — validated (v1.0.0)
+- [x] T033 Verify progress checklist persisted in `localStorage` (key `speckit_checklist_progress`) implements FR-007, SC-004 — validated (v1.0.0)
+- [x] T034 Verify Technologies Matrix (filterable cards/table: name, version, official link, category incl. OpenRouter free setup) implements FR-006, FR-010, SC-006 — validated (v1.0.0)
 - [x] T035 Implement mobile-first responsive CSS (360px–1920px+, hamburger menu, touch targets, reading progress bar) per FR-008, SC-005 — completed (v1.0.0)
 - [x] T036 Extract design-system tokens from `.claude/skills/design-system-cyber-dark-electric-neon/SKILL.md` into `css/styles.css` (neon palette, glowing shadows, hover scale, transitions, glassmorphism) per Constitution II — completed (v1.0.0)
 - [x] T037 Ensure all visible copy, code comments and docs in `index.html`/`js/data.js`/`js/app.js` are in Portuguese do Brasil (pt-BR) per FR-009, Constitution Conteúdo e Idioma — completed (v1.0.0)

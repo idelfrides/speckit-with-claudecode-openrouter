@@ -11,11 +11,14 @@
   // ---------- Constantes ----------
   const STORAGE_KEY = 'speckit_checklist_progress';
   const FALLBACK_MSG = 'Em breve — conteúdo deste comando será adicionado em uma próxima atualização.';
+  const APP_VERSION = 'v1.1.0';
+  const RELEASES_URL = 'https://github.com/idelfrides/poc-speckit-with-claudecode-openrouter/releases';
 
   // ---------- Estado ----------
   let estado = {
     comandosConcluidos: new Set(), // IDs de comandos marcados no checklist
-    comandoAtivoId: null           // ID do comando aberto no card de detalhes do laboratório
+    comandoAtivoId: null,          // ID do comando aberto no card de detalhes do laboratório
+    matrizExpandida: false         // FEAT-21: controle de expansão da Matriz de Tecnologias
   };
 
   // ---------- Referências DOM ----------
@@ -38,6 +41,19 @@
     navMenuLinks: document.querySelectorAll('.nav-menu a')
   };
 
+  // ---------- FEAT-19: Fonte única de versão da aplicação ----------
+  // Todas as alterações de release exigem editar apenas esta linha (APP_VERSION).
+  function aplicarVersaoApp() {
+    document.querySelectorAll('[data-app-version]').forEach((el) => {
+      el.textContent = APP_VERSION;
+      if (el.tagName === 'A') {
+        el.href = RELEASES_URL;
+        el.target = '_blank';
+        el.rel = 'noopener noreferrer';
+      }
+    });
+  }
+
   // ---------- Inicialização ----------
   function init() {
     carregarProgresso();
@@ -54,6 +70,7 @@
     configurarAccordionRequisitos();
     configurarRetryRateLimit();
     configurarEstadoAtivoNavbar();
+    aplicarVersaoApp();
     renderizarPaginaAutor();
   }
 
@@ -493,24 +510,25 @@
     }, 2200);
   }
 
-  // ---------- Card colapsável "Requisitos do Sistema" — indicador de expansão (BUG-02) ----------
+  // ---------- Card(s) colapsável(is) "Requisitos do Sistema" — indicador de expansão (BUG-02 / FEAT-17) ----------
   function configurarAccordionRequisitos() {
-    const details = document.querySelector('.sys-req-accordion');
-    const hint = document.getElementById('sys-req-hint');
-    const summary = details ? details.querySelector('.sys-req-summary') : null;
-    if (!details || !hint || !summary) return;
+    document.querySelectorAll('.sys-req-accordion').forEach(details => {
+      const hint = details.querySelector('.sys-req-hint');
+      const summary = details.querySelector('.sys-req-summary');
+      if (!details || !hint || !summary) return;
 
-    function atualizarEstado() {
-      const aberto = details.open;
-      hint.textContent = aberto ? 'Clique para encolher' : 'Clique para expandir';
-      const toggle = details.querySelector('.sys-req-toggle');
-      if (toggle) toggle.setAttribute('data-estado', aberto ? 'aberto' : 'fechado');
-      summary.setAttribute('aria-expanded', aberto ? 'true' : 'false');
-    }
+      function atualizarEstado() {
+        const aberto = details.open;
+        hint.textContent = aberto ? 'Clique para encolher' : 'Clique para expandir';
+        const toggle = details.querySelector('.sys-req-toggle');
+        if (toggle) toggle.setAttribute('data-estado', aberto ? 'aberto' : 'fechado');
+        summary.setAttribute('aria-expanded', aberto ? 'true' : 'false');
+      }
 
-    details.addEventListener('toggle', atualizarEstado);
-    // Define o estado inicial no carregamento da página
-    atualizarEstado();
+      details.addEventListener('toggle', atualizarEstado);
+      // Define o estado inicial no carregamento da página
+      atualizarEstado();
+    });
   }
 
   // ---------- Fallback: limpeza de localStorage ----------
@@ -929,8 +947,13 @@ function renderizarPaginaAutor() {
     // o botão "Todos" voltava a ficar marcado porque o HTML era regenerado
     // com a classe `active` sempre nele.
     if (els.techFilters.querySelectorAll('.tech-filter').length === 0) {
+      const expandido = estado.matrizExpandida;
+      const btnTexto = expandido ? 'Retrair Todos' : 'Ver Todos';
+      const btnAriaExpanded = expandido ? 'true' : 'false';
+      const btnActive = expandido ? 'active' : '';
+      const btnAriaPressed = expandido ? 'true' : 'false';
       els.techFilters.innerHTML = `
-        <button class="tech-filter active" data-categoria="todos" aria-pressed="true">Todos</button>
+        <button class="tech-filter ${btnActive}" data-categoria="todos" aria-pressed="${btnAriaPressed}" aria-expanded="${btnAriaExpanded}">${btnTexto}</button>
         ${categorias
           .map(
             cat =>
@@ -944,18 +967,67 @@ function renderizarPaginaAutor() {
     // Vincula o listener de clique a cada botão de filtro (feito uma única vez).
     els.techFilters.querySelectorAll('.tech-filter').forEach(btn => {
       btn.addEventListener('click', () => {
-        // Remove o destaque ativo de TODOS os botões (incluindo "Todos")
-        els.techFilters.querySelectorAll('.tech-filter').forEach(b => {
-          b.classList.remove('active');
-          b.setAttribute('aria-pressed', 'false');
-        });
-        // Aplica o destaque exclusivamente ao botão selecionado
-        btn.classList.add('active');
-        btn.setAttribute('aria-pressed', 'true');
-        // Renderiza apenas os cards da categoria selecionada
-        renderizarCardsTecnologias(btn.getAttribute('data-categoria'));
+        const categoria = btn.getAttribute('data-categoria');
+        const ehToggle = categoria === 'todos';
+
+        if (ehToggle) {
+          // Toggle de expansão: alterna entre mostrar todos e colapsar tudo
+          if (estado.matrizExpandida) {
+            // Está expandido → retrair tudo
+            estado.matrizExpandida = false;
+            btn.textContent = 'Ver Todos';
+            btn.setAttribute('aria-expanded', 'false');
+            btn.classList.remove('active');
+            btn.setAttribute('aria-pressed', 'false');
+            els.techGrid.classList.add('matriz-collapsed');
+          } else {
+            // Está colapsado → expandir todos
+            estado.matrizExpandida = true;
+            btn.textContent = 'Retrair Todos';
+            btn.setAttribute('aria-expanded', 'true');
+            btn.classList.add('active');
+            btn.setAttribute('aria-pressed', 'true');
+            els.techGrid.classList.remove('matriz-collapsed');
+            renderizarCardsTecnologias('todos');
+          }
+          // Sincroniza destaque dos demais botões de categoria
+          els.techFilters.querySelectorAll('.tech-filter').forEach(b => {
+            if (b !== btn) {
+              b.classList.remove('active');
+              b.setAttribute('aria-pressed', 'false');
+            }
+          });
+        } else {
+          // Clicou em uma categoria específica: mostra apenas essa categoria
+          estado.matrizExpandida = false;
+          // Destaque apenas na categoria selecionada
+          els.techFilters.querySelectorAll('.tech-filter').forEach(b => {
+            b.classList.remove('active');
+            b.setAttribute('aria-pressed', 'false');
+          });
+          btn.classList.add('active');
+          btn.setAttribute('aria-pressed', 'true');
+          // Sincroniza o botão de toggle para o estado de repouso
+          const btnToggle = els.techFilters.querySelector('[data-categoria="todos"]');
+          if (btnToggle) {
+            btnToggle.textContent = 'Ver Todos';
+            btnToggle.setAttribute('aria-expanded', 'false');
+            btnToggle.classList.remove('active');
+            btnToggle.setAttribute('aria-pressed', 'false');
+          }
+          // Remove o colapso para exibir a categoria filtrada
+          els.techGrid.classList.remove('matriz-collapsed');
+          renderizarCardsTecnologias(categoria);
+        }
       });
     });
+
+    // Estado inicial: colapsado (nenhum filtro ativo)
+    if (!filtro) {
+      els.techGrid.classList.add('matriz-collapsed');
+    } else {
+      els.techGrid.classList.remove('matriz-collapsed');
+    }
 
     // Renderiza os cards conforme o filtro inicial/requestado
     renderizarCardsTecnologias(filtro);
