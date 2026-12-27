@@ -1,0 +1,102 @@
+# Backlog & Melhorias — Release v1.3.0
+
+**Branch**: `feature/melhorias_v3`
+**Data**: 2026-12-27
+**Status**: Planejado — backlog de melhorias e documentação para a Release v1.3.0 do portal Spec Kit + Claude Code + OpenRouter Guide, após a conclusão da v1.2.0 na branch `feature/melhorias_v2`.
+**Contexto**: Este documento registra inicialmente os itens planejados para a Release v1.3.0. Nenhum arquivo de código (`index.html`, `css/`, `js/` nem artefatos da v1.2.0) é alterado por este documento; ele serve apenas como registro de backlog para implementação posterior.
+
+---
+
+## Convenções adotadas
+
+- **Ordem LIFO (Last In, First Out):** os itens mais recentes ficam sempre no topo do arquivo.
+- **Numeração contínua:** continuação da Release v1.2.0 (`FEAT-22` → `FEAT-23`+, `BUG-04` → `BUG-05`+, `DOCS-01` → `DOCS-03`).
+- **Flag de execução obrigatória:** cada item informa `Execução: [Manual | Automático]`.
+
+---
+
+### FEAT-23 — Script `.bat` para execução simplificada do servidor local Python (WSL + abertura do navegador no Windows) | Status: `[x] Concluído` | Execução: `Automático`
+
+- **Status:** `[x] Concluído`
+- **Execução:** `Automático`
+- **Contexto / Problema Observado:** Atualmente, visualizar o portal estático exige executar comandos Python manualmente no terminal (seção `1. Visualizar o Portal Estático` do `DEV_COMMANDS.md`). Isso gera fricção no fluxo de desenvolvimento e dificulta a execução "com poucos cliques", principalmente no WSL (Ubuntu), onde o servidor roda no Linux enquanto o navegador está no Windows.
+- **Especificação da Solução:** Criar um script `.bat` na raiz do projeto que, com poucos cliques (duplo clique), suba o servidor Python local exatamente conforme a seção `1. Visualizar o Portal Estático` do `DEV_COMMANDS.md`, suporte execução no WSL (Ubuntu) e abra automaticamente o navegador no Windows.
+- **Critérios de Aceitação:**
+  - Script `.bat` existente na raiz do projeto;
+  - Script inicia o servidor Python local conforme descrito na seção `1. Visualizar o Portal Estático` do `DEV_COMMANDS.md`;
+  - Execução funciona no WSL (Ubuntu) com abertura automática do navegador no Windows;
+  - Execução requer poucos cliques (duplo clique no arquivo);
+  - Nenhum outro arquivo do portal (`index.html`, `css/`, `js/`, artefatos da v1.2.0) é alterado por este item.
+  - Validacao manual necessaria: duplo clique no `start-portal.bat` no Windows para confirmar que o servidor sobe na porta 8080 e o navegador abre em `http://<IP-WSL>:8080/`.
+
+### BUG-08 — Alinhamento vertical da badge de versão (`v1.2.0`) com o título no rodapé (todas as páginas) | Status: `[Pendente]` | Execução: `Automático`
+
+- **Status:** `[Pendente]`
+- **Execução:** `Automático`
+- **Contexto / Problema Observado:** A badge de versão da release (`v1.2.0`), exibida no rodapé de todas as páginas, não está alinhada verticalmente com o título do rodapé, causando desalinhamento visual.
+- **Especificação da Solução:** Ajustar as classes `.version-badge--footer` (e relacionadas) em `css/styles.css` para alinhar verticalmente a badge com o título no rodapé de `index.html` e `autor.html`, sem CSS inline e respeitando o design system Cyber Dark Electric Neon.
+- **Critérios de Aceitação:**
+  - Badge `v1.2.0` alinhada verticalmente com o título no rodapé de `index.html` e `autor.html`;
+  - Sem CSS inline; todo estilo em `css/styles.css`, mapeado a tokens `:root`;
+  - Sem regressão visual em desktop (`1440px+`) nem mobile (`360px`);
+  - Query strings de cache-busting (`?v=`) do CSS incrementadas em `index.html` e `autor.html`.
+
+### BUG-07 — Responsividade no mobile na seção de Variáveis de Ambiente do OpenRouter (`.claude/settings.json`) em `index.html`: impedir que `CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY` ultrapasse a borda externa da div, sem causar efeito colateral nos demais itens | Status: `[Pendente]` | Execução: `Automático`
+
+- **Status:** `[Pendente]`
+- **Execução:** `Automático`
+- **Contexto / Problema Observado:** Em `index.html`, na seção de Variáveis de Ambiente do OpenRouter (`.claude/settings.json`), o valor da variável `CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY` ultrapassa a borda externa da div em telas mobile, rompendo o layout.
+- **Especificação da Solução:** Ajustar regras CSS em `css/styles.css` (quebra de palavra / tratamento de overflow do conteúdo longo) para que a variável respeite a borda externa da div container em mobile, sem causar efeito colateral nos demais itens da lista.
+- **Critérios de Aceitação:**
+  - `CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY` não ultrapassa a borda externa da div em mobile (`360px` a `1440px+`);
+  - Nenhum efeito colateral nos demais itens da seção;
+  - Sem CSS inline; todo estilo em `css/styles.css`;
+  - Query string de cache-busting (`?v=`) do CSS incrementada em `index.html`.
+
+### BUG-06 — Responsividade no mobile na seção OpenRouter (todas as páginas): ajustar as caixas numeradas internas dentro de `<details>...</details>` para que não invadam a borda externa | Status: `[Pendente]` | Execução: `Automático`
+
+- **Status:** `[Pendente]`
+- **Execução:** `Automático`
+- **Contexto / Problema Observado:** Na seção OpenRouter (todas as páginas), as caixas numeradas internas dentro de `<details>...</details>` invadem a borda externa do container em telas mobile.
+- **Especificação da Solução:** Ajustar as regras CSS das caixas numeradas internas em `css/styles.css` para que respeitem a borda externa da div container em mobile.
+- **Critérios de Aceitação:**
+  - Caixas numeradas internas de `<details>...</details>` não invadem a borda externa do container em mobile (`360px` a `1440px+`);
+  - Sem CSS inline; todo estilo em `css/styles.css`;
+  - Sem regressão visual nas demais seções ou páginas.
+
+### BUG-05 — Responsividade da `navbar` no mobile (todas as páginas) | Status: `[Pendente]` | Execução: `Automático`
+
+- **Status:** `[Pendente]`
+- **Execução:** `Automático`
+- **Contexto / Problema Observado:** A navbar no mobile apresenta dois problemas: (a) exibe o texto `</> SPEC KIT GUIDE` em vez da logo do guia; (b) a badge da versão de release fica colada no ícone de menu.
+- **Especificação da Solução:**
+  - Criar a pasta `assets/media/` e adicionar a logo transparente `S3K_CC_OP_Guide_Logo_transparente.png`;
+  - Substituir o texto `</> SPEC KIT GUIDE` pela imagem da logo em todos os dispositivos, tanto na navbar desktop quanto no drawer mobile;
+  - Ajustar o espaçamento entre a badge de versão de release e o ícone de menu no mobile para evitar que fiquem colados;
+  - Todo estilo em `css/styles.css`, sem CSS inline.
+- **Critérios de Aceitação:**
+  - Logo `assets/media/S3K_CC_OP_Guide_Logo_transparente.png` renderizada no lugar do texto `</> SPEC KIT GUIDE` em todos os dispositivos (desktop e drawer mobile);
+  - Pasta `assets/media/` criada na raiz do projeto;
+  - Badge da versão de release não fica colada no ícone de menu no mobile;
+  - Sem CSS inline; todo estilo em `css/styles.css`;
+  - Sem regressão visual em desktop (`1440px+`) nem mobile (`360px`).
+
+### DOCS-03 — Atualizar o `README.md` global: inserir link para o portal em produção entre `🇧🇷 Português do Brasil (pt-BR)` e `Sumário`, separado por linhas horizontais | Status: `[Pendente]` | Execução: `Manual`
+
+- **Status:** `[Pendente]`
+- **Execução:** `Manual`
+- **Contexto / Problema Observado:** O `README.md` global não contém um link direto para o portal em produção, dificultando o acesso dos visitantes à versão publicada do portal.
+- **Especificação da Solução:** Atualizar o `README.md` global inserindo um link para o portal em produção posicionado entre `🇧🇷 Português do Brasil (pt-BR)` e `Sumário`, separado de ambos por linhas horizontais (`---`).
+- **Critérios de Aceitação:**
+  - Link para o portal em produção presente no `README.md`;
+  - Link posicionado entre `🇧🇷 Português do Brasil (pt-BR)` e `Sumário`;
+  - Separação por linhas horizontais (`---`) acima e abaixo do link;
+  - Conteúdo em Português do Brasil (pt-BR).
+
+---
+
+## Observações
+
+- Este documento é um **backlog formal** para a Release v1.3.0. Todos os itens (FEAT-23, BUG-08, BUG-07, BUG-06, BUG-05, DOCS-03) estão **[Pendente]**.
+- Nenhum arquivo da Release v1.2.0 foi alterado por este documento; `specs/001-spec-drive-portal/ISSUES_RELEASE_v120.md` foi mantido 100% intacto.
+- Após revisão deste backlog, as melhorias planejadas poderão ser implementadas incrementalmente, respeitando a constituição e o design system do projeto.
