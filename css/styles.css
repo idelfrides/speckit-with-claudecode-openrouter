@@ -825,6 +825,10 @@ p {
 .env-var .var-name {
   color: var(--accent-primary);
   font-weight: 700;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .env-var .var-value {

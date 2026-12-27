@@ -41,9 +41,9 @@
   - Sem regressão visual em desktop (`1440px+`) nem mobile (`360px`);
   - Query strings de cache-busting (`?v=`) do CSS incrementadas em `index.html` e `autor.html`.
 
-### BUG-07 — Responsividade no mobile na seção de Variáveis de Ambiente do OpenRouter (`.claude/settings.json`) em `index.html`: impedir que `CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY` ultrapasse a borda externa da div, sem causar efeito colateral nos demais itens | Status: `[Pendente]` | Execução: `Automático`
+### BUG-07 — Responsividade no mobile na seção de Variáveis de Ambiente do OpenRouter (`.claude/settings.json`) em `index.html`: impedir que `CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY` ultrapasse a borda externa da div, sem causar efeito colateral nos demais itens | Status: `[x] Concluído` | Execução: `Automático`
 
-- **Status:** `[Pendente]`
+- **Status:** `[x] Concluído`
 - **Execução:** `Automático`
 - **Contexto / Problema Observado:** Em `index.html`, na seção de Variáveis de Ambiente do OpenRouter (`.claude/settings.json`), o valor da variável `CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY` ultrapassa a borda externa da div em telas mobile, rompendo o layout.
 - **Especificação da Solução:** Ajustar regras CSS em `css/styles.css` (quebra de palavra / tratamento de overflow do conteúdo longo) para que a variável respeite a borda externa da div container em mobile, sem causar efeito colateral nos demais itens da lista.
@@ -52,6 +52,7 @@
   - Nenhum efeito colateral nos demais itens da seção;
   - Sem CSS inline; todo estilo em `css/styles.css`;
   - Query string de cache-busting (`?v=`) do CSS incrementada em `index.html`.
+  - Validação visual manual necessária: abrir `index.html` e `autor.html` no navegador (mobile 360px, tablet, desktop) para confirmar que o identificador `CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY` não é cortado nem causa overflow horizontal.
 
 ### BUG-06 — Responsividade no mobile na seção OpenRouter (todas as páginas): ajustar as caixas numeradas internas dentro de `<details>...</details>` para que não invadam a borda externa | Status: `[x] Concluído` | Execução: `Automático`
 
