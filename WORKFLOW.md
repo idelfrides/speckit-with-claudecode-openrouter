@@ -31,9 +31,11 @@ O fluxo conecta o Claude Code à OpenRouter através de um proxy local em FastAP
 4. **Rotação e Failover automático por status HTTP:**
    - `200 OK`: contabiliza uso (`use_count`) na chave ativa e retorna a resposta.
    - `401` / `403`: desabilita a chave inválida/revogada e aciona a próxima chave ativa.
-   - `429`: coloca a chave em cooldown temporário e faz failover automático.
+   - `429`: coloca a chave em cooldown temporário (`COOLDOWN_SECONDS=60`, `main.py:38`) e faz failover automático.
    - `5xx`: tenta novamente utilizando a próxima chave disponível.
+   - **Seleção da chave ativa:** `select_key` escolhe a primeira chave disponível em ordem, ignorando chaves desabilitadas ou em cooldown (`main.py:124`).
 5. **OpenRouter API:** recebe a requisição autenticada e retorna a resposta do modelo LLM.
+   - **Modelo de referência:** `ANTHROPIC_DEFAULT_OPUS_MODEL` utiliza `nvidia/nemotron-3-ultra:free` (alinhado em `data-model.md`, `CLAUDE.md` e `README.md`).
 
 ### Segurança e isolamento
 
