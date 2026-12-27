@@ -29,6 +29,7 @@
 - ⚙️ [Como Configurar e Executar Localmente](#️-como-configurar-e-executar-localmente)
 - 🔄 [Fluxo de Trabalho com Spec Kit](#-fluxo-de-trabalho-com-spec-kit-executado-nesta-release-v100)
 - 🔄 [Convenção de Branches e Pull Requests](#-convenção-de-branches-e-pull-requests)
+- 🔑 [Gestão Automática de API Keys (Proxy Local OpenRouter)](#-gestão-automática-de-api-keys-proxy-local-openrouter)
 - 🚀 [Deploy no GitHub Pages](#-deploy-no-github-pages)
 - 🗺️ [Melhorias Futuras (Roadmap v1.1.0)](#️-melhorias-futuras-roadmap-v110)
 - 🔗 [Referências Oficiais](#-referências-oficiais)
@@ -196,6 +197,14 @@ O projeto adota o fluxo de branches documentado em [`WORKFLOW.md`](./WORKFLOW.md
 - **Correções:** branches `fix/[nome]`, `hotfix/[nome]` ou `docs/[nome]` partem de `main`, com Pull Request com destino `main` e merge **Squash and merge**; após o merge, atualizar o `CHANGELOG.md`, criar a tag na `main` e fazer `cherry-pick` do commit de correção de volta para `feature/develop`.
 
 Consulte [`WORKFLOW.md`](./WORKFLOW.md) para o diagrama oficial, a tabela resumo comparativa entre os dois fluxos e exemplos práticos de comandos Git.
+
+---
+
+## 🔑 Gestão Automática de API Keys (Proxy Local OpenRouter)
+
+O ambiente utiliza um proxy local em FastAPI (`tools/openrouter-proxy/`) integrado à função `claude` no Fish shell para rotacionar automaticamente múltiplas chaves da OpenRouter com failover (`401`/`403`, `429`, `5xx`), mantendo as chaves reais isoladas no `.env` e dispensando o login direto na Anthropic.
+
+[Ver arquitetura e comandos no WORKFLOW.md](./WORKFLOW.md#proxy-local-openrouter-e-rotação-automática-de-api-keys-feat-16)
 
 ---
 
