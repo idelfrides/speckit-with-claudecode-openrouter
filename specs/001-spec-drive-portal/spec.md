@@ -105,7 +105,7 @@ O visitante acessa a Matriz de Tecnologias, Versões e Links e consulta, para ca
 - **FR-005**: Usuário MUST explorar cada comando /speckit-* em um Laboratório Interativo, vendo arquivos `.specify/` envolvidos, exemplos reais de prompts e podendo marcar um checklist de progresso.
 - **FR-006**: Usuário MUST consultar uma Matriz de Tecnologias, Versões e Links com versão de referência e link oficial para cada ferramenta.
 - **FR-007**: Usuário MUST ter o progresso do checklist de progresso persistido entre sessões.
-- **FR-008**: Usuário MUST navegar por todo o portal em dispositivos de 360px a 1920px+ sem quebra de layout.
+- **FR-008**: Usuário MUST navegar por todo o portal em dispositivos de 360px a 1920px+ sem quebra de layout, incluindo a barra de progresso de leitura fixa no topo visível em todos os tamanhos de tela.
 - **FR-009**: Usuário MUST consumir todo o conteúdo visível em Português do Brasil (pt-BR).
 - **FR-010**: Usuário MUST encontrar versão explícita, botão de cópia e link oficial para cada comando, ferramenta, dependência e modelo de IA citado no site.
 
