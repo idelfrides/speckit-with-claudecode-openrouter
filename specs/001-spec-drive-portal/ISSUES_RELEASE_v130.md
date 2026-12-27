@@ -64,9 +64,9 @@
   - Sem CSS inline; todo estilo em `css/styles.css`;
   - Sem regressão visual nas demais seções ou páginas.
 
-### BUG-05 — Responsividade da `navbar` no mobile (todas as páginas) | Status: `[Pendente]` | Execução: `Automático`
+### BUG-05 — Responsividade da `navbar` no mobile (todas as páginas) | Status: `[x] Concluído` | Execução: `Automático`
 
-- **Status:** `[Pendente]`
+- **Status:** `[x] Concluído`
 - **Execução:** `Automático`
 - **Contexto / Problema Observado:** A navbar no mobile apresenta dois problemas: (a) exibe o texto `</> SPEC KIT GUIDE` em vez da logo do guia; (b) a badge da versão de release fica colada no ícone de menu.
 - **Especificação da Solução:**
@@ -80,6 +80,7 @@
   - Badge da versão de release não fica colada no ícone de menu no mobile;
   - Sem CSS inline; todo estilo em `css/styles.css`;
   - Sem regressão visual em desktop (`1440px+`) nem mobile (`360px`).
+  - Validacao visual manual necessaria: abrir `index.html` e `autor.html` no navegador (desktop e mobile / WSL) para confirmar que a logo renderiza corretamente e a badge de versao nao fica colada no icone de menu.
 
 ### DOCS-03 — Atualizar o `README.md` global: inserir link para o portal em produção entre `🇧🇷 Português do Brasil (pt-BR)` e `Sumário`, separado por linhas horizontais | Status: `[Pendente]` | Execução: `Manual`
 

@@ -164,7 +164,7 @@ header {
   left: 0;
   right: 0;
   width: 100%;
-  height: 72px;
+  min-height: 72px;
   background: var(--bg-header);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
@@ -200,15 +200,24 @@ header::after {
   gap: 0.5rem;
   min-width: 0;
   overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
   position: relative;
   z-index: 2;
+  flex-shrink: 1;
 }
 
 .logo .accent {
   color: var(--accent-primary);
   text-shadow: 0 0 12px var(--shadow-glow);
+}
+
+.logo-img {
+  display: block;
+  width: auto;
+  height: clamp(54px, 14vw, 58px);
+  max-height: 58px;
+  object-fit: contain;
+  flex-shrink: 0;
+  max-width: 100%;
 }
 
 /* Drawer mobile: irmão direto do header, cobre a tela inteira */
@@ -1668,12 +1677,28 @@ section > * {
 
   .flow-track { gap: 0.75rem; }
   .flow-step { min-width: 110px; padding: 1rem; }
+
+  /* Logo responsiva no tablet */
+  .logo-img {
+    height: clamp(64px, 11vw, 68px);
+    max-height: 68px;
+  }
 }
 
 /* ---------- Desktop: 1024px a 1920px+ ---------- */
 @media (min-width: 1024px) {
+  header {
+    min-height: 90px;
+  }
+
   .tech-grid {
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  }
+
+  /* Logo responsiva no desktop */
+  .logo-img {
+    height: clamp(72px, 11vw, 80px);
+    max-height: 80px;
   }
 }
 
@@ -2109,6 +2134,7 @@ details[open] > .sys-req-summary .sys-req-toggle .sys-req-chevron {
 
 .version-badge--nav {
   margin-left: 0.6rem;
+  flex-shrink: 0;
 }
 
 .version-badge--footer {
