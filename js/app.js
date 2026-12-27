@@ -11,7 +11,7 @@
   // ---------- Constantes ----------
   const STORAGE_KEY = 'speckit_checklist_progress';
   const FALLBACK_MSG = 'Em breve — conteúdo deste comando será adicionado em uma próxima atualização.';
-  const APP_VERSION = 'v1.1.0';
+  const APP_VERSION = 'v1.2.0';
   const RELEASES_URL = 'https://github.com/idelfrides/poc-speckit-with-claudecode-openrouter/releases';
 
   // ---------- Estado ----------
