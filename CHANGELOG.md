@@ -75,6 +75,8 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR
 ### Corrigido / Mitigado
 - **`BUG-01` (Mitigação Temporária):** Comentados os botões *"Copiar comando"* e *"Copiar configuração"* no `index.html` devido a falha intermitente de cópia em parte dos cards, preservando a integridade visual da interface até a correção definitiva na `v1.1.0`.
 
+
 [Unreleased]: https://github.com/idelfrides/speckit-with-claudecode-openrouter/compare/v1.0.0...HEAD
+[1.2.0]: https://github.com/idelfrides/speckit-with-claudecode-openrouter/pull/5
 [1.1.0]: https://github.com/idelfrides/speckit-with-claudecode-openrouter/pull/2
 [1.0.0]: https://github.com/idelfrides/speckit-with-claudecode-openrouter/pull/1
