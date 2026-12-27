@@ -53,9 +53,9 @@
   - Sem CSS inline; todo estilo em `css/styles.css`;
   - Query string de cache-busting (`?v=`) do CSS incrementada em `index.html`.
 
-### BUG-06 — Responsividade no mobile na seção OpenRouter (todas as páginas): ajustar as caixas numeradas internas dentro de `<details>...</details>` para que não invadam a borda externa | Status: `[Pendente]` | Execução: `Automático`
+### BUG-06 — Responsividade no mobile na seção OpenRouter (todas as páginas): ajustar as caixas numeradas internas dentro de `<details>...</details>` para que não invadam a borda externa | Status: `[x] Concluído` | Execução: `Automático`
 
-- **Status:** `[Pendente]`
+- **Status:** `[x] Concluído`
 - **Execução:** `Automático`
 - **Contexto / Problema Observado:** Na seção OpenRouter (todas as páginas), as caixas numeradas internas dentro de `<details>...</details>` invadem a borda externa do container em telas mobile.
 - **Especificação da Solução:** Ajustar as regras CSS das caixas numeradas internas em `css/styles.css` para que respeitem a borda externa da div container em mobile.
@@ -63,6 +63,7 @@
   - Caixas numeradas internas de `<details>...</details>` não invadem a borda externa do container em mobile (`360px` a `1440px+`);
   - Sem CSS inline; todo estilo em `css/styles.css`;
   - Sem regressão visual nas demais seções ou páginas.
+  - Validacao visual manual necessaria: abrir `index.html` e `autor.html` no navegador (mobile 360px, tablet, desktop) para confirmar que os cards numerados dentro de `<details>` na seção OpenRouter nao encostam na borda externa ciano e nao ha overflow horizontal.
 
 ### BUG-05 — Responsividade da `navbar` no mobile (todas as páginas) | Status: `[x] Concluído` | Execução: `Automático`
 
