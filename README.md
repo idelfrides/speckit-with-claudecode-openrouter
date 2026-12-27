@@ -9,7 +9,7 @@
 
 ***Guia prático para desenvolvedores e entusiastas criarem software de forma rápida, profissional, eficiente e com o menor custo possível usando Spec Kit, Claude Code e OpenRouter (:free).***
 
-[![release](https://img.shields.io/badge/release-v1.0.0-blue)](https://github.com/idelfrides/speckit-with-claudecode-openrouter/releases/tag/v1.0.0)
+[![release](https://img.shields.io/badge/release-v1.2.0-blue)](https://github.com/idelfrides/speckit-with-claudecode-openrouter/releases/tag/v1.2.0)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 [![deploy](https://img.shields.io/badge/deploy-GitHub%20Pages-blue)](https://idelfrides.github.io/speckit-with-claudecode-openrouter/)
 [![stack](https://img.shields.io/badge/stack-HTML5%20%C2%B7%20CSS3%20%C2%B7%20JS%20Vanilla-cyan)](https://github.com/idelfrides/speckit-with-claudecode-openrouter)
@@ -31,9 +31,9 @@
 - 🔄 [Convenção de Branches e Pull Requests](#-convenção-de-branches-e-pull-requests)
 - 🔑 [Gestão Automática de API Keys (Proxy Local OpenRouter)](#-gestão-automática-de-api-keys-proxy-local-openrouter)
 - 🚀 [Deploy no GitHub Pages](#-deploy-no-github-pages)
-- 🗺️ [Melhorias Futuras (Roadmap v1.1.0)](#️-melhorias-futuras-roadmap-v110)
-- 🔗 [Referências Oficiais](#-referências-oficiais)
 - 📄 [Licença](#-licença)
+- 🔗 [Referências Oficiais](#-referências-oficiais)
+<!-- - 🗺️ [Melhorias Futuras (Roadmap v1.1.0)](#️-melhorias-futuras-roadmap-v110) -->
 
 ---
 
@@ -208,7 +208,7 @@ O ambiente utiliza um proxy local em FastAPI (`tools/openrouter-proxy/`) integra
 
 ---
 
-## 🚀 Entregas da Release v1.1.0
+<!-- ## 🚀 Entregas da Release v1.1.0
 
 Todas as melhorias e correções da Release v1.1.0 já foram aplicadas e validadas na branch `feature/melhorias_v1`, estando prontas para lançamento oficial na release `v1.1.0`. O detalhamento completo, critérios de aceite e status de cada item estão no backlog técnico do projeto:
 
@@ -223,7 +223,7 @@ Todas as melhorias e correções da Release v1.1.0 já foram aplicadas e validad
 | **`BUG-03`** | Correção | Navbar fixa no topo em viewports mobile | ✅ Aplicado (v1.1.0) |
 
 > 📋 **Acompanhe o detalhamento completo, critérios de aceite e status de cada item em [`specs/001-spec-drive-portal/ISSUES_RELEASE_v110.md`](./specs/001-spec-drive-portal/ISSUES_RELEASE_v110.md).**
-
+ -->
 
 ## 🔗 Referências Oficiais
 
