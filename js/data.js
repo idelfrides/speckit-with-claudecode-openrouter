@@ -183,12 +183,12 @@ const TECNOLOGIAS = [
     linkOficial: 'https://git-scm.com/',
     categoria: 'Controle de Versão'
   },
-  // {
-  //   nome: 'Node.js',
-  //   versao: '20.x',
-  //   linkOficial: 'https://nodejs.org/',
-  //   categoria: 'Runtime JavaScript'
-  // },
+  {
+    nome: 'Node.js',
+    versao: '12.22.9',
+    linkOficial: 'https://nodejs.org/',
+    categoria: 'Linguagem de Programação'
+  },
   {
     nome: 'HTML5',
     versao: '5.2',
