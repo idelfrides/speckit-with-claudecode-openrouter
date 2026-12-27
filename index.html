@@ -3,6 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-DJM08H661L"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-DJM08H661L');
+  </script>
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
   <link rel="apple-touch-icon" href="favicon.ico">
@@ -12,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=45">
+  <link rel="stylesheet" href="css/styles.css?v=54">
 </head>
 <body>
 
@@ -29,6 +37,7 @@
   <header>
     <div class="logo">
       <a href="#hero"><span class="accent">&lt;/&gt;</span> Spec Kit Guide</a>
+      <a href="https://github.com/idelfrides/poc-speckit-with-claudecode-openrouter/releases" target="_blank" rel="noopener noreferrer" class="version-badge version-badge--nav" data-app-version>v1.1.0</a>
     </div>
     <button class="hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false">
       <span></span><span></span><span></span>
@@ -187,7 +196,7 @@
       <div class="card">
         <div class="card-header has-copy-btn">
           <h3>1. uv (Gerenciador de Pacotes e Projetos Python moderno e     ultrarrápido)</h3>
-          <button class="copy-btn copy-btn--card" data-copy="curl -LsSf https://astral.sh/uv/install.sh | sh" data-tooltip="Copiar comando" aria-label="Copiar comando" title="Copiar comando">
+          <button class="copy-btn copy-btn--card" data-copy="curl -LsSf https://astral.sh/uv/install.sh | sh" data-tooltip="Copiar comando" aria-label="Copiar comando">
             <svg class="copy-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M9 5H7a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z"/></svg>
             <svg class="copy-icon copy-icon--check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg>
           </button>
@@ -204,7 +213,7 @@
         </div>
         <div class="code-block has-copy-btn">
           <pre><code>sudo apt update && sudo apt install python3 python3-pip python3-venv -y</code></pre>
-          <button class="copy-btn copy-btn--block" data-copy="sudo apt update && sudo apt install python3 python3-pip python3-venv -y" data-tooltip="Copiar comando" aria-label="Copiar comando" title="Copiar comando">
+          <button class="copy-btn copy-btn--block tooltip-left" data-copy="sudo apt update && sudo apt install python3 python3-pip python3-venv -y" data-tooltip="Copiar comando" aria-label="Copiar comando">
             <svg class="copy-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M9 5H7a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z"/></svg>
             <svg class="copy-icon copy-icon--check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg>
           </button>
@@ -213,7 +222,7 @@
           Usando o <em>uv</em> (Alternativa moderna e rápida)</p>
         <div class="code-block has-copy-btn">
           <pre><code>uv python install 3.12</code></pre>
-          <button class="copy-btn copy-btn--block" data-copy="uv python install 3.12" data-tooltip="Copiar comando" aria-label="Copiar comando" title="Copiar comando">
+          <button class="copy-btn copy-btn--block tooltip-left" data-copy="uv python install 3.12" data-tooltip="Copiar comando" aria-label="Copiar comando">
             <svg class="copy-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M9 5H7a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z"/></svg>
             <svg class="copy-icon copy-icon--check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg>
           </button>
@@ -225,7 +234,7 @@
       <div class="card">
         <div class="card-header has-copy-btn">
           <h3>3. Git</h3>
-          <button class="copy-btn copy-btn--card" data-copy="sudo apt update && sudo apt install -y git" data-tooltip="Copiar comando" aria-label="Copiar comando" title="Copiar comando">
+          <button class="copy-btn copy-btn--card" data-copy="sudo apt update && sudo apt install -y git" data-tooltip="Copiar comando" aria-label="Copiar comando">
             <svg class="copy-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M9 5H7a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z"/></svg>
             <svg class="copy-icon copy-icon--check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg>
           </button>
@@ -239,7 +248,7 @@
       <div class="card">
         <div class="card-header has-copy-btn">
           <h3>4. Node.js</h3>
-          <button class="copy-btn copy-btn--card" data-copy="curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash - && sudo apt install -y nodejs" data-tooltip="Copiar comando" aria-label="Copiar comando" title="Copiar comando">
+          <button class="copy-btn copy-btn--card" data-copy="curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash - && sudo apt install -y nodejs" data-tooltip="Copiar comando" aria-label="Copiar comando">
             <svg class="copy-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M9 5H7a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z"/></svg>
             <svg class="copy-icon copy-icon--check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg>
           </button>
@@ -257,7 +266,7 @@
         <p class="types-instalation">macOS, Linux, WSL:</p>
         <div class="code-block has-copy-btn">
           <pre><code>curl -fsSL https://claude.ai/install.sh | bash</code></pre>
-          <button class="copy-btn copy-btn--block" data-copy="curl -fsSL https://claude.ai/install.sh | bash" data-tooltip="Copiar comando" aria-label="Copiar comando" title="Copiar comando">
+          <button class="copy-btn copy-btn--block tooltip-left" data-copy="curl -fsSL https://claude.ai/install.sh | bash" data-tooltip="Copiar comando" aria-label="Copiar comando">
             <svg class="copy-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M9 5H7a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z"/></svg>
             <svg class="copy-icon copy-icon--check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg>
           </button>
@@ -265,7 +274,7 @@
         <p class="types-instalation">Windows PowerShell:</p>
         <div class="code-block has-copy-btn">
           <pre><code>irm https://claude.ai/install.ps1 | iex</code></pre>
-          <button class="copy-btn copy-btn--block" data-copy="irm https://claude.ai/install.ps1 | iex" data-tooltip="Copiar comando" aria-label="Copiar comando" title="Copiar comando">
+          <button class="copy-btn copy-btn--block tooltip-left" data-copy="irm https://claude.ai/install.ps1 | iex" data-tooltip="Copiar comando" aria-label="Copiar comando">
             <svg class="copy-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M9 5H7a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z"/></svg>
             <svg class="copy-icon copy-icon--check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg>
           </button>
@@ -273,7 +282,7 @@
         <p class="types-instalation">Via npm | Requer Node.js 18 ou maior.</p>
         <div class="code-block has-copy-btn">
           <pre><code>npm install -g @anthropic-ai/claude-code</code></pre>
-          <button class="copy-btn copy-btn--block" data-copy="npm install -g @anthropic-ai/claude-code" data-tooltip="Copiar comando" aria-label="Copiar comando" title="Copiar comando">
+          <button class="copy-btn copy-btn--block tooltip-left" data-copy="npm install -g @anthropic-ai/claude-code" data-tooltip="Copiar comando" aria-label="Copiar comando">
             <svg class="copy-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M9 5H7a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z"/></svg>
             <svg class="copy-icon copy-icon--check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg>
           </button>
@@ -295,7 +304,7 @@
         <p class="types-instalation"> &lt; 1 &gt; </p>
         <div class="code-block has-copy-btn">
           <pre><code>uv tool install specify-cli</code></pre>
-          <button class="copy-btn copy-btn--block" data-copy="uv tool install specify-cli" data-tooltip="Copiar comando" aria-label="Copiar comando" title="Copiar comando">
+          <button class="copy-btn copy-btn--block tooltip-left" data-copy="uv tool install specify-cli" data-tooltip="Copiar comando" aria-label="Copiar comando">
             <svg class="copy-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M9 5H7a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z"/></svg>
             <svg class="copy-icon copy-icon--check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg>
           </button>
@@ -304,7 +313,7 @@
         <p class="types-instalation"> &lt; 2 &gt; </p>
         <div class="code-block has-copy-btn">
           <pre><code>specify init [YOUR_PROJECT_NAME] --integration claude</code></pre>
-          <button class="copy-btn copy-btn--block" data-copy="specify init [YOUR_PROJECT_NAME] --integration claude" data-tooltip="Copiar comando" aria-label="Copiar comando" title="Copiar comando">
+          <button class="copy-btn copy-btn--block tooltip-left" data-copy="specify init [YOUR_PROJECT_NAME] --integration claude" data-tooltip="Copiar comando" aria-label="Copiar comando">
             <svg class="copy-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M9 5H7a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z"/></svg>
             <svg class="copy-icon copy-icon--check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg>
           </button>
@@ -313,7 +322,7 @@
         <p class="types-instalation"> &lt; 3 &gt; </p>
         <div class="code-block has-copy-btn">
           <pre><code>cd [YOUR_PROJECT_NAME]</code></pre>
-          <button class="copy-btn copy-btn--block" data-copy="cd [YOUR_PROJECT_NAME]" data-tooltip="Copiar comando" aria-label="Copiar comando" title="Copiar comando">
+          <button class="copy-btn copy-btn--block tooltip-left" data-copy="cd [YOUR_PROJECT_NAME]" data-tooltip="Copiar comando" aria-label="Copiar comando">
             <svg class="copy-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M9 5H7a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z"/></svg>
             <svg class="copy-icon copy-icon--check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg>
           </button>
@@ -334,6 +343,80 @@
 
       <p>Redirecione a base URL da API do Claude Code CLI para a OpenRouter e utilize modelos gratuitos (<code>:free</code>). Configure as variáveis de ambiente abaixo:</p>
 
+      <details class="card sys-req-accordion">
+        <summary class="sys-req-summary" aria-expanded="false">
+          <h3>Criar Conta Gratuita e API Key no OpenRouter</h3>
+          <div class="sys-req-toggle" data-estado="fechado">
+            <span class="sys-req-hint" id="sys-req-hint-openrouter">Clique para expandir</span>
+            <svg class="sys-req-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </summary>
+        <div class="sys-req-body">
+          <div class="sys-req-steps">
+            <!-- Etapa 01 -->
+            <div class="or-step">
+              <div class="or-step-header">
+                <span class="or-step-badge">01</span>
+                <h4 class="or-step-title">Acesse o OpenRouter e crie uma conta gratuita</h4>
+              </div>
+              <p class="or-step-desc">Acesse <a href="https://openrouter.ai" target="_blank" rel="noopener noreferrer">https://openrouter.ai</a> e cadastre-se com Google, GitHub ou e-mail.</p>
+            </div>
+
+            <!-- Etapa 02 -->
+            <div class="or-step">
+              <div class="or-step-header">
+                <span class="or-step-badge">02</span>
+                <h4 class="or-step-title">Acesse as chaves do Workspace</h4>
+              </div>
+              <p class="or-step-desc">No menu lateral esquerdo, vá em <strong>Keys</strong> (<code>openrouter.ai/workspaces/default/keys</code>) e clique no botão <strong>+ New key</strong>, no canto superior direito.</p>
+            </div>
+
+            <!-- Etapa 03 -->
+            <div class="or-step">
+              <div class="or-step-header">
+                <span class="or-step-badge">03</span>
+                <h4 class="or-step-title">Preencha o modal <em>Create API key</em></h4>
+              </div>
+              <div class="or-fields">
+                <div class="or-field">
+                  <span class="or-field-label">Name <span class="or-field-required">obrigatório</span></span>
+                  <span class="or-field-value"><code>speckit-claudecode-OR-v1</code></span>
+                  <span class="or-field-desc">nome identificador da chave</span>
+                </div>
+                <div class="or-field">
+                  <span class="or-field-label">Tags <span class="or-field-optional">opcional</span></span>
+                  <span class="or-field-desc">par Key / Value (optional) + botão Add para organizar por projeto/ambiente</span>
+                </div>
+                <div class="or-field">
+                  <span class="or-field-label">Expiration <span class="or-field-required">obrigatório</span></span>
+                  <span class="or-field-desc">clique em Select expiration e escolha o prazo de validade</span>
+                </div>
+                <div class="or-field">
+                  <span class="or-field-label">Credit limit <span class="or-field-required">obrigatório</span></span>
+                  <span class="or-field-desc">defina um teto de uso baixo/controlado (contas gratuitas)</span>
+                </div>
+                <div class="or-field">
+                  <span class="or-field-label">Reset limit every... <span class="or-field-optional">opcional</span></span>
+                  <span class="or-field-desc">mantenha N/A ou escolha a frequência de renovação</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Etapa 04 -->
+            <div class="or-step or-step-callout">
+              <div class="or-step-header">
+                <span class="or-step-badge">04</span>
+                <h4 class="or-step-title">Crie e copie a chave</h4>
+              </div>
+              <div class="or-callout">
+                <span class="or-callout-icon">!</span>
+                <p class="or-callout-msg">Clique em <strong>Create</strong> e copie a chave gerada imediatamente (<code>sk-or-v1-...</code>). Ela é <strong>exibida apenas uma vez</strong> — configure-a na variável <code>ANTHROPIC_AUTH_TOKEN</code>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </details>
+
       <div class="card">
         <div class="card-header has-copy-btn">
           <h3>Variáveis de Ambiente do OpenRouter (.claude/settings.json)</h3>
@@ -344,7 +427,7 @@ export ANTHROPIC_DEFAULT_SONNET_MODEL=nvidia/nemotron-3.5-super-vl:free
 export ANTHROPIC_DEFAULT_OPUS_MODEL=nvidia/nemotron-3-ultra-550b-a55b:free
 export ANTHROPIC_DEFAULT_HAIKU_MODEL=scaledown/toolcall:free
 export ANTHROPIC_SMALL_FAST_MODEL=scaledown/toolcall:free
-export CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY=1" data-tooltip="Copiar configuração" aria-label="Copiar configuração" title="Copiar configuração">
+export CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY=1" data-tooltip="Copiar configuração" aria-label="Copiar configuração">
             <svg class="copy-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M9 5H7a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z"/></svg>
             <svg class="copy-icon copy-icon--check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg>
           </button>
@@ -464,6 +547,10 @@ export CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY=1" data-tooltip="Copiar config
 
   <!-- Rodapé -->
   <footer>
+    <div class="footer-brand-wrap">
+      <a href="index.html" class="footer-brand">Spec Kit Guide</a>
+      <a href="https://github.com/idelfrides/poc-speckit-with-claudecode-openrouter/releases" target="_blank" rel="noopener noreferrer" class="version-badge version-badge--footer" data-app-version>v1.1.0</a>
+    </div>
     <p>Workflow Spec Kit + Claude Code + OpenRouter — Português do Brasil (pt-BR) &middot; 2026</p>
     <p class="copyright">© 2026 Idelfrides Jorge — Spec Kit + Claude Code + OpenRouter Guide. Todos os direitos reservados.</p>
     <p>
@@ -472,6 +559,8 @@ export CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY=1" data-tooltip="Copiar config
       <a href="https://claude.com/claude-code" target="_blank" rel="noopener noreferrer">Claude Code CLI</a>
       &middot;
       <a href="https://openrouter.ai" target="_blank" rel="noopener noreferrer">OpenRouter</a>
+      &middot;
+      <a href="autor.html">Autor</a>
     </p>
   </footer>
 
@@ -481,6 +570,6 @@ export CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY=1" data-tooltip="Copiar config
   </button>
 
   <script src="js/data.js?v=1"></script>
-  <script src="js/app.js?v=8"></script>
+  <script src="js/app.js?v=1.2.0"></script>
 </body>
 </html>

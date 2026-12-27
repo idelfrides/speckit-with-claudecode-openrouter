@@ -554,6 +554,7 @@ p {
   transition: var(--transition);
   padding: 0;
   position: relative;
+  overflow: visible;
   flex-shrink: 0;
 }
 
@@ -605,16 +606,16 @@ p {
   stroke: var(--bg-canvas);
 }
 
-/* Tooltip animado via pseudo-elemento ::after (attr data-tooltip) */
+/* Tooltip animado via pseudo-elemento ::after (attr data-tooltip) — posicionado ACIMA do ícone */
 .copy-btn[data-tooltip]::after {
   content: attr(data-tooltip);
   position: absolute;
-  top: calc(100% + 8px);
+  bottom: calc(100% + 8px);
   left: 50%;
-  transform: translateX(-50%) translateY(8px);
-  background: var(--bg-surface);
+  transform: translateX(-50%) translateY(6px);
+  background: linear-gradient(135deg, rgba(5, 8, 17, 0.92), rgba(5, 8, 17, 0.85));
   color: var(--text-primary);
-  border: 1px solid var(--accent-primary);
+  border: 1px solid rgba(0, 240, 255, 0.35);
   border-radius: var(--radius-tag);
   padding: 0.25rem 0.6rem;
   font-size: 0.7rem;
@@ -624,7 +625,25 @@ p {
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.22s ease, transform 0.22s ease;
-  z-index: var(--z-modal);
+  z-index: 2100;
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.25);
+}
+
+/* Seta indicadora voltada para baixo (fica entre o botão e o tooltip) */
+.copy-btn[data-tooltip]::before {
+  content: "";
+  position: absolute;
+  bottom: calc(100% + 2px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 6px solid rgba(0, 240, 255, 0.35);
+  opacity: 0;
+  transition: opacity 0.22s ease;
+  z-index: 2100;
 }
 
 .copy-btn[data-tooltip]:hover::after,
@@ -633,11 +652,74 @@ p {
   transform: translateX(-50%) translateY(0);
 }
 
+.copy-btn[data-tooltip]:hover::before,
+.copy-btn[data-tooltip]:focus-visible::before {
+  opacity: 1;
+}
+
+/* ---------- BUG-04: Tooltip do lado esquerdo (apenas divs 2. Python, 5. Claude Code CLI e 6. Instalar e Inicializar o Spec Kit) ---------- */
+.copy-btn.tooltip-left[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  right: calc(100% + 8px);
+  left: auto;
+  bottom: auto;
+  top: 50%;
+  transform: translateY(-50%);
+  background: linear-gradient(135deg, rgba(5, 8, 17, 0.92), rgba(5, 8, 17, 0.85));
+  color: var(--text-primary);
+  border: 1px solid rgba(0, 240, 255, 0.35);
+  border-radius: var(--radius-tag);
+  padding: 0.25rem 0.6rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+  z-index: 2100;
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.25);
+}
+
+.copy-btn.tooltip-left[data-tooltip]::before {
+  content: "";
+  position: absolute;
+  right: calc(100% + 2px);
+  top: 50%;
+  left: auto;
+  bottom: auto;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border-right: 6px solid rgba(0, 240, 255, 0.35);
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  opacity: 0;
+  transition: opacity 0.22s ease;
+  z-index: 2100;
+}
+
+.copy-btn.tooltip-left[data-tooltip]:hover::after,
+.copy-btn.tooltip-left[data-tooltip]:focus-visible::after {
+  opacity: 1;
+  transform: translateY(-50%);
+}
+
+.copy-btn.tooltip-left[data-tooltip]:hover::before,
+.copy-btn.tooltip-left[data-tooltip]:focus-visible::before {
+  opacity: 1;
+}
+
 .copy-btn.copied[data-tooltip]::after {
   content: "Copiado!";
   color: var(--accent-secondary);
   border-color: var(--accent-secondary);
   box-shadow: 0 0 12px var(--shadow-glow-accent);
+}
+
+.copy-btn.copied[data-tooltip]::before {
+  border-top-color: var(--accent-secondary);
 }
 
 /* ---------- Posicionamento dos botões de cópia ---------- */
@@ -1398,6 +1480,43 @@ a.btn-primary:focus-visible {
   gap: 1rem;
 }
 
+/* ---------- FEAT-21: Colapso da Matriz de Tecnologias ---------- */
+.tech-grid.matriz-collapsed > .link-card {
+  display: none !important;
+}
+
+/* ---------- FEAT-21: Estilo do botão toggle "Ver Todos" / "Retrair Todos" ---------- */
+.tech-filter[data-categoria="todos"][aria-expanded="false"],
+.tech-filter[data-categoria="todos"].matriz-btn-repouso {
+  color: #00F0FF !important;
+  background: rgba(0, 240, 255, 0.14) !important;
+  border-color: rgba(0, 240, 255, 0.6) !important;
+  font-weight: 600 !important;
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.18) !important;
+  transition: all 0.2s ease !important;
+}
+
+.tech-filter[data-categoria="todos"][aria-expanded="false"]:hover,
+.tech-filter[data-categoria="todos"][aria-expanded="false"]:focus-visible {
+  background: rgba(0, 240, 255, 0.24) !important;
+  box-shadow: 0 0 14px rgba(0, 240, 255, 0.35) !important;
+}
+
+.tech-filter[data-categoria="todos"][aria-expanded="true"] {
+  color: var(--accent-warning) !important;
+  background: rgba(245, 158, 11, 0.16) !important;
+  border-color: rgba(245, 158, 11, 0.65) !important;
+  font-weight: 600 !important;
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.22) !important;
+  transition: all 0.2s ease !important;
+}
+
+.tech-filter[data-categoria="todos"][aria-expanded="true"]:hover,
+.tech-filter[data-categoria="todos"][aria-expanded="true"]:focus-visible {
+  background: rgba(245, 158, 11, 0.26) !important;
+  box-shadow: 0 0 14px rgba(245, 158, 11, 0.4) !important;
+}
+
 /* ---------- Rodapé ---------- */
 footer {
   position: relative;
@@ -1765,4 +1884,263 @@ details[open] > .sys-req-summary .sys-req-toggle .sys-req-chevron {
 .gratuito2026 {
   color: #F59E0B !important; /* Laranja */
   display: inline-block;
+}
+
+/* ---------- FEAT-17: Passos estilizados do acordeão "Criar Conta Gratuita e API Key no OpenRouter" ---------- */
+.sys-req-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+}
+
+.or-step {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(0, 240, 255, 0.18);
+  border-radius: var(--radius-card);
+  padding: 1rem 1.25rem;
+  transition: var(--transition);
+}
+
+.or-step:hover {
+  border-color: rgba(0, 240, 255, 0.35);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.or-step-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.or-step-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--radius-badge);
+  background: var(--accent-primary);
+  color: var(--text-on-accent);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  box-shadow: 0 0 14px var(--shadow-glow);
+}
+
+.or-step-title {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.or-step-title em {
+  color: var(--accent-secondary);
+  font-style: italic;
+}
+
+.or-step-desc {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.or-step-desc code {
+  color: var(--accent-primary);
+  font-size: 0.85em;
+}
+
+.or-fields {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.or-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.15);
+  border: 1px solid rgba(0, 240, 255, 0.12);
+  border-radius: var(--radius-tag);
+  padding: 0.625rem 0.875rem;
+}
+
+.or-field-label {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  line-height: 1;
+}
+
+.or-field-required {
+  color: var(--accent-warning);
+  font-size: 0.7rem;
+  font-weight: 700;
+  margin-left: 0.15rem;
+}
+
+.or-field-optional {
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  font-weight: 600;
+  margin-left: 0.15rem;
+  opacity: 0.8;
+}
+
+.or-field-value {
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  font-family: var(--font-mono);
+  line-height: 1.4;
+}
+
+.or-field-value code {
+  color: var(--accent-primary);
+  font-size: 0.9em;
+}
+
+.or-field-desc {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.or-step-callout {
+  border-color: rgba(251, 191, 36, 0.35);
+}
+
+.or-callout {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+  background: rgba(251, 191, 36, 0.06);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  border-radius: var(--radius-card);
+}
+
+.or-callout-icon {
+  flex-shrink: 0;
+  color: #FBBF24;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.or-callout-msg {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.or-callout-msg code {
+  color: var(--accent-primary);
+  font-size: 0.9em;
+}
+
+.or-callout-msg strong {
+  color: var(--text-primary);
+}
+
+/* Grade de campos em 2 colunas a partir de 768px, 3 colunas a partir de 1024px */
+@media (min-width: 768px) {
+  .or-fields {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .or-fields {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ---------- FEAT-19: Badge de versão da release ---------- */
+.version-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.65rem;
+  line-height: 1;
+  vertical-align: middle;
+  min-width: 2.2rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(5, 150, 105, 0.08));
+  border: 1px solid rgba(52, 211, 153, 0.4);
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  color: #34D399;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: none;
+  font-style: normal;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.version-badge::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #34D399;
+  box-shadow: 0 0 6px #34D399;
+}
+
+.version-badge--nav {
+  margin-left: 0.6rem;
+}
+
+.version-badge--footer {
+  margin-top: 0.5rem;
+  display: inline-block;
+}
+
+.version-badge:hover,
+.version-badge:focus-visible {
+  color: #6EE7B7;
+  border-color: rgba(52, 211, 153, 0.75);
+  background: rgba(16, 185, 129, 0.22);
+  box-shadow: 0 0 14px rgba(16, 185, 129, 0.35);
+  transform: translateY(-1px);
+}
+
+/* ---------- FEAT-18: Nome do portal e link Autor no rodapé ---------- */
+.footer-brand-wrap {
+  text-align: center;
+  margin-bottom: 0.75rem;
+}
+
+.footer-brand {
+  display: inline-block;
+  font-size: clamp(1.4rem, 3.2vw, 2.2rem);
+  font-weight: 700;
+  color: var(--accent-primary);
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.footer-brand:hover {
+  color: var(--accent-secondary);
+  text-shadow: 0 0 14px var(--shadow-glow);
 }
