@@ -15,6 +15,23 @@
 
 ---
 
+### FEAT-24 — Headlines alternantes no Hero: badges SVG (default) e texto, com troca automática a cada 3 minutos | Status: `[x] Concluído` | Execução: `Automático`
+
+- **Status:** `[x] Concluído`
+- **Execução:** `Automático`
+- **Contexto / Problema Observado:** O hero da página inicial exibia apenas texto corrido ("Workflow completo de desenvolvimento com" + "Spec Kit + Claude Code + OpenRouter") sem variação visual, reduzindo o impacto da seção principal do portal.
+- **Especificação da Solução:** Criado o **Headline 2** (default ao carregar) com 3 badges/logos vetoriais SVG inline limpos conectados por `+` (Spec Kit + Claude Code + OpenRouter), com estética coerente ao design system (fundo translúcido escuro, borda neon ciano/esmeralda/âmbar, `drop-shadow` leve). O **Headline 1** é o texto "Spec Kit + Claude Code + OpenRouter". Alternância infinita entre os dois a cada 180000 ms (3 minutos) via `js/app.js`, com animação CSS de entrada/saída (`opacity` + `transform: translateY`/`scale` + `filter: blur`) e `min-height` reservada no container para evitar CLS. Respeita `prefers-reduced-motion: reduce` (troca direta sem deslocamento agressivo). Mobile-first (320px–480px): `flex-wrap: wrap` e tamanho compacto, sem overflow horizontal.
+- **Critérios de Aceitação:**
+  - Headline 2 (badges SVG) exibida por padrão ao carregar a página;
+  - Headline 1 (texto) exibe "Spec Kit + Claude Code + OpenRouter";
+  - Textos inalterados: `SPEC-DRIVEN DEVELOPMENT (SDD)`, `< 100% GRATUITO >`, subtítulo e botão `Explorar o Laboratório`;
+  - Alternância automática a cada 3 minutos via `HEADLINE_SWAP_INTERVAL_MS = 180000`;
+  - Animação suave de entrada/saída com altura mínima reservada (sem salto de layout);
+  - `prefers-reduced-motion: reduce` desativa a animação (troca direta);
+  - Mobile (320px–480px) sem overflow horizontal nem ícones espremidos;
+  - Sem CSS inline; todo estilo em `css/styles.css`;
+  - Query strings de cache-busting (`?v=`) do CSS e JS atualizadas em `index.html`.
+
 ### FEAT-23 — Script `.bat` para execução simplificada do servidor local Python (WSL + abertura do navegador no Windows) | Status: `[x] Concluído` | Execução: `Automático`
 
 - **Status:** `[x] Concluído`

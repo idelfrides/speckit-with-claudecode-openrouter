@@ -1,52 +1,86 @@
 /* Portal Spec-Driven Development — Cyber Dark Electric Neon (Single Theme) */
 :root {
   /* Superfícies (Backgrounds) — Cyber Dark Electric Neon */
-  --bg-canvas: #050811;           /* Animated mesh background — Cyber Dark Ambient */
-  --bg-surface: #0A0F1D;          /* Cards & containers */
-  --bg-surface-secondary: #131B2E; /* Superfície secundária (footer, seções elevadas) */
-  --bg-header: #050811;           /* Sticky header surface */
-  --bg-footer: #050811;           /* Superfície do rodapé */
-  --bg-code: #0A0F1D;             /* Fundo de blocos de código */
-  --bg-elevated-light: rgba(15, 23, 42, 0.9);   /* Glassmorphic elevated surfaces */
-  --bg-elevated-dark: rgba(8, 13, 29, 0.8);     /* Variante escura de superfície elevada */
+  --bg-canvas: #050811;
+  /* Animated mesh background — Cyber Dark Ambient */
+  --bg-surface: #0A0F1D;
+  /* Cards & containers */
+  --bg-surface-secondary: #131B2E;
+  /* Superfície secundária (footer, seções elevadas) */
+  --bg-header: #050811;
+  /* Sticky header surface */
+  --bg-footer: #050811;
+  /* Superfície do rodapé */
+  --bg-code: #0A0F1D;
+  /* Fundo de blocos de código */
+  --bg-elevated-light: rgba(15, 23, 42, 0.9);
+  /* Glassmorphic elevated surfaces */
+  --bg-elevated-dark: rgba(8, 13, 29, 0.8);
+  /* Variante escura de superfície elevada */
 
   /* Cores de Destaque (Acentos Neon) — Cyber Dark Electric Neon */
-  --accent-primary: #00F0FF;      /* Electric Cyan — focal points, active states, focus rings */
-  --accent-secondary: #10B981;    /* Emerald — success / online states */
-  --accent-active: #00F0FF;       /* Cor de fundo dos estados ativos/hover de destaque */
-  --accent-alert: #E30613;        /* Alert Red — destructive CTAs, urgent alerts */
-  --accent-warning: #F59E0B;      /* Amber — warning / pending states */
+  --accent-primary: #00F0FF;
+  /* Electric Cyan — focal points, active states, focus rings */
+  --accent-secondary: #10B981;
+  /* Emerald — success / online states */
+  --accent-active: #00F0FF;
+  /* Cor de fundo dos estados ativos/hover de destaque */
+  --accent-alert: #E30613;
+  /* Alert Red — destructive CTAs, urgent alerts */
+  --accent-warning: #F59E0B;
+  /* Amber — warning / pending states */
 
   /* Brilhos (Glows) — Cyber Dark Electric Neon */
-  --glow-primary: rgba(0, 240, 255, 0.4);       /* Electric Cyan glow primário */
-  --glow-secondary: rgba(16, 185, 129, 0.4);    /* Emerald glow secundário */
-  --shadow-glow: var(--glow-primary);           /* Alias para compatibilidade */
-  --shadow-glow-accent: var(--glow-secondary);  /* Alias para compatibilidade */
-  --shadow-glow-alert: rgba(227, 6, 19, 0.3);   /* Alert Red glow */
+  --glow-primary: rgba(0, 240, 255, 0.4);
+  /* Electric Cyan glow primário */
+  --glow-secondary: rgba(16, 185, 129, 0.4);
+  /* Emerald glow secundário */
+  --shadow-glow: var(--glow-primary);
+  /* Alias para compatibilidade */
+  --shadow-glow-accent: var(--glow-secondary);
+  /* Alias para compatibilidade */
+  --shadow-glow-alert: rgba(227, 6, 19, 0.3);
+  /* Alert Red glow */
 
   /* Orbs animados (fundo) — Cyber Dark Electric Neon */
-  --orb-primary: #00F0FF;      /* Orb principal (Electric Cyan) */
-  --orb-secondary: #10B981;    /* Orb secundário (Emerald) */
-  --orb-tertiary: #E30613;     /* Orb terciário (Alert Red) */
+  --orb-primary: #00F0FF;
+  /* Orb principal (Electric Cyan) */
+  --orb-secondary: #10B981;
+  /* Orb secundário (Emerald) */
+  --orb-tertiary: #E30613;
+  /* Orb terciário (Alert Red) */
 
   /* Tipografia (Cores de Texto) — Cyber Dark Electric Neon */
-  --text-primary: #FFFFFF;        /* Títulos principais e destaques em negrito */
-  --text-secondary: #F1F5F9;      /* Textos corridos de alta legibilidade */
-  --text-on-accent: #050811;      /* Texto escuro sobre fundos de acento claros (alto contraste) */
-  --text-on-active: #050811;      /* Texto escuro sobre fundos ativos (alto contraste) */
-  --text-muted: #CBD5E1;          /* Subtítulos, metadados, tags secundárias e rodapés */
+  --text-primary: #FFFFFF;
+  /* Títulos principais e destaques em negrito */
+  --text-secondary: #F1F5F9;
+  /* Textos corridos de alta legibilidade */
+  --text-on-accent: #050811;
+  /* Texto escuro sobre fundos de acento claros (alto contraste) */
+  --text-on-active: #050811;
+  /* Texto escuro sobre fundos ativos (alto contraste) */
+  --text-muted: #CBD5E1;
+  /* Subtítulos, metadados, tags secundárias e rodapés */
 
   /* Bordas — Cyber Dark Electric Neon */
-  --border-divider: 2px solid rgba(0, 240, 255, 0.22); /* Linhas Divisórias sutis */
-  --border-subtle: 1px solid #1E293B;   /* Borda sutil de superfície */
-  --border-glow: 1px solid rgba(0, 240, 255, 0.4);        /* Borda com brilho neon */
+  --border-divider: 2px solid rgba(0, 240, 255, 0.22);
+  /* Linhas Divisórias sutis */
+  --border-subtle: 1px solid #1E293B;
+  /* Borda sutil de superfície */
+  --border-glow: 1px solid rgba(0, 240, 255, 0.4);
+  /* Borda com brilho neon */
 
   /* Bordas e Raios (Border Radius) */
-  --radius-container: 24px;     /* Contêiner Principal — arredondamento generoso */
-  --radius-card: 14px;          /* Cards Internos e Alertas */
-  --radius-badge: 50px;         /* Badges / Pílulas — totalmente arredondado */
-  --radius-tag: 6px;            /* Tags técnicas/metadados */
-  --radius-btn: 8px;            /* Raio de botões interativos */
+  --radius-container: 24px;
+  /* Contêiner Principal — arredondamento generoso */
+  --radius-card: 14px;
+  /* Cards Internos e Alertas */
+  --radius-badge: 50px;
+  /* Badges / Pílulas — totalmente arredondado */
+  --radius-tag: 6px;
+  /* Tags técnicas/metadados */
+  --radius-btn: 8px;
+  /* Raio de botões interativos */
 
   /* Tipografia dedicada por tema (Google Fonts importadas no <head>) */
   --font-display: 'Inter', system-ui, -apple-system, sans-serif;
@@ -58,11 +92,16 @@
   --hover-scale: scale(1.02);
 
   /* Z-index: camadas de empilhamento */
-  --z-content: 1;          /* Conteúdo de <main>, seções, cards */
-  --z-header: 2000;        /* <header> sticky acima de todo o conteúdo */
-  --z-drawer: 1050;        /* Menu drawer mobile */
-  --z-progress: 150;       /* Barra de progresso de leitura */
-  --z-modal: 1100;         /* Modais e overlays */
+  --z-content: 1;
+  /* Conteúdo de <main>, seções, cards */
+  --z-header: 2000;
+  /* <header> sticky acima de todo o conteúdo */
+  --z-drawer: 1050;
+  /* Menu drawer mobile */
+  --z-progress: 150;
+  /* Barra de progresso de leitura */
+  --z-modal: 1100;
+  /* Modais e overlays */
 }
 
 body {
@@ -109,16 +148,39 @@ a:hover {
 
 /* ---------- Animação de fundo contínua (Cyber-Neo) ---------- */
 @keyframes gradient-move {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
 }
 
 @keyframes orb-move {
-  0% { transform: translate(0, 0) scale(1); opacity: 0.6; }
-  33% { transform: translate(30px, -50px) scale(1.2); opacity: 0.8; }
-  66% { transform: translate(-20px, 30px) scale(0.9); opacity: 0.5; }
-  100% { transform: translate(0, 0) scale(1); opacity: 0.6; }
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.6;
+  }
+
+  33% {
+    transform: translate(30px, -50px) scale(1.2);
+    opacity: 0.8;
+  }
+
+  66% {
+    transform: translate(-20px, 30px) scale(0.9);
+    opacity: 0.5;
+  }
+
+  100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.6;
+  }
 }
 
 .bg-animation {
@@ -140,9 +202,31 @@ a:hover {
   pointer-events: none;
 }
 
-.orb-1 { top: 10%; left: 10%; width: 400px; height: 400px; background: var(--accent-primary); }
-.orb-2 { bottom: 10%; right: 10%; width: 350px; height: 350px; background: var(--accent-secondary); animation-delay: -5s; }
-.orb-3 { top: 40%; left: 60%; width: 300px; height: 300px; background: var(--orb-tertiary); animation-delay: -10s; }
+.orb-1 {
+  top: 10%;
+  left: 10%;
+  width: 400px;
+  height: 400px;
+  background: var(--accent-primary);
+}
+
+.orb-2 {
+  bottom: 10%;
+  right: 10%;
+  width: 350px;
+  height: 350px;
+  background: var(--accent-secondary);
+  animation-delay: -5s;
+}
+
+.orb-3 {
+  top: 40%;
+  left: 60%;
+  width: 300px;
+  height: 300px;
+  background: var(--orb-tertiary);
+  animation-delay: -10s;
+}
 
 /* ---------- Barra de progresso de leitura fixa no topo (4px, gradiente horizontal) ---------- */
 .reading-progress {
@@ -372,12 +456,22 @@ section {
 }
 
 @keyframes fade-in-up {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* ---------- Tipografia e Hierarquia (Cyber-Neo) ---------- */
-h1, h2, h3, h4 {
+h1,
+h2,
+h3,
+h4 {
   color: var(--text-primary);
   line-height: 1.3;
 }
@@ -844,6 +938,7 @@ p {
 
 /* ---------- Contenção mobile estrita (max-width: 768px) ---------- */
 @media (max-width: 768px) {
+
   html,
   body {
     width: 100%;
@@ -892,18 +987,24 @@ p {
 
 .btn-primary {
   background: var(--accent-primary);
-  color: var(--text-on-accent); /* texto escuro de alto contraste sobre Electric Cyan */
+  color: var(--text-on-accent);
+  /* texto escuro de alto contraste sobre Electric Cyan */
   box-shadow: 0 0 14px var(--shadow-glow);
   transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .btn-primary:hover,
 .btn-primary:focus-visible {
-  background: var(--accent-secondary); /* Emerald — estado ativo */
-  color: var(--text-on-active); /* alto contraste: texto escuro sobre Emerald */
-  text-shadow: 0 0 10px rgba(255, 255, 255, 0.45); /* brilho sutil no texto */
-  transform: scale(1.05); /* leve aumento de escala */
-  letter-spacing: 0.02em; /* leve aumento de espaçamento do texto */
+  background: var(--accent-secondary);
+  /* Emerald — estado ativo */
+  color: var(--text-on-active);
+  /* alto contraste: texto escuro sobre Emerald */
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.45);
+  /* brilho sutil no texto */
+  transform: scale(1.05);
+  /* leve aumento de escala */
+  letter-spacing: 0.02em;
+  /* leve aumento de espaçamento do texto */
   box-shadow: 0 0 22px var(--shadow-glow);
   outline: none;
   /* largura estável: não empurra elementos vizinhos */
@@ -1433,6 +1534,7 @@ a.btn-primary:focus-visible {
     flex-direction: column;
     align-items: flex-start;
   }
+
   .btn-checklist-toggle {
     width: 100%;
     justify-content: center;
@@ -1494,7 +1596,7 @@ a.btn-primary:focus-visible {
 }
 
 /* ---------- FEAT-21: Colapso da Matriz de Tecnologias ---------- */
-.tech-grid.matriz-collapsed > .link-card {
+.tech-grid.matriz-collapsed>.link-card {
   display: none !important;
 }
 
@@ -1558,16 +1660,16 @@ footer a {
 }
 
 /* ---------- Filhos diretos de flex/grid nunca estouram a largura ---------- */
-header > *,
-.card-header > *,
-.lab-controls > *,
-.tech-filters > *,
-.tech-grid > *,
-.flow-track > *,
-.nav-desktop > *,
-.nav-menu > *,
-main > *,
-section > * {
+header>*,
+.card-header>*,
+.lab-controls>*,
+.tech-filters>*,
+.tech-grid>*,
+.flow-track>*,
+.nav-desktop>*,
+.nav-menu>*,
+main>*,
+section>* {
   min-width: 0;
   max-width: 100%;
 }
@@ -1584,9 +1686,13 @@ section > * {
   border: 0;
 }
 
-.hidden { display: none !important; }
+.hidden {
+  display: none !important;
+}
 
-.text-muted { color: var(--text-muted); }
+.text-muted {
+  color: var(--text-muted);
+}
 
 /* ---------- Botão flutuante "Voltar ao Topo" ---------- */
 .btn-topo {
@@ -1638,14 +1744,25 @@ section > * {
 
 /* ---------- Mobile-First: 360px a 768px ---------- */
 @media (min-width: 360px) {
-  .flow-track { gap: 0.375rem; }
-  .flow-step { min-width: 80px; padding: 0.5rem; }
-  .flow-step .step-name { font-size: 0.6875rem; }
+  .flow-track {
+    gap: 0.375rem;
+  }
+
+  .flow-step {
+    min-width: 80px;
+    padding: 0.5rem;
+  }
+
+  .flow-step .step-name {
+    font-size: 0.6875rem;
+  }
 }
 
 /* ---------- Tablet: 768px a 1024px ---------- */
 @media (min-width: 768px) {
-  .hamburger { display: none; }
+  .hamburger {
+    display: none;
+  }
 
   /* Links horizontais diretamente na barra superior, sem quebra de linha */
   .nav-desktop {
@@ -1673,14 +1790,23 @@ section > * {
     display: none !important;
   }
 
-  main { padding-left: 2rem; padding-right: 2rem; }
+  main {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
 
   .tech-grid {
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
   }
 
-  .flow-track { gap: 0.75rem; }
-  .flow-step { min-width: 110px; padding: 1rem; }
+  .flow-track {
+    gap: 0.75rem;
+  }
+
+  .flow-step {
+    min-width: 110px;
+    padding: 1rem;
+  }
 
   /* Logo responsiva no tablet */
   .logo-img {
@@ -1708,10 +1834,23 @@ section > * {
 
 /* ---------- Large Desktop: 1440px+ ---------- */
 @media (min-width: 1440px) {
-  .hero { padding: 5rem 2rem; }
-  .flow-track { padding: 1.5rem; gap: 1rem; }
-  .flow-step { min-width: 130px; padding: 1.25rem; }
-  .flow-step .step-name { font-size: 0.875rem; }
+  .hero {
+    padding: 5rem 2rem;
+  }
+
+  .flow-track {
+    padding: 1.5rem;
+    gap: 1rem;
+  }
+
+  .flow-step {
+    min-width: 130px;
+    padding: 1.25rem;
+  }
+
+  .flow-step .step-name {
+    font-size: 0.875rem;
+  }
 }
 
 /* ---------- FEAT-08: Requisitos do Sistema (accordion) ---------- */
@@ -1798,7 +1937,7 @@ section > * {
 }
 
 /* Rotação da seta quando o <details> está aberto */
-details[open] > .sys-req-summary .sys-req-toggle .sys-req-chevron {
+details[open]>.sys-req-summary .sys-req-toggle .sys-req-chevron {
   transform: rotate(180deg);
 }
 
@@ -1883,26 +2022,39 @@ details[open] > .sys-req-summary .sys-req-toggle .sys-req-chevron {
 
 /* ---------- Preferência de movimento reduzido ---------- */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  .orb { display: none; }
-  .bg-animation { animation: none; }
+
+  .orb {
+    display: none;
+  }
+
+  .bg-animation {
+    animation: none;
+  }
 }
 
 .texto-complementar {
-  font-size: 1rem;    /* Tamanho padrão para celulares (16px) */
+  font-size: 1rem;
+  /* Tamanho padrão para celulares (16px) */
   font-weight: 700;
-  color: #10B981;  /* Verde */
-  line-height: 1.4;   /* Melhora o espaçamento se o texto quebrar linha no celular */
+  color: #10B981;
+  /* Verde */
+  line-height: 1.4;
+  /* Melhora o espaçamento se o texto quebrar linha no celular */
 }
 
 /* A partir de 768px (tablets e computadores) */
 @media (min-width: 768px) {
   .texto-complementar {
-    font-size: 1.25rem;   /* Aumenta para 20px */
+    font-size: 1.25rem;
+    /* Aumenta para 20px */
   }
 }
 
@@ -1913,10 +2065,14 @@ details[open] > .sys-req-summary .sys-req-toggle .sys-req-chevron {
   font-weight: bold;
   font-size: 1rem;
 }
-  
+
 .gratuito2026 {
-  color: #F59E0B !important; /* Laranja */
+  color: #F59E0B !important;
+  /* Laranja */
   display: inline-block;
+  font-size: clamp(1.1rem, 5vw, 2rem);
+  white-space: nowrap;
+  line-height: 1.2;
 }
 
 /* ---------- FEAT-17: Passos estilizados do acordeão "Criar Conta Gratuita e API Key no OpenRouter" ---------- */
@@ -2196,4 +2352,222 @@ details[open] > .sys-req-summary .sys-req-toggle .sys-req-chevron {
 .footer-brand:hover {
   color: var(--accent-secondary);
   text-shadow: 0 0 14px var(--shadow-glow);
+}
+
+/* ---------- FEAT-24: Headlines alternantes no Hero ---------- */
+.hero-headlines-wrap {
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  width: 100%;
+  margin-top: 1.25rem;     /* folga vertical clara abaixo de "WORKFLOW COMPLETO DE DESENVOLVIMENTO COM" */
+  min-width: 0;
+}
+
+.hero-headline {
+  grid-area: 1 / 1;
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  /* Entrada e saída coordenadas: sem salto de layout (ambos sobrepostos na mesma célula) */
+  transition: opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Saída do headline inativo: desfoca, desliza levemente e some sem saltar o layout */
+.hero-headline:not(.active) {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(14px) scale(0.97);
+  filter: blur(8px);
+}
+
+/* Entrada do headline ativo: visível, nítido e centralizado */
+.hero-headline.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+}
+
+/* Headline 1 — texto "SPEC KIT + CLAUDE CODE + OPENROUTER" (visual original restaurado) */
+.headline-1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 6vw, 2.5rem);
+  /* proporcional ao < 100% Gratuito > */
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--accent-primary);
+  letter-spacing: 0.5px;
+  text-shadow: 0 0 14px var(--shadow-glow), 0 0 30px rgba(0, 240, 255, 0.45);
+  text-align: center;
+  white-space: normal;
+}
+
+/* Headline 2 — 3 badges SVG conectados por + (default ao carregar) */
+.hero-badge-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  background: rgba(15, 23, 42, 0.55);
+  border: 1.5px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius-card);
+  min-width: 175px;
+  padding: 1.25rem 0.95rem;
+  backdrop-filter: blur(10px);
+  /* repouso: fundo escuro sólido, borda discreta, SEM glow de box-shadow;
+     animação de flutuação suave apenas com transform (respeita reduced motion) */
+  transition: var(--transition);
+  animation: hero-badge-float 6s ease-in-out infinite;
+}
+
+.hero-badge-wrap:hover,
+.hero-badge-wrap:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 0 34px currentColor;
+  filter: brightness(1.15);
+}
+
+/* Bordas luminosas e glow por item */
+.hero-badge-wrap.spec-kit {
+  color: var(--accent-primary);
+  border-color: rgba(0, 240, 255, 0.45);
+  animation-delay: 0s;
+}
+
+.hero-badge-wrap.spec-kit:hover,
+.hero-badge-wrap.spec-kit:focus-visible {
+  box-shadow: 0 0 38px rgba(0, 240, 255, 0.6);
+  transform: translateY(-3px);
+}
+
+.hero-badge-wrap.claude-code {
+  color: var(--accent-secondary);
+  border-color: rgba(16, 185, 129, 0.45);
+  animation-delay: 1s;
+}
+
+.hero-badge-wrap.claude-code:hover,
+.hero-badge-wrap.claude-code:focus-visible {
+  box-shadow: 0 0 38px rgba(16, 185, 129, 0.6);
+  transform: translateY(-3px);
+}
+
+.hero-badge-wrap.openrouter {
+  color: var(--accent-warning);
+  border-color: rgba(245, 158, 11, 0.45);
+  animation-delay: 2s;
+}
+
+.hero-badge-wrap.openrouter:hover,
+.hero-badge-wrap.openrouter:focus-visible {
+  box-shadow: 0 0 38px rgba(245, 158, 11, 0.6);
+  transform: translateY(-3px);
+}
+
+/* drop-shadow direto nas imagens de logo (apenas no hover do container) */
+.hero-badge-img {
+  width: 72px;
+  height: 72px;
+  display: block;
+  object-fit: contain;
+  filter: none;
+  transition: var(--transition);
+}
+
+.hero-badge-wrap:hover .hero-badge-img,
+.hero-badge-wrap:focus-visible .hero-badge-img {
+  filter: drop-shadow(0 0 16px currentColor);
+}
+
+/* Animação contínua de flutuação suave apenas com transform (sem glow/box-shadow) */
+@keyframes hero-badge-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* Rótulo dos badges */
+.hero-badge-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-align: center;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+/* Conectores "+" exatamente ao centro vertical dos cards */
+.hero-connector {
+  font-family: var(--font-mono);
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--accent-primary);
+  text-shadow: 0 0 10px var(--shadow-glow);
+  line-height: 1;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+
+/* Mobile: 320px–480px — escala suave, cards compactos e alinhados, sem overflow
+   nem sobreposição com "< 100% Gratuito >" (o grid reserva a altura real do maior headline) */
+@media (max-width: 480px) {
+  .hero-headlines-wrap {
+    margin-top: 0.75rem;
+    /* sem altura fixa: o grid row cresce com o maior dos dois headlines */
+  }
+
+  .hero-badge-wrap {
+    padding: 0.6rem 0.45rem;
+    gap: 0.3rem;
+    min-width: 95px;
+    animation-duration: 8s;
+  }
+
+  .hero-badge-img {
+    width: clamp(36px, 8vw, 44px);
+    height: clamp(36px, 8vw, 44px);
+  }
+
+  .hero-badge-label {
+    font-size: 0.6rem;
+  }
+
+  .hero-connector {
+    font-size: clamp(0.95rem, 3.5vw, 1.1rem);
+  }
+
+  .headline-1 {
+    font-size: clamp(1.3rem, 5vw, 1.6rem);
+    white-space: normal;
+    text-align: center;
+  }
+}
+
+/* Reduced motion — troca direta, sem deslocamento agressivo */
+@media (prefers-reduced-motion: reduce) {
+  .hero-headline {
+    transition: none;
+  }
+
+  .hero-badge-wrap {
+    animation: none;
+  }
 }
