@@ -6,7 +6,7 @@
 
 **Tests**: The feature specification does not explicitly request TDD or test tasks; no test tasks are included.
 
-**Organization**: Tasks are grouped by user story (US1–US5, priority order P1→P2→P3) to enable independent implementation and testing of each story, within the 4 phases requested by the user.
+**Organization**: Tasks are grouped by user story (US1–US5, priority order P1→P2→P3) to enable independent implementation and testing of each story, within the 6 phases requested by the user.
 
 ## Format: `[ID] [P?] [Story] Description`
 
@@ -105,6 +105,7 @@
 
 - [x] T040 [FEAT-05] Implement persistent Scroll-Spy (`configurarEstadoAtivoNavbar` in `js/app.js`) with `IntersectionObserver` and simultaneous sync between desktop and drawer mobile links per FR-008
 - [x] T041 [FEAT-08] Implement collapsible System Requirements accordion (`<details>`/`<summary>` with `.sys-req-*` classes) in `#instalacao` section of `index.html`, styled exclusively in `css/styles.css` per regra a) da Constitution (CSS exclusivamente em `css/styles.css`)
+- [x] T042 [FEAT-16] Implementar proxy local de rotação de chaves para modelos gratuitos (`:free`) em `tools/openrouter-proxy/`, referenciado por FR-004; fora do escopo do portal estático (já presente na raiz do repositório).
 
 ---
 
@@ -200,6 +201,7 @@ With multiple developers:
 - Avoid: vague tasks, same-file conflicts without coordination, cross-story dependencies that break independence
 - All `data-model.md` field citations (`Entity.field`) are resolved in the implementing tasks above; no constrained field is left without an explicit citation
 - Follows constitution v1.0.0: static stack only, localStorage for persistence, mobile-first, pt-BR content, design system per SKILL.md
+- Os entregáveis pós-v1.0.0 são rastreados em `ISSUES_RELEASE_v110.md`, `ISSUES_RELEASE_v120.md` e `ISSUES_RELEASE_v130.md`.
 
 ---
 
