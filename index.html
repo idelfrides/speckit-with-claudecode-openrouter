@@ -381,19 +381,19 @@
                 <div class="or-field">
                   <span class="or-field-label">Name <span class="or-field-required">obrigatório</span></span>
                   <span class="or-field-value"><code>speckit-claudecode-OR-v1</code></span>
-                  <span class="or-field-desc">nome identificador da chave</span>
+                  <span class="or-field-desc">nome identificador da chave [Recomendação: nome autoexplicativo]</span>
                 </div>
                 <div class="or-field">
                   <span class="or-field-label">Tags <span class="or-field-optional">opcional</span></span>
-                  <span class="or-field-desc">par Key / Value (optional) + botão Add para organizar por projeto/ambiente</span>
+                  <span class="or-field-desc">par Key / Value (optional) + botão Add para organizar por projeto/ambiente[Recomendação: crie tags]</span>
                 </div>
                 <div class="or-field">
                   <span class="or-field-label">Expiration <span class="or-field-required">obrigatório</span></span>
-                  <span class="or-field-desc">clique em Select expiration e escolha o prazo de validade</span>
+                  <span class="or-field-desc">clique em Select expiration e escolha o prazo de validade[Recomendação: sem expiração]</span>
                 </div>
                 <div class="or-field">
                   <span class="or-field-label">Credit limit <span class="or-field-required">obrigatório</span></span>
-                  <span class="or-field-desc">defina um teto de uso baixo/controlado (contas gratuitas)</span>
+                  <span class="or-field-desc">defina um teto de uso (contas gratuitas)[Recomendação: sem limite]</span>
                 </div>
                 <div class="or-field">
                   <span class="or-field-label">Reset limit every... <span class="or-field-optional">opcional</span></span>
@@ -492,6 +492,7 @@ export CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY=1" data-tooltip="Copiar config
           <li>
             Em hipótese alguma exponha ou envie suas chaves de API de OpenRouter diretamente no ambiente em que outros possam acessar, sempre utilize variáveis de ambiente seguras.
           </li>
+          </ul>
         </ul>
       </div>
     </section>
