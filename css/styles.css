@@ -2070,7 +2070,7 @@ details[open]>.sys-req-summary .sys-req-toggle .sys-req-chevron {
   color: #F59E0B !important;
   /* Laranja */
   display: inline-block;
-  font-size: clamp(1.1rem, 5vw, 2rem);
+  font-size: clamp(1.1rem, 5vw, 2.5rem);
   white-space: nowrap;
   line-height: 1.2;
 }
