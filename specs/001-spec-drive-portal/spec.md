@@ -101,9 +101,9 @@ O visitante acessa a Matriz de Tecnologias, Versões e Links e consulta, para ca
 - **FR-001**: Usuário MUST compreender o paradigma Spec-Driven Development e por que Spec Kit + Claude Code reduz alucinações em código ao acessar a seção Hero & Visão Geral.
 - **FR-002**: Usuário MUST visualizar o fluxo completo dos nove comandos /speckit-* em um diagrama visual interativo, com destaque ao comando selecionado.
 - **FR-003**: Usuário MUST seguir um guia passo a passo de instalação de dependências e inicialização do Spec Kit, com botão de "Copiar comando" para cada comando.
-- **FR-004**: Usuário MUST configurar o Claude Code gratuitamente via OpenRouter no Brasil em 2026, com exemplo real de variáveis de ambiente, boas práticas para rate limits e proxy local de rotação de chaves (`tools/openrouter-proxy/`, FEAT-16).
+- **FR-004**: Usuário MUST configurar o Claude Code gratuitamente via OpenRouter no Brasil em 2026, com exemplo real de variáveis de ambiente, boas práticas para rate limits e proxy local de rotação de chaves (`tools/openrouter-proxy/`, FEAT-16), limitado à rotação de chaves para modelos gratuitos (`:free`) sem substituir a autenticação do Claude Code.
 - **FR-005**: Usuário MUST explorar cada comando /speckit-* em um Laboratório Interativo, vendo arquivos `.specify/` envolvidos, exemplos reais de prompts e podendo marcar um checklist de progresso.
-- **FR-006**: Usuário MUST consultar uma Matriz de Tecnologias, Versões e Links com versão de referência e link oficial para cada ferramenta.
+- **FR-006**: Usuário MUST consultar a Matriz de Tecnologias, Versões e Links, cujos itens atendem ao requisito de rastreabilidade definido em FR-010 (versão explícita, botão de cópia e link oficial para cada ferramenta).
 - **FR-007**: Usuário MUST ter o progresso do checklist de progresso persistido entre sessões.
 - **FR-008**: Usuário MUST navegar por todo o portal em dispositivos de 360px a 1920px+ sem quebra de layout, incluindo a barra de progresso de leitura fixa no topo visível em todos os tamanhos de tela.
 - **FR-009**: Usuário MUST consumir todo o conteúdo visível em Português do Brasil (pt-BR).
@@ -124,8 +124,8 @@ O visitante acessa a Matriz de Tecnologias, Versões e Links e consulta, para ca
 - **SC-002**: Usuário consegue copiar qualquer comando de instalação com um único clique no botão de "Copiar comando".
 - **SC-003**: Usuário consegue configurar as variáveis de ambiente do OpenRouter seguindo o guia em menos de 3 minutos.
 - **SC-004**: Checklist de progresso é salvo e restaurado corretamente ao recarregar a página (persistência em `localStorage`).
-- **SC-005**: Portal carrega e é navegável em telas de 360px a 1920px+ sem quebra de layout.
-- **SC-006**: 100% dos comandos, ferramentas, dependências e modelos de IA citados possuem versão explícita e link oficial.
+- **SC-005**: Portal carrega e é navegável em telas de 360px a 1920px+ sem quebra de layout, com verificação visual nos breakpoints 360px, 768px, 1024px, 1440px e 1920px e sem overflow horizontal.
+- **SC-006**: 100% dos itens citados no portal atendem ao FR-010 (versão explícita, botão de cópia e link oficial), incluindo comandos, ferramentas, dependências e modelos de IA.
 
 ## Assumptions
 
@@ -145,3 +145,5 @@ O visitante acessa a Matriz de Tecnologias, Versões e Links e consulta, para ca
 - Q: Como o menu de navegação deve se comportar em telas móveis (até 768px de largura)? → A: Menu hamburger drawer lateral, fecha automaticamente ao selecionar uma seção, com barra de progresso de leitura fixa no topo visível em todos os tamanhos de tela
 
 **Aplicação ao schema de dados (Key Entities):** os dados estáticos de comandos são um array plano de objetos em `js/data.js`, cada objeto com os campos `id`, `nome`, `descricao`, `ordem` (inteiro 1 a 9, sem repetições), `arquivosEnvolvidos` (array de strings `.md` sob `.specify/`), `exemploPrompt` (string em pt-BR) e `status` (`"disponível"` ou `"em-breve"`). A ordem do array reflete a sequência do fluxo Spec Kit (do `/speckit-constitution` ao `/speckit-implement`).
+
+**Entregáveis pós-v1.0.0:** os aprimoramentos e issues para próximas iterações são rastreados em `ISSUES_RELEASE_v110.md`, `ISSUES_RELEASE_v120.md` e `ISSUES_RELEASE_v130.md`.
