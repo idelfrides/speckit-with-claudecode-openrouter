@@ -15,6 +15,20 @@
 
 ---
 
+### FEAT-25 — Animação de pulsar na bolinha verde do badge de versão (`v1.2.0`) na navbar | Status: `[x] Concluído` | Execução: `Automático`
+
+- **Status:** `[x] Concluído`
+- **Execução:** `Automático`
+- **Contexto / Problema Observado:** O badge de versão da release (`v1.2.0`) na navbar exibia uma bolinha verde estática, sem indicar dinamicamente que o portal está ativo/em execução, reduzindo o feedback visual ao usuário.
+- **Especificação da Solução:** Criada a animação `@keyframes version-dot-pulse` em `css/styles.css`, aplicada ao pseudo-elemento `::before` do `.version-badge` (a bolinha verde de 5px). A animação alterna `opacity` entre `1` e `0.35`, com `transform: scale(1)` → `scale(1.15)` e pulso de `box-shadow` verde esmeralda (`0 0 6px #34D399` → `0 0 14px rgba(16, 185, 129, 0.6)`), duração `2s ease-in-out infinite`. O texto `v1.2.0`, a borda e o fundo do badge permanecem estáticos — apenas a bolinha anima. Respeita `@media (prefers-reduced-motion: reduce)` (animação desativada).
+- **Critérios de Aceitação:**
+  - Bolinha verde do badge `v1.2.0` anima pulsar/piscar continuamente na navbar;
+  - Texto `v1.2.0`, borda e fundo do badge permanecem estáticos;
+  - `@media (prefers-reduced-motion: reduce)` desativa a animação (`animation: none`);
+  - Sem CSS inline; todo estilo em `css/styles.css`;
+  - Query string de cache-busting (`?v=`) do CSS atualizada em `index.html`;
+  - Sem regressão visual no `footer` nem no restante da `navbar`.
+
 ### FEAT-24 — Headlines alternantes no Hero: badges SVG (default) e texto, com troca automática a cada 3 minutos | Status: `[x] Concluído` | Execução: `Automático`
 
 - **Status:** `[x] Concluído`
@@ -119,6 +133,6 @@
 
 ## Observações
 
-- Este documento é um **backlog formal** para a Release v1.3.0. Todos os itens (FEAT-23, BUG-08, BUG-07, BUG-06, BUG-05, DOCS-03) estão **[Pendente]**.
+- Este documento é um **backlog formal** para a Release v1.3.0. Itens concluídos: **FEAT-24, FEAT-25**. Itens pendentes: **FEAT-23, BUG-08, BUG-07, BUG-06, BUG-05, DOCS-03** estão **[Pendente]**.
 - Nenhum arquivo da Release v1.2.0 foi alterado por este documento; `specs/001-spec-drive-portal/ISSUES_RELEASE_v120.md` foi mantido 100% intacto.
 - Após revisão deste backlog, as melhorias planejadas poderão ser implementadas incrementalmente, respeitando a constituição e o design system do projeto.

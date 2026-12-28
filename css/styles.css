@@ -2311,6 +2311,22 @@ details[open]>.sys-req-summary .sys-req-toggle .sys-req-chevron {
   border-radius: 50%;
   background: #34D399;
   box-shadow: 0 0 6px #34D399;
+  animation: version-dot-pulse 2s ease-in-out infinite;
+}
+
+/* Animação suave de piscar/pulsar apenas na bolinha indicadora do badge de versão */
+@keyframes version-dot-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    box-shadow: 0 0 6px #34D399;
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(1.15);
+    box-shadow: 0 0 14px rgba(16, 185, 129, 0.6);
+  }
 }
 
 .version-badge--nav {
@@ -2568,6 +2584,10 @@ details[open]>.sys-req-summary .sys-req-toggle .sys-req-chevron {
   }
 
   .hero-badge-wrap {
+    animation: none;
+  }
+
+  .version-badge::before {
     animation: none;
   }
 }
