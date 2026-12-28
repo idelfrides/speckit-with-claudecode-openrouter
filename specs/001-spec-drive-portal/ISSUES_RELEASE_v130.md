@@ -85,17 +85,18 @@
   - Sem regressão visual em desktop (`1440px+`) nem mobile (`360px`).
   - Validacao visual manual necessaria: abrir `index.html` e `autor.html` no navegador (desktop e mobile / WSL) para confirmar que a logo renderiza corretamente e a badge de versao nao fica colada no icone de menu.
 
-### DOCS-03 — Atualizar o `README.md` global: inserir link para o portal em produção entre `🇧🇷 Português do Brasil (pt-BR)` e `Sumário`, separado por linhas horizontais | Status: `[Pendente]` | Execução: `Manual`
+### DOCS-03 — Atualizar o `README.md` global: inserir link para o portal em produção entre `🇧🇷 Português do Brasil (pt-BR)` e `Sumário`, separado por linhas horizontais | Status: `[x] Concluído` | Execução: `Automático`
 
-- **Status:** `[Pendente]`
-- **Execução:** `Manual`
-- **Contexto / Problema Observado:** O `README.md` global não contém um link direto para o portal em produção, dificultando o acesso dos visitantes à versão publicada do portal.
-- **Especificação da Solução:** Atualizar o `README.md` global inserindo um link para o portal em produção posicionado entre `🇧🇷 Português do Brasil (pt-BR)` e `Sumário`, separado de ambos por linhas horizontais (`---`).
+- **Status:** `[x] Concluído`
+- **Execução:** `Automático`
+- **Contexto / Problema Observado:** O `README.md` global não continha um link direto para o portal em produção, dificultando o acesso dos visitantes à versão publicada do portal.
+- **Especificação da Solução:** Atualizado o `README.md` global inserindo um bloco destacado (badge clicável `Portal em Produção — GitHub Pages` no estilo shields.io, centralizado com `div align="center"`) com o link para o portal em produção (`https://idelfrides.github.io/speckit-with-claudecode-openrouter/`), posicionado entre `🇧🇷 Português do Brasil (pt-BR)` e `Sumário`, separado de ambos por linhas horizontais (`---` acima e abaixo). Sem uso do termo "POC" e sem regressões.
 - **Critérios de Aceitação:**
   - Link para o portal em produção presente no `README.md`;
   - Link posicionado entre `🇧🇷 Português do Brasil (pt-BR)` e `Sumário`;
   - Separação por linhas horizontais (`---`) acima e abaixo do link;
-  - Conteúdo em Português do Brasil (pt-BR).
+  - Conteúdo em Português do Brasil (pt-BR);
+  - Sem regressão em nenhuma outra seção do `README.md`.
 
 ---
 
