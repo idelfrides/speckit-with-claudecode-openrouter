@@ -13,6 +13,7 @@
   const FALLBACK_MSG = 'Em breve — conteúdo deste comando será adicionado em uma próxima atualização.';
   const APP_VERSION = 'v1.2.0';
   const RELEASES_URL = 'https://github.com/idelfrides/poc-speckit-with-claudecode-openrouter/releases';
+  const HEADLINE_SWAP_INTERVAL_MS = 4000; // 3 minutos — alternância de headlines do Hero
 
   // ---------- Estado ----------
   let estado = {
@@ -72,6 +73,7 @@
     configurarEstadoAtivoNavbar();
     aplicarVersaoApp();
     renderizarPaginaAutor();
+    configurarAlternanciaHeroHeadlines();
   }
 
   // ---------- Navegação Mobile-First (menu drawer) ----------
@@ -421,19 +423,18 @@
       </div>
       <div style="background:var(--bg-surface); border:1px solid var(--border-divider); border-radius:var(--radius-card); padding:0.75rem;">
         ${comandos
-          .map(
-            cmd => `
+        .map(
+          cmd => `
             <div class="checklist-item">
-              <input type="checkbox" id="lst-${cmd.id}" ${
-                estado.comandosConcluidos.has(cmd.id) ? 'checked' : ''
-              }>
+              <input type="checkbox" id="lst-${cmd.id}" ${estado.comandosConcluidos.has(cmd.id) ? 'checked' : ''
+            }>
               <label for="lst-${cmd.id}" class="${estado.comandosConcluidos.has(cmd.id) ? 'checked' : ''}">
                 ${cmd.nome.replace('/', '')}
               </label>
             </div>
           `
-          )
-          .join('')}
+        )
+        .join('')}
       </div>
     `;
 
@@ -548,395 +549,432 @@
     if (els.rateLimitMsg) els.rateLimitMsg.classList.remove('hidden');
   }
 
+  // ---------- FEAT-24: Alternância infinita de headlines do Hero ----------
+  // Alterna entre Headline 2 (badges SVG, default inicial) e Headline 1 (texto)
+  // a cada HEADLINE_SWAP_INTERVAL_MS (180000 ms = 3 minutos).
+  function configurarAlternanciaHeroHeadlines() {
+    const wrap = document.getElementById('heroHeadlinesWrap');
+    const h1 = document.getElementById('heroHeadline1');
+    const h2 = document.getElementById('heroHeadline2');
+    if (!wrap || !h1 || !h2) return;
+
+    let atual = 2; // 2 = Headline 2 (badges, default), 1 = Headline 1 (texto)
+
+    function trocar() {
+      const reduzido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const ativo = document.querySelector('.hero-headline.active');
+      const proximo = atual === 2 ? h1 : h2;
+
+      // Animação de saída do headline atual (opacity/transform/filter via CSS)
+      if (ativo) ativo.classList.remove('active');
+
+      if (reduzido) {
+        // Troca direta, sem deslocamento agressivo
+        proximo.classList.add('active');
+      } else {
+        // Saída primeiro (~metade da duração), depois entrada do próximo:
+        // mostra ambas as animações de forma contínua, sem salto de layout (CLS)
+        setTimeout(() => {
+          proximo.classList.add('active');
+        }, 350);
+      }
+
+      atual = atual === 2 ? 1 : 2;
+    }
+
+    // Inicia a alternância infinita (primeira troca após o intervalo)
+    setInterval(trocar, HEADLINE_SWAP_INTERVAL_MS);
+  }
+
   // Exposta globalmente para uso em casos de erro 429 durante interações futuras
   window.mostrarRateLimit = mostrarRateLimit;
 
   // ---------- Rolagem suave personalizada: easeInOutCubic, ~900ms, com offset do header fixo ----------
 
-function easeInOutCubic(t) {
-  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-}
-
-const PREFERE_MOVIMENTO_REDUZIDO = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-function rolarParaY(alvoY, duracao = 900, callback) {
-  if (PREFERE_MOVIMENTO_REDUZIDO) {
-    window.scrollTo(0, Math.max(0, alvoY));
-    if (callback) callback();
-    return;
+  function easeInOutCubic(t) {
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   }
-  const inicio = window.pageYOffset || document.documentElement.scrollTop;
-  const delta = alvoY - inicio;
-  if (delta === 0) {
-    if (callback) callback();
-    return;
-  }
-  let inicioTempo = null;
-  function animar(timestamp) {
-    if (!inicioTempo) inicioTempo = timestamp;
-    const progresso = Math.min((timestamp - inicioTempo) / duracao, 1);
-    const easing = easeInOutCubic(progresso);
-    window.scrollTo(0, inicio + delta * easing);
-    if (progresso < 1) {
-      requestAnimationFrame(animar);
-    } else if (callback) {
-      callback();
+
+  const PREFERE_MOVIMENTO_REDUZIDO = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function rolarParaY(alvoY, duracao = 900, callback) {
+    if (PREFERE_MOVIMENTO_REDUZIDO) {
+      window.scrollTo(0, Math.max(0, alvoY));
+      if (callback) callback();
+      return;
     }
-  }
-  requestAnimationFrame(animar);
-}
-
-function alturaHeaderFixa() {
-  const header = document.querySelector('header');
-  return header ? header.offsetHeight : 0;
-}
-
-function rolarParaElemento(elemento, duracao = 900) {
-  if (!elemento) return;
-  const topoPagina = window.pageYOffset || document.documentElement.scrollTop;
-  const topoElemento = elemento.getBoundingClientRect().top + topoPagina;
-  // Desconta a altura do header fixo para o título da seção não ficar encoberto
-  const alvo = topoElemento - alturaHeaderFixa() - 16;
-  rolarParaY(Math.max(0, alvo), duracao);
-}
-
-function rolarParaTopo(duracao = 900) {
-  rolarParaY(0, duracao);
-}
-
-// Intercepta cliques em links âncora da navbar (#id) para rolagem suave customizada
-function configurarRolagemSuave() {
-  document.addEventListener('click', (event) => {
-    const link = event.target.closest('a[href^="#"]');
-    if (!link) return;
-    const href = link.getAttribute('href');
-    if (!href || href === '#') return;
-    const alvo = document.getElementById(href.slice(1));
-    if (!alvo) return;
-    event.preventDefault();
-    rolarParaElemento(alvo, 900);
-    history.pushState(null, '', href);
-  });
-}
-
-// ---------- Botão flutuante "Voltar ao Topo" ----------
-
-function configurarBtnTopo() {
-  const btn = document.getElementById('btnTopo');
-  if (!btn) return;
-
-  const atualizarVisibilidade = () => {
-    if (window.scrollY > 300) {
-      btn.classList.add('visible');
-    } else {
-      btn.classList.remove('visible');
+    const inicio = window.pageYOffset || document.documentElement.scrollTop;
+    const delta = alvoY - inicio;
+    if (delta === 0) {
+      if (callback) callback();
+      return;
     }
-  };
-
-  window.addEventListener('scroll', atualizarVisibilidade, { passive: true });
-  atualizarVisibilidade();
-
-  btn.addEventListener('click', () => {
-    rolarParaTopo(900);
-  });
-}
-
-// ---------- Botão flutuante "Voltar ao Topo" ----------
-
-function configurarBtnTopo() {
-  const btn = document.getElementById('btnTopo');
-  if (!btn) return;
-
-  const atualizarVisibilidade = () => {
-    if (window.scrollY > 300) {
-      btn.classList.add('visible');
-    } else {
-      btn.classList.remove('visible');
-    }
-  };
-
-  window.addEventListener('scroll', atualizarVisibilidade, { passive: true });
-  atualizarVisibilidade();
-
-  btn.addEventListener('click', () => {
-    rolarParaTopo(900);
-  });
-}
-
-// ---------- FEAT-05: Estado Ativo Persistente nos Links da Navbar (Click + Scroll-Spy) ----------
-
-// function configurarEstadoAtivoNavbar() {
-//   const linksDesktop = els.navDesktopLinks || [];
-//   const linksDrawer = els.navMenuLinks || [];
-//   const todosLinks = [...linksDesktop, ...linksDrawer];
-
-//   if (!todosLinks.length) return;
-
-//   // Mapeia cada link para seu ID de seção alvo
-//   const linksPorId = {};
-//   todosLinks.forEach(link => {
-//     const href = link.getAttribute('href');
-//     if (href && href.startsWith('#')) {
-//       const id = href.slice(1);
-//       linksPorId[id] = link;
-//     }
-//   });
-
-//   // Remove classe .active de todos os links
-//   function removerTodosAtivos() {
-//     todosLinks.forEach(link => {
-//       link.classList.remove('active');
-//       link.removeAttribute('aria-current');
-//     });
-//   }
-
-//   // Ativa o link correspondente ao id da seção
-//   function ativarLinkPorId(id) {
-//     removerTodosAtivos();
-//     const link = linksPorId[id];
-//     if (link) {
-//       link.classList.add('active');
-//       link.setAttribute('aria-current', 'page');
-//     }
-//   }
-
-//   // Click nos links da navbar (desktop e drawer mobile)
-//   todosLinks.forEach(link => {
-//     link.addEventListener('click', (event) => {
-//       const href = link.getAttribute('href');
-//       if (!href || !href.startsWith('#')) return;
-//       event.preventDefault();
-//       const id = href.slice(1);
-//       ativarLinkPorId(id);
-
-//       // Fecha o drawer mobile se estiver aberto
-//       if (els.navMenu.classList.contains('open')) {
-//         fecharMenu();
-//       }
-
-//       // Rola suavemente para a seção
-//       const alvo = document.getElementById(id);
-//       if (alvo) {
-//         const alvoY = alvo.getBoundingClientRect().top + window.pageYOffset - alturaHeaderFixa() - 16;
-//         rolarParaY(Math.max(0, alvoY), 900);
-//       }
-//     });
-//   });
-
-//   // IntersectionObserver para scroll-spy (apenas quando NÃO estamos rolando por clique)
-//   let isScrollingByClick = false;
-//   let scrollTimeoutId = null;
-
-//   const observer = new IntersectionObserver((entries) => {
-//     if (isScrollingByClick) return;
-
-//     entries.forEach(entry => {
-//       if (entry.isIntersecting) {
-//         const id = entry.target.getAttribute('id');
-//         if (id) {
-//           ativarLinkPorId(id);
-//         }
-//       }
-//     });
-//   }, {
-//     root: null,
-//     rootMargin: '-10% 0% -80% 0%',
-//     threshold: 0
-//   });
-
-//   // Observa cada seção com id
-//   document.querySelectorAll('section[id]').forEach(secao => {
-//     observer.observe(secao);
-//   });
-
-//   // Ativa o primeiro link ao carregar (seção hero)
-//   ativarLinkPorId('hero');
-// }
-
-function configurarEstadoAtivoNavbar() {
-  const linksDesktop = els.navDesktopLinks || [];
-  const linksDrawer = els.navMenuLinks || [];
-  const todosLinks = [...linksDesktop, ...linksDrawer];
-
-  if (!todosLinks.length) return;
-
-  // Mapeia cada ID de seção para TODOS os links correspondentes (desktop + drawer mobile)
-  const linksPorId = {};
-  todosLinks.forEach(link => {
-    const href = link.getAttribute('href');
-    if (href && href.startsWith('#')) {
-      const id = href.slice(1);
-      if (!linksPorId[id]) {
-        linksPorId[id] = [];
+    let inicioTempo = null;
+    function animar(timestamp) {
+      if (!inicioTempo) inicioTempo = timestamp;
+      const progresso = Math.min((timestamp - inicioTempo) / duracao, 1);
+      const easing = easeInOutCubic(progresso);
+      window.scrollTo(0, inicio + delta * easing);
+      if (progresso < 1) {
+        requestAnimationFrame(animar);
+      } else if (callback) {
+        callback();
       }
-      linksPorId[id].push(link);
     }
-  });
-
-  // Remove classe .active de todos os links
-  function removerTodosAtivos() {
-    todosLinks.forEach(link => {
-      link.classList.remove('active');
-      link.removeAttribute('aria-current');
-    });
+    requestAnimationFrame(animar);
   }
 
-  // Ativa simultaneamente os links desktop e mobile do id alvo
-  function ativarLinkPorId(id) {
-    const listaLinks = linksPorId[id];
-    if (!listaLinks || !listaLinks.length) return;
-    removerTodosAtivos();
-    listaLinks.forEach(link => {
-      link.classList.add('active');
-      link.setAttribute('aria-current', 'page');
-    });
+  function alturaHeaderFixa() {
+    const header = document.querySelector('header');
+    return header ? header.offsetHeight : 0;
   }
 
-  // Controle de trava para o scroll-spy não atropelar a rolagem por clique
-  let isScrollingByClick = false;
-  let scrollTimeoutId = null;
+  function rolarParaElemento(elemento, duracao = 900) {
+    if (!elemento) return;
+    const topoPagina = window.pageYOffset || document.documentElement.scrollTop;
+    const topoElemento = elemento.getBoundingClientRect().top + topoPagina;
+    // Desconta a altura do header fixo para o título da seção não ficar encoberto
+    const alvo = topoElemento - alturaHeaderFixa() - 16;
+    rolarParaY(Math.max(0, alvo), duracao);
+  }
 
-  // Click nos links da navbar (desktop e drawer mobile)
-  todosLinks.forEach(link => {
-    link.addEventListener('click', (event) => {
+  function rolarParaTopo(duracao = 900) {
+    rolarParaY(0, duracao);
+  }
+
+  // Intercepta cliques em links âncora da navbar (#id) para rolagem suave customizada
+  function configurarRolagemSuave() {
+    document.addEventListener('click', (event) => {
+      const link = event.target.closest('a[href^="#"]');
+      if (!link) return;
       const href = link.getAttribute('href');
-      if (!href || !href.startsWith('#')) return;
+      if (!href || href === '#') return;
+      const alvo = document.getElementById(href.slice(1));
+      if (!alvo) return;
       event.preventDefault();
-
-      const id = href.slice(1);
-      ativarLinkPorId(id);
-
-      // Pausa o IntersectionObserver durante a animação de 900ms de rolarParaY
-      isScrollingByClick = true;
-      if (scrollTimeoutId) {
-        clearTimeout(scrollTimeoutId);
-      }
-      scrollTimeoutId = setTimeout(() => {
-        isScrollingByClick = false;
-      }, 1000);
-
-      // Fecha o drawer mobile se estiver aberto
-      if (els.navMenu && els.navMenu.classList.contains('open')) {
-        fecharMenu();
-      }
-
-      // Rola suavemente para a seção
-      const alvo = document.getElementById(id);
-      if (alvo) {
-        const alvoY = alvo.getBoundingClientRect().top + window.pageYOffset - alturaHeaderFixa() - 16;
-        rolarParaY(Math.max(0, alvoY), 900);
-      }
+      rolarParaElemento(alvo, 900);
+      history.pushState(null, '', href);
     });
-  });
+  }
 
-  // IntersectionObserver para scroll-spy (apenas na rolagem manual)
-  const observer = new IntersectionObserver((entries) => {
-    if (isScrollingByClick) return;
+  // ---------- Botão flutuante "Voltar ao Topo" ----------
 
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const id = entry.target.getAttribute('id');
-        if (id && linksPorId[id]) {
-          ativarLinkPorId(id);
+  function configurarBtnTopo() {
+    const btn = document.getElementById('btnTopo');
+    if (!btn) return;
+
+    const atualizarVisibilidade = () => {
+      if (window.scrollY > 300) {
+        btn.classList.add('visible');
+      } else {
+        btn.classList.remove('visible');
+      }
+    };
+
+    window.addEventListener('scroll', atualizarVisibilidade, { passive: true });
+    atualizarVisibilidade();
+
+    btn.addEventListener('click', () => {
+      rolarParaTopo(900);
+    });
+  }
+
+  // ---------- Botão flutuante "Voltar ao Topo" ----------
+
+  function configurarBtnTopo() {
+    const btn = document.getElementById('btnTopo');
+    if (!btn) return;
+
+    const atualizarVisibilidade = () => {
+      if (window.scrollY > 300) {
+        btn.classList.add('visible');
+      } else {
+        btn.classList.remove('visible');
+      }
+    };
+
+    window.addEventListener('scroll', atualizarVisibilidade, { passive: true });
+    atualizarVisibilidade();
+
+    btn.addEventListener('click', () => {
+      rolarParaTopo(900);
+    });
+  }
+
+  // ---------- FEAT-05: Estado Ativo Persistente nos Links da Navbar (Click + Scroll-Spy) ----------
+
+  // function configurarEstadoAtivoNavbar() {
+  //   const linksDesktop = els.navDesktopLinks || [];
+  //   const linksDrawer = els.navMenuLinks || [];
+  //   const todosLinks = [...linksDesktop, ...linksDrawer];
+
+  //   if (!todosLinks.length) return;
+
+  //   // Mapeia cada link para seu ID de seção alvo
+  //   const linksPorId = {};
+  //   todosLinks.forEach(link => {
+  //     const href = link.getAttribute('href');
+  //     if (href && href.startsWith('#')) {
+  //       const id = href.slice(1);
+  //       linksPorId[id] = link;
+  //     }
+  //   });
+
+  //   // Remove classe .active de todos os links
+  //   function removerTodosAtivos() {
+  //     todosLinks.forEach(link => {
+  //       link.classList.remove('active');
+  //       link.removeAttribute('aria-current');
+  //     });
+  //   }
+
+  //   // Ativa o link correspondente ao id da seção
+  //   function ativarLinkPorId(id) {
+  //     removerTodosAtivos();
+  //     const link = linksPorId[id];
+  //     if (link) {
+  //       link.classList.add('active');
+  //       link.setAttribute('aria-current', 'page');
+  //     }
+  //   }
+
+  //   // Click nos links da navbar (desktop e drawer mobile)
+  //   todosLinks.forEach(link => {
+  //     link.addEventListener('click', (event) => {
+  //       const href = link.getAttribute('href');
+  //       if (!href || !href.startsWith('#')) return;
+  //       event.preventDefault();
+  //       const id = href.slice(1);
+  //       ativarLinkPorId(id);
+
+  //       // Fecha o drawer mobile se estiver aberto
+  //       if (els.navMenu.classList.contains('open')) {
+  //         fecharMenu();
+  //       }
+
+  //       // Rola suavemente para a seção
+  //       const alvo = document.getElementById(id);
+  //       if (alvo) {
+  //         const alvoY = alvo.getBoundingClientRect().top + window.pageYOffset - alturaHeaderFixa() - 16;
+  //         rolarParaY(Math.max(0, alvoY), 900);
+  //       }
+  //     });
+  //   });
+
+  //   // IntersectionObserver para scroll-spy (apenas quando NÃO estamos rolando por clique)
+  //   let isScrollingByClick = false;
+  //   let scrollTimeoutId = null;
+
+  //   const observer = new IntersectionObserver((entries) => {
+  //     if (isScrollingByClick) return;
+
+  //     entries.forEach(entry => {
+  //       if (entry.isIntersecting) {
+  //         const id = entry.target.getAttribute('id');
+  //         if (id) {
+  //           ativarLinkPorId(id);
+  //         }
+  //       }
+  //     });
+  //   }, {
+  //     root: null,
+  //     rootMargin: '-10% 0% -80% 0%',
+  //     threshold: 0
+  //   });
+
+  //   // Observa cada seção com id
+  //   document.querySelectorAll('section[id]').forEach(secao => {
+  //     observer.observe(secao);
+  //   });
+
+  //   // Ativa o primeiro link ao carregar (seção hero)
+  //   ativarLinkPorId('hero');
+  // }
+
+  function configurarEstadoAtivoNavbar() {
+    const linksDesktop = els.navDesktopLinks || [];
+    const linksDrawer = els.navMenuLinks || [];
+    const todosLinks = [...linksDesktop, ...linksDrawer];
+
+    if (!todosLinks.length) return;
+
+    // Mapeia cada ID de seção para TODOS os links correspondentes (desktop + drawer mobile)
+    const linksPorId = {};
+    todosLinks.forEach(link => {
+      const href = link.getAttribute('href');
+      if (href && href.startsWith('#')) {
+        const id = href.slice(1);
+        if (!linksPorId[id]) {
+          linksPorId[id] = [];
         }
+        linksPorId[id].push(link);
       }
     });
-  }, {
-    root: null,
-    rootMargin: '-10% 0% -80% 0%',
-    threshold: 0
-  });
 
-  // Observa todas as seções com id e também #hero (caso seja div/header)
-  document.querySelectorAll('section[id], #hero').forEach(secao => {
-    if (linksPorId[secao.id]) {
-      observer.observe(secao);
+    // Remove classe .active de todos os links
+    function removerTodosAtivos() {
+      todosLinks.forEach(link => {
+        link.classList.remove('active');
+        link.removeAttribute('aria-current');
+      });
     }
-  });
 
-  // Ativa o link inicial ao carregar (hero no index.html ou o link ativo já definido no HTML, como em autor.html)
-  if (linksPorId['hero']) {
-    ativarLinkPorId('hero');
-  } else {
-    const linkInicial = todosLinks.find(l => l.classList.contains('active'));
-    if (linkInicial && linkInicial.getAttribute('href')?.startsWith('#')) {
-      ativarLinkPorId(linkInicial.getAttribute('href').slice(1));
+    // Ativa simultaneamente os links desktop e mobile do id alvo
+    function ativarLinkPorId(id) {
+      const listaLinks = linksPorId[id];
+      if (!listaLinks || !listaLinks.length) return;
+      removerTodosAtivos();
+      listaLinks.forEach(link => {
+        link.classList.add('active');
+        link.setAttribute('aria-current', 'page');
+      });
+    }
+
+    // Controle de trava para o scroll-spy não atropelar a rolagem por clique
+    let isScrollingByClick = false;
+    let scrollTimeoutId = null;
+
+    // Click nos links da navbar (desktop e drawer mobile)
+    todosLinks.forEach(link => {
+      link.addEventListener('click', (event) => {
+        const href = link.getAttribute('href');
+        if (!href || !href.startsWith('#')) return;
+        event.preventDefault();
+
+        const id = href.slice(1);
+        ativarLinkPorId(id);
+
+        // Pausa o IntersectionObserver durante a animação de 900ms de rolarParaY
+        isScrollingByClick = true;
+        if (scrollTimeoutId) {
+          clearTimeout(scrollTimeoutId);
+        }
+        scrollTimeoutId = setTimeout(() => {
+          isScrollingByClick = false;
+        }, 1000);
+
+        // Fecha o drawer mobile se estiver aberto
+        if (els.navMenu && els.navMenu.classList.contains('open')) {
+          fecharMenu();
+        }
+
+        // Rola suavemente para a seção
+        const alvo = document.getElementById(id);
+        if (alvo) {
+          const alvoY = alvo.getBoundingClientRect().top + window.pageYOffset - alturaHeaderFixa() - 16;
+          rolarParaY(Math.max(0, alvoY), 900);
+        }
+      });
+    });
+
+    // IntersectionObserver para scroll-spy (apenas na rolagem manual)
+    const observer = new IntersectionObserver((entries) => {
+      if (isScrollingByClick) return;
+
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute('id');
+          if (id && linksPorId[id]) {
+            ativarLinkPorId(id);
+          }
+        }
+      });
+    }, {
+      root: null,
+      rootMargin: '-10% 0% -80% 0%',
+      threshold: 0
+    });
+
+    // Observa todas as seções com id e também #hero (caso seja div/header)
+    document.querySelectorAll('section[id], #hero').forEach(secao => {
+      if (linksPorId[secao.id]) {
+        observer.observe(secao);
+      }
+    });
+
+    // Ativa o link inicial ao carregar (hero no index.html ou o link ativo já definido no HTML, como em autor.html)
+    if (linksPorId['hero']) {
+      ativarLinkPorId('hero');
+    } else {
+      const linkInicial = todosLinks.find(l => l.classList.contains('active'));
+      if (linkInicial && linkInicial.getAttribute('href')?.startsWith('#')) {
+        ativarLinkPorId(linkInicial.getAttribute('href').slice(1));
+      }
     }
   }
-}
 
 
-// ---------- Página "Sobre o Autor" (renderiza AUTOR de js/data.js) ----------
+  // ---------- Página "Sobre o Autor" (renderiza AUTOR de js/data.js) ----------
 
-const ICONES_SOCIAIS = {
-  linkedin: `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" aria-hidden="true">
+  const ICONES_SOCIAIS = {
+    linkedin: `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" aria-hidden="true">
   <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19ZM8.34 10.16H5.67V18.33H8.34V10.16ZM7 5.88A1.55 1.55 0 1 0 7 8.98A1.55 1.55 0 1 0 7 5.88ZM18.33 13.45C18.33 11.12 17.09 9.95 15.32 9.95C13.93 9.95 13.31 10.71 12.96 11.25V10.16H10.3C10.33 10.91 10.3 18.33 10.3 18.33H12.96V13.77C12.96 13.52 12.98 13.28 13.05 13.1C13.25 12.61 13.7 12.1 14.46 12.1C15.45 12.1 15.85 12.86 15.85 13.96V18.33H18.33V13.45Z"/></svg>`,
-  github: `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    github: `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
   <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>`,
-  lattes: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    lattes: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
   <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
   <path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>`
-};
-
-function renderizarPaginaAutor() {
-  const dados = (window.SPECKIT_DATA && window.SPECKIT_DATA.AUTOR) || window.AUTOR;
-  if (!dados) return;
-
-  const ge = (id) => document.getElementById(id);
-  const texto = (id, valor) => {
-    const el = ge(id);
-    if (el) el.textContent = valor;
-  };
-  const html = (id, valor) => {
-    const el = ge(id);
-    if (el) el.innerHTML = valor;
   };
 
-  texto('autor-nome', dados.nome);
-  texto('autor-cargo', `${dados.cargo} — ${dados.empresa}`);
-  if (dados.bio) {
-    html('autor-bio', dados.bio.map((paragrafo) => `<p>${escapeHtml(paragrafo)}</p>`).join(''));
-  }
+  function renderizarPaginaAutor() {
+    const dados = (window.SPECKIT_DATA && window.SPECKIT_DATA.AUTOR) || window.AUTOR;
+    if (!dados) return;
 
-  const meta = [];
-  if (dados.formacao) {
-    meta.push(
-      `<strong>Formação:</strong> ${escapeHtml(dados.formacao.curso)} — ${escapeHtml(dados.formacao.instituicao)}`
-    );
-  }
-  if (dados.atuacao) {
-    meta.push(`<strong>Atuação:</strong> ${escapeHtml(dados.atuacao)}`);
-  }
-  html('autor-meta', meta.map((item) => `<span>${item}</span>`).join(''));
+    const ge = (id) => document.getElementById(id);
+    const texto = (id, valor) => {
+      const el = ge(id);
+      if (el) el.textContent = valor;
+    };
+    const html = (id, valor) => {
+      const el = ge(id);
+      if (el) el.innerHTML = valor;
+    };
 
-  const foto = ge('autor-foto');
-  if (foto) {
-    foto.src = dados.foto;
-    foto.alt = dados.fotoAlt || `Foto profissional de ${dados.nome}`;
-  }
+    texto('autor-nome', dados.nome);
+    texto('autor-cargo', `${dados.cargo} — ${dados.empresa}`);
+    if (dados.bio) {
+      html('autor-bio', dados.bio.map((paragrafo) => `<p>${escapeHtml(paragrafo)}</p>`).join(''));
+    }
 
-  const socials = ge('autor-socials');
-  if (socials && Array.isArray(dados.links)) {
-    socials.innerHTML = dados.links
-      .map(
-        (link) =>
-          `<a href="${escapeHtml(link.url)}" class="btn-social" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(
-            link.rotulo
-          )}">
+    const meta = [];
+    if (dados.formacao) {
+      meta.push(
+        `<strong>Formação:</strong> ${escapeHtml(dados.formacao.curso)} — ${escapeHtml(dados.formacao.instituicao)}`
+      );
+    }
+    if (dados.atuacao) {
+      meta.push(`<strong>Atuação:</strong> ${escapeHtml(dados.atuacao)}`);
+    }
+    html('autor-meta', meta.map((item) => `<span>${item}</span>`).join(''));
+
+    const foto = ge('autor-foto');
+    if (foto) {
+      foto.src = dados.foto;
+      foto.alt = dados.fotoAlt || `Foto profissional de ${dados.nome}`;
+    }
+
+    const socials = ge('autor-socials');
+    if (socials && Array.isArray(dados.links)) {
+      socials.innerHTML = dados.links
+        .map(
+          (link) =>
+            `<a href="${escapeHtml(link.url)}" class="btn-social" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(
+              link.rotulo
+            )}">
             ${ICONES_SOCIAIS[link.icone] || ''}
             <span>${escapeHtml(link.rotulo)}</span>
           </a>`
-      )
-      .join('');
+        )
+        .join('');
+    }
+
+    const stack = ge('autor-stack');
+    if (stack && Array.isArray(dados.stack)) {
+      stack.innerHTML = dados.stack.map((item) => `<span class="tech-filter">${escapeHtml(item)}</span>`).join('');
+    }
   }
 
-  const stack = ge('autor-stack');
-  if (stack && Array.isArray(dados.stack)) {
-    stack.innerHTML = dados.stack.map((item) => `<span class="tech-filter">${escapeHtml(item)}</span>`).join('');
-  }
-}
-
-// ---------- Matriz de Tecnologias (filtrável) ----------
+  // ---------- Matriz de Tecnologias (filtrável) ----------
   function renderizarTecnologias(filtro = '') {
     if (!els.techFilters || !els.techGrid) return;
     const tecnologias = SPECKIT_DATA.TECNOLOGIAS;

@@ -56,13 +56,13 @@
 1. `git checkout main && git pull`
 2. `git checkout -b release/x.y.z`
 3. `git cherry-pick -x <sha>` nos commits aprovados (em ordem lógica de dependência)
-4. Atualizar o `CHANGELOG.md` (promover entradas consolidadas)
+4. Atualizar o `CHANGELOG.md` (promover entradas consolidadas)       
 4.1. Add  `git add CHANGELOG.md` (adicionar as entradas consolidadas ao git stage)
 5. Commit: `git commit -m "chore(release): prepare x.y.z"`
-   - **Nota:** Com o hook `pre-commit` ativado (`git config core.hooksPath .githooks`), basta atualizar o `CHANGELOG.md` e executar este commit. O hook `pre-commit` dispara automaticamente (somente em branches `release/*` com `CHANGELOG.md` staged), executa `scripts/sync-version.mjs` e sincroniza `APP_VERSION` no `js/app.js` e o `?v=` do cache-busting em `index.html` e `autor.html` — tudo no mesmo commit. Dessa forma, a tag anotada `vx.y.z` (passo 6) e o fast-forward na `main` (passo 8) saem 100% sincronizados.
-6. Criar PR release/x.y.z -> main  e depois copiar a url do PR e atualizar a última seção de CHANGELOG.md
-6.1. Add `git add CHANGELOG.md` (adicionar atualização ao git stage)
-6.2 Commit: `git commit -m "chore(release): release x.y.z"`
+   - **Nota:** Com o hook `pre-commit` ativado (`git config core.hooksPath .githooks`), basta atualizar o `CHANGELOG.md` e executar este commit. O hook `pre-commit` dispara automaticamente (somente em branches `release/*` com `CHANGELOG.md` staged), executa `scripts/sync-version.mjs` e sincroniza `APP_VERSION` no `js/app.js` e o `?v=` do cache-busting em `index.html` e `autor.html` — tudo no mesmo commit. Dessa forma, a tag anotada `vx.y.z` (passo 7) e o fast-forward na `main` (passo 9) saem 100% sincronizados.
+6. Criar PR release/x.y.z -> main  e depois copiar a url do PR e atualizar a última seção de CHANGELOG.md                             
+6.1. Add `git add CHANGELOG.md` (adicionar atualização ao git stage)      
+6.2.  Commit: `git commit -m "chore(release): release x.y.z"`
 7. Tag anotada: `git tag -a vx.y.z -m "Release x.y.z"`
 8. Push branch + tag: `git push origin release/x.y.z --tags`
 9. Fast-forward `main` ← `release/x.y.z` (PR `release/x.y.z` → `main`)

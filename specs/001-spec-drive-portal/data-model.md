@@ -18,7 +18,7 @@ Representa cada comando slash do fluxo Spec-Driven Development. Não há persist
 | `nome` | string | Sim | Nome legível do comando | `/speckit-specify` |
 | `descricao` | string | Sim | O que o comando faz nos bastidores | "Cria ou atualiza a especificação funcional da feature" |
 | `ordem` | integer | Sim | Posição no fluxo (1 a 9) | `2` |
-| `arquivosEnvolvidos` | string[] | Sim | Arquivos `.md` criados/lidos em `.specify/` | `[".specify/memory/spec.md"]` |
+| `arquivosEnvolvidos` | string[] | Sim | Arquivos `.md` criados/lidos em `.specify/` | `["specs/001-spec-drive-portal/spec.md"]` |
 | `exemploPrompt` | string | Sim | Exemplo real de prompt para o comando | "/speckit-specify Crie o portal..." |
 | `status` | string | Sim | Estado de disponibilidade no laboratório | `"disponível"` ou `"em-breve"` |
 

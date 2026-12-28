@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <defs>
+    <linearGradient id="bgBase" x1="16" y1="240" x2="240" y2="16" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF34CC" />
+      <stop offset="48%" stop-color="#8B1CFF" />
+      <stop offset="100%" stop-color="#2200D8" />
+    </linearGradient>
+
+    <radialGradient id="bgBlue" cx="88%" cy="62%" r="58%">
+      <stop offset="0%" stop-color="#0022B8" stop-opacity="0.95" />
+      <stop offset="65%" stop-color="#3100E8" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#3100E8" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="bgPink" cx="12%" cy="88%" r="55%">
+      <stop offset="0%" stop-color="#FF47D1" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#FF47D1" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="stemGrad" x1="118" y1="98" x2="138" y2="156" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C6FF52" />
+      <stop offset="60%" stop-color="#8CE82F" />
+      <stop offset="100%" stop-color="#68C419" />
+    </linearGradient>
+
+    <linearGradient id="leafLeftGrad" x1="72" y1="78" x2="128" y2="118" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#9EF032" />
+      <stop offset="55%" stop-color="#B8FC4F" />
+      <stop offset="100%" stop-color="#7AD622" />
+    </linearGradient>
+
+    <linearGradient id="leafRightGrad" x1="122" y1="94" x2="184" y2="132" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#88E62B" />
+      <stop offset="50%" stop-color="#C0FF54" />
+      <stop offset="100%" stop-color="#70CC1B" />
+    </linearGradient>
+
+    <radialGradient id="soilGrad" cx="42%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#B87D70" />
+      <stop offset="58%" stop-color="#8E5B50" />
+      <stop offset="100%" stop-color="#5E3830" />
+    </radialGradient>
+
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#1A0033" flood-opacity="0.45" />
+    </filter>
+  </defs>
+
+  
+  <rect x="12" y="12" width="232" height="232" rx="48" fill="url(#bgBase)" />
+  <rect x="12" y="12" width="232" height="232" rx="48" fill="url(#bgBlue)" />
+  <rect x="12" y="12" width="232" height="232" rx="48" fill="url(#bgPink)" />
+
+  
+  <g filter="url(#softShadow)">
+    <rect x="119" y="106" width="16" height="50" rx="6" fill="url(#stemGrad)" />
+    <path d="M133 111 C132 82 108 75 72 75 C72 103 98 117 133 111 Z" fill="url(#leafLeftGrad)" />
+    <path d="M122 126 C125 99 152 91 186 93 C184 119 158 134 122 126 Z" fill="url(#leafRightGrad)" />
+    <path d="M84 188 A44 41 0 0 1 172 188 Z" fill="url(#soilGrad)" />
+  </g>
+</svg>

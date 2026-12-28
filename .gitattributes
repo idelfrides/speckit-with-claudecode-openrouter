@@ -1,0 +1,3 @@
+# Git attributes — preservar CRLF em scripts do Windows (.bat)
+# Evita que o Git converta os arquivos .bat de volta para LF no checkout no Linux/WSL.
+*.bat text eol=crlf
