@@ -2163,8 +2163,7 @@ details[open] > .sys-req-summary .sys-req-toggle .sys-req-chevron {
 }
 
 .version-badge--footer {
-  margin-top: 0.5rem;
-  display: inline-block;
+  flex-shrink: 0;
 }
 
 .version-badge:hover,
@@ -2178,6 +2177,9 @@ details[open] > .sys-req-summary .sys-req-toggle .sys-req-chevron {
 
 /* ---------- FEAT-18: Nome do portal e link Autor no rodapé ---------- */
 .footer-brand-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
   text-align: center;
   margin-bottom: 0.75rem;
 }

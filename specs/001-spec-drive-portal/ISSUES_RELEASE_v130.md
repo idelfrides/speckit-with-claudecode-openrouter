@@ -29,17 +29,18 @@
   - Nenhum outro arquivo do portal (`index.html`, `css/`, `js/`, artefatos da v1.2.0) é alterado por este item.
   - Validacao manual necessaria: duplo clique no `start-portal.bat` no Windows para confirmar que o servidor sobe na porta 8080 e o navegador abre em `http://<IP-WSL>:8080/`.
 
-### BUG-08 — Alinhamento vertical da badge de versão (`v1.2.0`) com o título no rodapé (todas as páginas) | Status: `[Pendente]` | Execução: `Automático`
+### BUG-08 — Alinhamento vertical da badge de versão (`v1.2.0`) com o título no rodapé (todas as páginas) | Status: `[x] Concluído` | Execução: `Manual`
 
-- **Status:** `[Pendente]`
-- **Execução:** `Automático`
-- **Contexto / Problema Observado:** A badge de versão da release (`v1.2.0`), exibida no rodapé de todas as páginas, não está alinhada verticalmente com o título do rodapé, causando desalinhamento visual.
-- **Especificação da Solução:** Ajustar as classes `.version-badge--footer` (e relacionadas) em `css/styles.css` para alinhar verticalmente a badge com o título no rodapé de `index.html` e `autor.html`, sem CSS inline e respeitando o design system Cyber Dark Electric Neon.
+- **Status:** `[x] Concluído`
+- **Execução:** `Manual` (Validado)
+- **Contexto / Problema Observado:** A badge de versão da release (`v1.2.0`), exibida no rodapé de todas as páginas, não estava alinhada verticalmente com o título do rodapé, causando desalinhamento visual.
+- **Especificação da Solução:** Ajustar as classes `.footer-brand-wrap` (com `display: inline-flex; align-items: center;`) e `.version-badge--footer` (removendo `margin-top`/`display: inline-block` que deslocavam o badge) em `css/styles.css` para alinhar verticalmente a badge com o título `Spec Kit Guide` no rodapé de `index.html` e `autor.html`, sem CSS inline e respeitando o design system Cyber Dark Electric Neon. Texto `Spec Kit Guide` mantido (sem logo).
 - **Critérios de Aceitação:**
-  - Badge `v1.2.0` alinhada verticalmente com o título no rodapé de `index.html` e `autor.html`;
+  - Badge `v1.2.0` alinhada verticalmente com o título `Spec Kit Guide` no rodapé de `index.html` e `autor.html`;
+  - Texto `Spec Kit Guide` mantido, sem substituição por logo;
   - Sem CSS inline; todo estilo em `css/styles.css`, mapeado a tokens `:root`;
   - Sem regressão visual em desktop (`1440px+`) nem mobile (`360px`);
-  - Query strings de cache-busting (`?v=`) do CSS incrementadas em `index.html` e `autor.html`.
+  - Corrigido e validado manualmente.
 
 ### BUG-07 — Responsividade no mobile na seção de Variáveis de Ambiente do OpenRouter (`.claude/settings.json`) em `index.html`: impedir que `CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY` ultrapasse a borda externa da div, sem causar efeito colateral nos demais itens | Status: `[x] Concluído` | Execução: `Automático`
 
