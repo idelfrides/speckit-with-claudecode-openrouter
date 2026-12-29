@@ -55,18 +55,18 @@
 ## 7. Release Flow
 1. `git checkout main && git pull`
 2. `git checkout -b release/x.y.z`
-3. `git cherry-pick -x <sha>` nos commits aprovados (em ordem lógica de dependência)
-4. Atualizar o `CHANGELOG.md` (promover entradas consolidadas)
+3. `git cherry-pick -x <sha>` nos commits aprovados (em ordem lógica de dependência)   
+3.1 `git push -u origin HEAD`  
+3.2 Criar PR release/x.y.z -> main  e depois copiar a url do PR para adicionar na última seção de CHANGELOG.md no passo seguinte 
+4. Atualizar o `CHANGELOG.md` (promover entradas consolidadas)       
 4.1. Add  `git add CHANGELOG.md` (adicionar as entradas consolidadas ao git stage)
 5. Commit: `git commit -m "chore(release): prepare x.y.z"`
-   - **Nota:** Com o hook `pre-commit` ativado (`git config core.hooksPath .githooks`), basta atualizar o `CHANGELOG.md` e executar este commit. O hook `pre-commit` dispara automaticamente (somente em branches `release/*` com `CHANGELOG.md` staged), executa `scripts/sync-version.mjs` e sincroniza `APP_VERSION` no `js/app.js` e o `?v=` do cache-busting em `index.html` e `autor.html` — tudo no mesmo commit. Dessa forma, a tag anotada `vx.y.z` (passo 6) e o fast-forward na `main` (passo 8) saem 100% sincronizados.
-6. Criar PR release/x.y.z -> main  e depois copiar a url do PR e atualizar a última seção de CHANGELOG.md
-6.1. Add `git add CHANGELOG.md` (adicionar atualização ao git stage)
-6.2 Commit: `git commit -m "chore(release): release x.y.z"`
-7. Tag anotada: `git tag -a vx.y.z -m "Release x.y.z"`
-8. Push branch + tag: `git push origin release/x.y.z --tags`
-9. Fast-forward `main` ← `release/x.y.z` (PR `release/x.y.z` → `main`)
-10. Merge `main` → `feature/develop` (sincronizar changelog e histórico)
+   - **Nota:** Com o hook `pre-commit` ativado (`git config core.hooksPath .githooks`), basta atualizar o `CHANGELOG.md` e executar este commit. O hook `pre-commit` dispara automaticamente (somente em branches `release/*` com `CHANGELOG.md` staged), executa `scripts/sync-version.mjs` e sincroniza `APP_VERSION` no `js/app.js` e o `?v=` do cache-busting em `index.html` e `autor.html` — tudo no mesmo commit. Dessa forma, a tag anotada `vx.y.z` (passo 6) e o fast-forward na `main` (passo 8) saem 100% sincronizados.                       
+
+6. Tag anotada: `git tag -a vx.y.z -m "Release x.y.z"`
+7. Push branch + tag: `git push origin release/x.y.z --tags`
+8. Fast-forward `main` ← `release/x.y.z` (PR `release/x.y.z` → `main`)
+9. Merge `main` → `feature/develop` (sincronizar changelog e histórico)
 
 ## 8. Hotfix Flow
 1. Branch: `fix/<id>-descricao` (criada a partir da `main`)
@@ -147,12 +147,11 @@ git pull
 git checkout -b release/1.2.0
 git cherry-pick -x a1b2c3d
 git cherry-pick -x d4e5f6g
-# editar CHANGELOG.md 
+git push -u origin HEAD
+# Criar PR release/x.y.z -> main  e depois copiar a url do PR para adicionar na última seção de CHANGELOG.md no passo seguinte 
+# editar e atualiar CHANGELOG.md 
 git add CHANGELOG.md
 git commit -m "chore(release): prepare 1.2.0"
-# Criar PR release/1.2.0 -> main | ee ntão copiar a url do PR e atualizar a última seção de CHANGELOG.md
-git add CHANGELOG.md
-git commit -m "chore(release): release 1.2.0"
 git tag -a v1.2.0 -m "Release 1.2.0"
 git push origin release/1.2.0 --tags
 

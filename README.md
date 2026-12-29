@@ -1,7 +1,7 @@
 <div align="center">
 
 <p align="center">
-    <img src="https://raw.githubusercontent.com/idelfrides/portfolio-assets/main/spec3kit_assets/S3K_CC_OP_Guide_Logo.png" alt="Spec Kit + Claude Code + OpenRouter Guide Logon" width="200" height="200" title="Spec Kit + Claude Code + OpenRouter Guide" />
+    <img src="https://raw.githubusercontent.com/idelfrides/portfolio-assets/main/spec3kit_assets/S3K_CC_OP_Guide_Logo_bg_transparente.png" alt="Spec Kit + Claude Code + OpenRouter Guide Logon" width="250" height="250" title="Spec Kit + Claude Code + OpenRouter Guide" />
 </p>
 
 # Spec Kit + Claude Code + OpenRouter Guide 
@@ -15,6 +15,14 @@
 [![stack](https://img.shields.io/badge/stack-HTML5%20%C2%B7%20CSS3%20%C2%B7%20JS%20Vanilla-cyan)](https://github.com/idelfrides/speckit-with-claudecode-openrouter)
 
 🇧🇷 **Português do Brasil (pt-BR)**
+
+</div>
+
+---
+
+<div align="center">
+
+[![Portal em Produção — GitHub Pages](https://img.shields.io/badge/🚀_Portal_em_Produção-GitHub%20Pages-blue?style=for-the-badge)](https://idelfrides.github.io/speckit-with-claudecode-openrouter/)
 
 </div>
 

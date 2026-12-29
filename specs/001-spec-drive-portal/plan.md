@@ -79,6 +79,8 @@ css/
 js/
 ├── data.js             # Dados estáticos: comandos /speckit-*, matriz de tecnologias, variáveis de ambiente OpenRouter, exemplos de prompts
 └── app.js              # Lógica Vanilla ES6+: navegação mobile-first, barra de progresso, botões copiar, laboratório interativo, localStorage, scroll-spy
+tools/
+└── openrouter-proxy/     # proxy local de rotação de chaves para modelos gratuitos (`:free`, FEAT-16); fora do escopo do portal estático
 ```
 
 **Structure Decision**: Single project (DEFAULT). A aplicação é um site estático de uma única página (`index.html`) com CSS e JS divididos em dois arquivos (`styles.css`, `data.js`, `app.js`). Não há backend, não há separação frontend/backend, não há mobile nativo. Todas as tecnologias citadas no site são mantidas em arquivos específicos (princípio I da constitution, item "Cada tecnologia deve ser mantida em um arquivo específico").
