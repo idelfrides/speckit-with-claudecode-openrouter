@@ -8,6 +8,24 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR
 
 ---
 
+## [1.3.0] - 2026-12-28
+
+### Added
+- **Hero interativo com badges SVG oficiais (`FEAT-24`):** Alternância suave entre o **Headline 1** (texto) e o **Headline 2** (cards com logos oficiais), com transição coordenada de entrada e saída e animação contínua de flutuação (`@keyframes hero-badge-float`) escalonada por card. Adicionados os ficheiros em `assets/media/`: `speckit-full.svg`, `claude-code.svg` e `openrouter-oficial-brand-color.svg`.
+- **Indicador pulsante no badge de versão da navbar (`FEAT-25`):** Animação suave de pulso contínuo na bolinha verde indicadora do badge de versão, mantendo texto e borda estáticos e respeitando `prefers-reduced-motion: reduce`.
+
+### Changed
+- **Estado de repouso e hover dos cards do Hero (`FEAT-24`):** Removido o *glow* (`box-shadow` e `filter: drop-shadow`) dos containers `.hero-badge-wrap` e dos ícones internos em repouso, ativando o destaque neon exclusivamente em `:hover` e `:focus-visible`.
+- **Saneamento das specs pós-`/speckit-analyze` (`spec.md`, `plan.md`, `tasks.md`, `data-model.md`):** Esclarecido o escopo de `tools/openrouter-proxy/` (`FEAT-16`) em `FR-004` e na estrutura de `plan.md`; consolidados `FR-006` e `SC-006` em `FR-010`; `SC-005` tornado mensurável nos breakpoints `360/768/1024/1440/1920px`; adicionada a tarefa `T042 [FEAT-16]`; corrigida a contagem de fases (`4 phases` → `6 phases`) e nota de entregáveis pós-`v1.0.0`.
+- **Versão da release:** Atualizado o badge da navbar e referências de documentação de `v1.2.0` para `v1.3.0`.
+
+### Fixed
+- **Tipografia do Headline 1 (`FEAT-24`):** Restaurada a `font-family` original (sans-serif bold) no Headline 1 do Hero, removendo herança de fonte monospace.
+- **Responsividade mobile e indicador `.gratuito2026` (`FEAT-24`):** Eliminada a sobreposição do card `OpenRouter` sobre `< 100% GRATUITO >` em `360×800` e corrigido `clamp(2rem, 4.2vw, 1.25rem)` para `clamp(1.1rem, 5vw, 2rem)` mantendo `2rem` no desktop e linha única no mobile.
+- **Caminho de exemplo em `data-model.md`:** Corrigido `arquivosEnvolvidos` de `[".specify/memory/spec.md"]` para `["specs/001-spec-drive-portal/spec.md"]`.
+
+---
+
 ## [1.2.0] - 2026-12-26
 
 ### Added
@@ -77,6 +95,7 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR
 
 
 [Unreleased]: https://github.com/idelfrides/speckit-with-claudecode-openrouter/compare/v1.0.0...HEAD
+[1.3.0]: https://github.com/idelfrides/speckit-with-claudecode-openrouter/pull/7
 [1.2.0]: https://github.com/idelfrides/speckit-with-claudecode-openrouter/pull/5
 [1.1.0]: https://github.com/idelfrides/speckit-with-claudecode-openrouter/pull/2
 [1.0.0]: https://github.com/idelfrides/speckit-with-claudecode-openrouter/pull/1
