@@ -3,7 +3,7 @@ setlocal EnableDelayedExpansion
 chcp 65001 >nul
 
 :: ============================================================
-::  start-portal.bat - Spec Kit Guide (POC)
+::  start-portal.bat - Spec Kit Guide
 ::  Subida do servidor HTTP local (Python) com poucos cliques
 ::  Repositorio rodando no WSL (Ubuntu); navegador abre no Windows
 :: ============================================================

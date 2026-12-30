@@ -105,7 +105,7 @@
 
 - [x] T040 [FEAT-05] Implement persistent Scroll-Spy (`configurarEstadoAtivoNavbar` in `js/app.js`) with `IntersectionObserver` and simultaneous sync between desktop and drawer mobile links per FR-008
 - [x] T041 [FEAT-08] Implement collapsible System Requirements accordion (`<details>`/`<summary>` with `.sys-req-*` classes) in `#instalacao` section of `index.html`, styled exclusively in `css/styles.css` per regra a) da Constitution (CSS exclusivamente em `css/styles.css`)
-- [x] T042 [FEAT-16] Implementar proxy local de rotação de chaves para modelos gratuitos (`:free`) em `tools/openrouter-proxy/`, referenciado por FR-004; fora do escopo do portal estático (já presente na raiz do repositório).
+- [x] T042 [FEAT-16] Implementar proxy local de rotação de chaves para modelos gratuitos (`:free`) em `tools/openrouter-proxy/`, suportando FR-004 como infraestrutura auxiliar de desenvolvimento local; fora do escopo de deploy do portal estático (já presente na raiz do repositório).
 
 ---
 

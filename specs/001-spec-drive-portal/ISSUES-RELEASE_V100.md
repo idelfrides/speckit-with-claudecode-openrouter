@@ -3,7 +3,7 @@
 **Branch**: `feature/single-theme-release`
 **Data**: 2026-12-08
 **Status**: 100% concluído para a v1.0.0 — todos os 7 bugs e todas as 8 features (FEAT-01 a FEAT-08) estão **[RESOLVIDOS]**.
-**Contexto**: Este documento registra os 7 bugs e 8 aprimoramentos futuros identificados na auditoria de consistência do portal POC Spec Kit + Claude Code + OpenRouter. Todos os 7 bugs estão **RESOLVIDOS** na branch `feature/single-theme-release`; todas as 8 features (FEAT-01 a FEAT-08) estão **[RESOLVIDAS]** para a Release v1.0.0.
+**Contexto**: Este documento registra os 7 bugs e 8 aprimoramentos futuros identificados na auditoria de consistência do portal Spec Kit + Claude Code + OpenRouter. Todos os 7 bugs estão **RESOLVIDOS** na branch `feature/single-theme-release`; todas as 8 features (FEAT-01 a FEAT-08) estão **[RESOLVIDAS]** para a Release v1.0.0.
 
 ---
 

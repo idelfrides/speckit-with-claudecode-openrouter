@@ -195,9 +195,11 @@ async def health():
 
 
 @app.post("/admin/reset")
-async def admin_reset():
+async def admin_reset(request: Request):
     """Reativa chaves desativadas (apenas localhost)."""
-    # Em produção, restringir por IP. Aqui confiamos no localhost por design do proxy local.
+    client_host = request.client.host if request.client else ""
+    if client_host not in ("127.0.0.1", "::1", "localhost"):
+        raise HTTPException(status_code=403, detail="Acesso restrito a localhost")
     for k in KEYS:
         if k.state == KeyState.DISABLED:
             k.state = KeyState.ACTIVE

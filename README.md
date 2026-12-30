@@ -9,7 +9,7 @@
 
 ***Guia prático para desenvolvedores e entusiastas criarem software de forma rápida, profissional, eficiente e com o menor custo possível usando Spec Kit, Claude Code e OpenRouter (:free).***
 
-[![release](https://img.shields.io/badge/release-v1.2.0-blue)](https://github.com/idelfrides/speckit-with-claudecode-openrouter/releases/tag/v1.2.0)
+[![release](https://img.shields.io/badge/release-v1.4.0-blue)](https://github.com/idelfrides/speckit-with-claudecode-openrouter/releases/tag/v1.4.0)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 [![deploy](https://img.shields.io/badge/deploy-GitHub%20Pages-blue)](https://idelfrides.github.io/speckit-with-claudecode-openrouter/)
 [![stack](https://img.shields.io/badge/stack-HTML5%20%C2%B7%20CSS3%20%C2%B7%20JS%20Vanilla-cyan)](https://github.com/idelfrides/speckit-with-claudecode-openrouter)
@@ -72,6 +72,14 @@ A aplicação foi projetada sob o princípio de **simplicidade e deploy estátic
 | **GitHub Spec Kit** | Orquestração SDD | Gestão de `constitution.md`, `spec.md`, `plan.md` e `tasks.md` |
 | **Claude Code CLI** | Agente de engenharia | Leitura de contexto (`CLAUDE.md`), skills locais e geração de código |
 | **OpenRouter API** | Gateway de LLMs | Roteamento gratuito via endpoint compatível com Anthropic (`/api/v1/messages`) |
+| **Claude Code for VS Code** | Extensão de IDE | Integração do Claude Code no VS Code (VS Code Marketplace) |
+| **Specify CLI** | CLI Spec Kit | Gerencia spec.md, plan.md, tasks.md do fluxo SDD |
+| **FastAPI** | Backend / Proxy | Proxy local de rotação de chaves OpenRouter (`tools/openrouter-proxy/`) |
+| **uvicorn** | Servidor ASGI | Servidor para o proxy local OpenRouter |
+| **httpx** | Cliente HTTP | Cliente HTTP assíncrono do proxy local |
+| **python-dotenv** | Biblioteca Python | Carregamento de variáveis de ambiente no proxy local |
+| **Google Fonts** | Tipografia / Fontes | Fontes Inter, Plus Jakarta Sans e JetBrains Mono do portal |
+| **Google Analytics 4 (gtag.js)** | Analytics | Instrumentação de métricas do portal |
 
 ---
 
@@ -181,7 +189,7 @@ Não é necessário instalar dependências no servidor; basta servir o `index.ht
 
 ---
 
-## 🔄 Fluxo de Trabalho com Spec Kit Executado nesta Release v1.0.0
+## 🔄 Fluxo de Trabalho com Spec Kit Executado nesta Release v1.4.0
 
 A construção do código segue rigorosamente a sequência de comandos slash do GitHub Spec Kit:
 
@@ -240,6 +248,17 @@ Todas as melhorias e correções da Release v1.1.0 já foram aplicadas e validad
 * [Claude Code Documentation](https://docs.anthropic.com/en/docs/claude-code)
 * [OpenRouter Models & API](https://openrouter.ai/models)
 * [uv — Python Package & Project Manager](https://docs.astral.sh/uv/)
+* [Claude Code for VS Code — Marketplace](https://marketplace.visualstudio.com/items?itemName=Anthropic.claude-code)
+* [Specify CLI — GitHub Spec Kit](https://github.com/github/spec-kit)
+* [FastAPI](https://fastapi.tiangolo.com/)
+* [uvicorn](https://www.uvicorn.org/)
+* [httpx](https://www.python-httpx.org/)
+* [python-dotenv](https://pypi.org/project/python-dotenv/)
+* [Google Fonts](https://fonts.google.com/)
+* [Google Analytics 4](https://developers.google.com/analytics)
+
+
+* [Backlog Release v1.4.0 — ISSUES_RELEASE_v140.md](./specs/001-spec-drive-portal/ISSUES_RELEASE_v140.md)
 
 
 ## 📄 Licença
