@@ -14,7 +14,7 @@ const COMANDOS_SPECKIT = [
     descricao: 'Cria ou atualiza a constituição do projeto em .specify/memory/constitution.md, definindo princípios de governança e stack técnica.',
     ordem: 1,
     arquivosEnvolvidos: ['.specify/memory/constitution.md'],
-    exemploPrompt: '/speckit-constitution Preencha o arquivo .specify/memory/constitution.md substituindo todos os placeholders com as diretrizes desta POC.',
+    exemploPrompt: '/speckit-constitution Preencha o arquivo .specify/memory/constitution.md substituindo todos os placeholders com as diretrizes desta release.',
     status: 'disponível'
   },
   {

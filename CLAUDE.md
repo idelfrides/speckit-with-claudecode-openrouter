@@ -1,11 +1,11 @@
-# Contexto Global do Projeto — POC Spec Kit + Claude Code + Open Router (Release v1.0.0)
+# Contexto Global do Projeto — Spec Kit Guide — Portal Spec-Driven Development com Claude Code + Open Router (Release v1.4.0)
 
 ## Visão Geral e Stack
-Este repositório contém uma Prova de Conceito (POC) de um portal web moderno, interativo e didático que ensina como utilizar o **GitHub Spec Kit** com o **Claude Code** para desenvolver sistemas (Spec-Driven Development), incluindo alternativas gratuitas no Brasil em 2026 via **OpenRouter**.
+Este repositório contém o portal Spec Kit Guide — um portal web moderno, interativo e didático que ensina como utilizar o **GitHub Spec Kit** com o **Claude Code** para desenvolver sistemas (Spec-Driven Development), incluindo alternativas gratuitas no Brasil em 2026 via **OpenRouter**.
 
 O portal é 100% estático, construído exclusivamente com **HTML5 semântico**, **CSS3 modular** (Grid, Flexbox, Custom Properties) e **JavaScript Vanilla (ES6+)**, com persistência de estado via **`localStorage`**. Não há backend, não há banco de dados, não há frameworks frontend (React, Vue, Tailwind, etc.), não há bundlers e não há Node.js em runtime. Todo o conteúdo visível, comentários de código e documentação está em **Português do Brasil (pt-BR)**. Estrutura estática na raiz do repositório, pronta para **GitHub Pages**.
 
-## Estrutura de Ficheiros (Release v1.0.0)
+## Estrutura de Ficheiros (Release v1.4.0)
 
 | Caminho | Descrição |
 |---------|-----------|
@@ -13,10 +13,11 @@ O portal é 100% estático, construído exclusivamente com **HTML5 semântico**,
 | `autor.html` | Página dedicada "Sobre o Autor", layout em coluna única centralizada |
 | `css/styles.css` | Estilos globais, design system Cyber Dark Electric Neon e componentes de `index.html` (incluindo o accordion de Requisitos do Sistema com classes `.sys-req-*`) |
 | `css/autor_style.css` | Estilos isolados e específicos de `autor.html`, consumindo exclusivamente os tokens `:root` de `css/styles.css` |
-| `js/data.js` | Fonte única de verdade: comandos `/speckit-*`, matriz tecnológica, entidade `AUTOR` e as **8 variáveis/modelos gratuitos OpenRouter** (`VARIAVEIS_AMBIENTE_OPENROUTER`) |
+| `js/data.js` | Fonte única de verdade: comandos `/speckit-*`, matriz tecnológica, entidade `AUTOR` e as **8 variáveis/modelos gratuitos OpenRouter** (`VARIAVEIS_AMBIENTE_OPENROUTER`). A matriz de tecnologias (`TECNOLOGIAS`) também registra as 8 tecnologias adicionadas na DOCS-04 (release v1.4.0): **Claude Code for VS Code**, **FastAPI**, **uvicorn**, **httpx**, **python-dotenv**, **Specify CLI**, **Google Fonts** e **Google Analytics 4**. |
 | `js/app.js` | Lógica Vanilla ES6+: renderização dinâmica, cópia para área de transferência (`navigator.clipboard`), filtros da matriz, persistência de progresso em `localStorage` (chave `speckit_checklist_progress`) e **scroll-spy persistente** (`configurarEstadoAtivoNavbar` com `IntersectionObserver`, sincronização simultânea entre links desktop e drawer mobile) |
-| `specs/001-spec-drive-portal/` | Artefatos do Spec Kit: `spec.md`, `plan.md`, `tasks.md`, `data-model.md`, `ISSUES-RELEASE_V100.md` (backlog v1.0.0) e `ISSUES_RELEASE_v110.md` (backlog futuro) |
-| `.specify/memory/constitution.md` | Constituição do projeto (Princípios I–VI, regras consolidadas a)–e) |
+| `tools/openrouter-proxy/` | Proxy local de rotação de chaves OpenRouter (`FEAT-16`); infraestrutura auxiliar de desenvolvimento local, **fora do escopo de deploy do portal estático** (conforme `FR-004`) |
+| `specs/001-spec-drive-portal/` | Artefatos do Spec Kit: `spec.md`, `plan.md`, `tasks.md`, `data-model.md`, `ISSUES-RELEASE_V100.md` (backlog v1.0.0), `ISSUES_RELEASE_v110.md` (backlog futuro), `ISSUES_RELEASE_v120.md`, `ISSUES_RELEASE_v130.md` e `ISSUES_RELEASE_v140.md` (backlog da release v1.4.0 na branch `feature/melhorias_v4`) |
+| `.specify/memory/constitution.md` | Constituição do projeto (Princípios I–VI, regras consolidadas a)–f), incluindo a proibição absoluta do termo `POC`) |
 
 ## Design System Obrigatório
 O portal utiliza exclusivamente o design system **Cyber Dark Electric Neon** (`.claude/skills/design-system-cyber-dark-electric-neon/SKILL.md`), sem alternância de temas em tempo de execução.
@@ -63,3 +64,5 @@ c) **Alto contraste obrigatório** em botões `:hover` e itens `.active`: texto 
 d) **Página `autor.html` sempre com layout em coluna única centralizada**, imagem alinhada à largura do texto, fundo limpo sem orbs/gradientes brilhantes atrás da biografia, e logotipos padronizados (LinkedIn, GitHub, Lattes).
 
 e) **Responsividade Mobile-First estrita (360px a 1920px+)** com `overflow-x: clip` e menu drawer desacoplado do contexto de empilhamento do `<header>`.
+
+f) **Proibição absoluta do termo `POC`:** Nunca citar, referir ou incluir o termo `POC` (em nenhuma variação) em lugar nenhum do projeto — nem em código-fonte, documentação, comentários de código, nomes de arquivos/pastas, branches, mensagens de commit, Pull Requests ou artefatos `.specify/`.
