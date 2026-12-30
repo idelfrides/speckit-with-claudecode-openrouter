@@ -2425,6 +2425,18 @@ details[open]>.sys-req-summary .sys-req-toggle .sys-req-chevron {
   text-shadow: 0 0 14px var(--shadow-glow), 0 0 30px rgba(0, 240, 255, 0.45);
   text-align: center;
   white-space: normal;
+  /* Mesma transição de entrada/saída do Headline 2 (troca fluida nos dois sentidos) */
+  transition: opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Elemento de texto interno do Headline 1: recebe a animação contínua sutil
+   (brilho neon + respiração de escala) sem conflitar com a transição de
+   entrada/saída do container pai .hero-headline (opacity/transform/filter). */
+.headline-1-inner {
+  display: inline-block;
+  animation: hero-headline-1-pulse 3s ease-in-out infinite;
 }
 
 /* Headline 2 — 3 badges SVG conectados por + (default ao carregar) */
@@ -2455,19 +2467,25 @@ details[open]>.sys-req-summary .sys-req-toggle .sys-req-chevron {
 /* Bordas luminosas e glow por item */
 .hero-badge-wrap.spec-kit {
   color: var(--accent-primary);
-  border-color: rgba(0, 240, 255, 0.45);
+  border: 1px solid rgba(255, 52, 204, 0.45);
+  /* cor hex dominante real do speckit-full.svg (roxo/magenta) — borda sutil, repouso */
+  box-shadow: 0 0 4px rgba(255, 52, 204, 0.15);
+  /* brilho discreto apenas na borda, repouso */
   animation-delay: 0s;
 }
 
 .hero-badge-wrap.spec-kit:hover,
 .hero-badge-wrap.spec-kit:focus-visible {
-  box-shadow: 0 0 38px rgba(0, 240, 255, 0.6);
+  box-shadow: 0 0 38px rgba(255, 52, 204, 0.6);
   transform: translateY(-3px);
 }
 
 .hero-badge-wrap.claude-code {
   color: var(--accent-secondary);
-  border-color: rgba(16, 185, 129, 0.45);
+  border: 1px solid rgba(217, 119, 87, 0.45);
+  /* cor hex dominante real do claude-code.svg (coral/laranja) — borda sutil, repouso */
+  box-shadow: 0 0 4px rgba(217, 119, 87, 0.15);
+  /* brilho discreto apenas na borda, repouso */
   animation-delay: 1s;
 }
 
@@ -2479,13 +2497,16 @@ details[open]>.sys-req-summary .sys-req-toggle .sys-req-chevron {
 
 .hero-badge-wrap.openrouter {
   color: var(--accent-warning);
-  border-color: rgba(245, 158, 11, 0.45);
+  border: 1px solid rgba(200, 255, 0, 0.45);
+  /* cor hex dominante real do openrouter-oficial-brand-color.svg (verde-limão) — borda sutil, repouso */
+  box-shadow: 0 0 4px rgba(200, 255, 0, 0.15);
+  /* brilho discreto apenas na borda, repouso */
   animation-delay: 2s;
 }
 
 .hero-badge-wrap.openrouter:hover,
 .hero-badge-wrap.openrouter:focus-visible {
-  box-shadow: 0 0 38px rgba(245, 158, 11, 0.6);
+  box-shadow: 0 0 38px rgba(200, 255, 0, 0.6);
   transform: translateY(-3px);
 }
 
@@ -2499,10 +2520,7 @@ details[open]>.sys-req-summary .sys-req-toggle .sys-req-chevron {
   transition: var(--transition);
 }
 
-.hero-badge-wrap:hover .hero-badge-img,
-.hero-badge-wrap:focus-visible .hero-badge-img {
-  filter: drop-shadow(0 0 16px currentColor);
-}
+/* Sem drop-shadow nos .svg internos (regras de hover removidas por CHANGE-1) */
 
 /* Animação contínua de flutuação suave apenas com transform (sem glow/box-shadow) */
 @keyframes hero-badge-float {
@@ -2512,6 +2530,21 @@ details[open]>.sys-req-summary .sys-req-toggle .sys-req-chevron {
   }
   50% {
     transform: translateY(-6px);
+  }
+}
+
+/* Animação contínua e sutil do Headline 1: pulso de brilho neon (text-shadow)
+   + respiração de escala (scale(1) ↔ scale(1.03)), distinta da hero-badge-float.
+   Sem opacity para não conflitar com a transição de entrada/saída do pai. */
+@keyframes hero-headline-1-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    text-shadow: 0 0 14px var(--shadow-glow), 0 0 30px rgba(0, 240, 255, 0.45);
+  }
+  50% {
+    transform: scale(1.03);
+    text-shadow: 0 0 26px var(--shadow-glow), 0 0 55px rgba(0, 240, 255, 0.75);
   }
 }
 
@@ -2539,6 +2572,26 @@ details[open]>.sys-req-summary .sys-req-toggle .sys-req-chevron {
   align-items: center;
   justify-content: center;
   height: 100%;
+}
+
+/* Conectores "+" do Headline 1 — cores distintas (secundária e terciária do tema) */
+.hero-connector-plus {
+  font-family: var(--font-mono);
+  font-weight: 800;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.hero-connector-plus-1 {
+  color: var(--accent-secondary);
+  /* Emerald — cor secundária do tema */
+  text-shadow: 0 0 8px rgba(16, 185, 129, 0.5);
+}
+.hero-connector-plus-2 {
+  color: var(--accent-warning);
+  /* Âmbar — cor terciária do tema (reaproveita variável existente em :root) */
+  text-shadow: 0 0 8px rgba(245, 158, 11, 0.5);
 }
 
 
@@ -2584,6 +2637,10 @@ details[open]>.sys-req-summary .sys-req-toggle .sys-req-chevron {
   }
 
   .hero-badge-wrap {
+    animation: none;
+  }
+
+  .headline-1-inner {
     animation: none;
   }
 
