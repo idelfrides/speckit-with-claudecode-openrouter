@@ -15,11 +15,12 @@
 
 ---
 
-### FEAT-26 — Background animado/movimento em todas as páginas | Status: `[ ] Pendente` | Execução: `Automático`
+### FEAT-26 — Background animado/movimento em todas as páginas | Status: `[x] Abortada / Descartada` | Execução: `Automático`
 
-- **Status:** `[ ] Pendente`
+- **Status:** `[x] Abortada / Descartada`
 - **Execução:** `Automático`
 - **Contexto / Problema Observado:** O portal exibe fundo estático (`#050811`, Cyber Dark Ambient) em todas as páginas, sem movimento que reforce a estética cyber dark electric neon do design system, tornando as páginas visualmente planas em comparação com o restante da proposta visual.
+- **Justificativa técnica (descarte):** Priorização de performance, velocidade de carregamento e ausência de uso contínuo de GPU/CPU no portal. Animações de background contínuas consomem recursos de renderização (GPU/CPU) mesmo em estado ocioso, impactam o First Contentful Paint e contradizem o objetivo de um portal estático, leve e pronto para GitHub Pages (constitution Princípio I). O benefício visual não justifica o custo de desempenho para todos os dispositivos (360px a 1920px+).
 - **Especificação da Solução:** Adicionar animação de background/movimento (malha de gradiente animada, orbs ou partículas sutis) em todas as páginas (`index.html` e `autor.html`), respeitando `prefers-reduced-motion: reduce`, abordagem mobile-first (360px a 1920px+), sem CSS inline (todo estilo em `css/styles.css`, mapeado a tokens `:root`) e sem sobrepor ou degradar o `<header>` (que deve manter `z-index: 2000`) nem o conteúdo visível.
 - **Critérios de Aceitação:**
   - Animação de background presente e em movimento em todas as páginas;
@@ -28,11 +29,12 @@
   - Sem regressão visual nem impacto na navbar (`z-index: 2000`) em desktop (`1440px+`) e mobile (`360px`);
   - Validação visual manual necessária: abrir `index.html` e `autor.html` no navegador (mobile 360px, tablet, desktop) para confirmar movimento do background sem overflow horizontal e sem sobreposição de elementos.
 
-### CHANGE-2 — Mudar o título do portal (a definir) | Status: `[ ] Pendente` | Execução: `Manual`
+### CHANGE-2 — Mudar o título do portal (a definir) | Status: `[x] Abortada / Descartada` | Execução: `Manual`
 
-- **Status:** `[ ] Pendente`
-- **Execução:** `Manual`
+- **Status:** `[x] Abortada / Descartada`
+- **Execução:** `Automático`
 - **Contexto / Problema Observado:** O título do portal (tag `<title>`, `navbar` e hero de `index.html`, bem como título da `autor.html`) precisa ser revisado e alinhado com a nova identidade da release v1.4.0; o texto exato ainda está a definir.
+- **Justificativa técnica (descarte):** Mudança de título descartada para evitar regressão de marca, links externos já divulgados e impacto em SEO e bookmarks. O título atual ("Spec Kit + Claude Code + OpenRouter Guide") está consolidado; qualquer alteração exigiria atualização de metadados, favicon, redes sociais e documentação externa, com custo maior que o benefício esperado na v1.4.0.
 - **Especificação da Solução:** Definir o novo título do portal com o autor e aplicá-lo em todas as páginas (`index.html` e `autor.html`) e metadados relevantes, sem CSS inline, sem alterar a estrutura de coluna única centralizada da `autor.html` e sem regressão na navbar nem no drawer mobile.
 - **Critérios de Aceitação:**
   - Novo título do portal definido e aplicado em `<title>` e em todos os locais onde o título antigo aparecia;
@@ -87,6 +89,6 @@
 
 ## Observações
 
-- Este documento é um **backlog formal** para a Release v1.4.0. Itens concluídos: **CHANGE-1, DOCS-04**. Itens pendentes: **FEAT-26, CHANGE-2** estão **[ ] Pendente**. CHANGE-2 não está ativa (aguarda definição do novo título com o autor).
+- Este documento é um **backlog formal** para a Release v1.4.0. Itens concluídos: **CHANGE-1, DOCS-04**. Itens abortados/dispensados: **FEAT-26, CHANGE-2** (justificativa registrada em cada item).
 - Nenhum arquivo da Release v1.3.0 foi alterado por este documento; `specs/001-spec-drive-portal/ISSUES_RELEASE_v130.md` foi mantido 100% intacto.
 - Após revisão deste backlog, as melhorias planejadas poderão ser implementadas incrementalmente, respeitando a constituição e o design system do projeto.
