@@ -5,6 +5,26 @@ Todas as mudanças notáveis neste projeto serão documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+---
+
+## [1.4.0] - 2026-12-29
+
+### Added
+- **Matriz de Tecnologias atualizada (`DOCS-04`):** Adicionadas 8 novas tecnologias ao portal após auditoria completa do repositório (*Claude Code for VS Code*, *FastAPI*, *uvicorn*, *httpx*, *python-dotenv*, *Specify CLI*, *Google Fonts* e *Google Analytics 4*), mantendo o padrão visual, links oficiais e o funcionamento do botão Ver Todos / Retrair Todos (`FEAT-21`).
+- **Histórico da release (`ISSUES_RELEASE_v140.md`):** Registradas as entregas concluídas e o descarte técnico de `CHANGE-2` e `FEAT-26` (priorização de performance, velocidade de carregamento e zero uso contínuo de GPU/CPU).
+
+### Changed
+- **Headlines do Hero (`CHANGE-1`):** Ajustados o estilo, as bordas SVG reais dos cards no Headline 2 e a animação contínua perceptível no Headline 1, respeitando `prefers-reduced-motion` e responsividade *Mobile First*.
+- **Governança e regras invioláveis (`constitution.md`):** Consolidadas as regras a)–f) para a release `v1.4.0`, incluindo a proibição do termo legado na regra f).
+- **Saneamento das specs pós-`/speckit-analyze` (`spec.md`, `plan.md`, `tasks.md`):** Alinhado o escopo do proxy local `tools/openrouter-proxy/` (`FEAT-16`) em `FR-004`, `plan.md` e `T042`, deixando explícito que se trata de infraestrutura auxiliar de desenvolvimento local, fora do escopo de deploy do portal estático (correção de `C1` e `F1`).
+- **Documentação global (`CLAUDE.md`, `README.md`):** Sincronizada a árvore do repositório (`ISSUES_RELEASE_v120.md`–`v140.md` e `tools/openrouter-proxy/`), a lista de tecnologias da `DOCS-04` e as referências de versão para `v1.4.0`.
+- **Versão da release:** Atualizado `APP_VERSION` em `js/app.js` de `v1.3.0` para `v1.4.0` e o badge de release no `README.md`.
+
+### Fixed
+- **Cache-busting em `autor.html` (`T-01`, `T-14`):** Sincronizadas as referências `css/styles.css?v=74` e `js/data.js?v=1` com `index.html`, evitando carregamento de versões em cache desatualizadas.
+- **Limpeza de código em `js/app.js` (`T-10`, `T-11`):** Removida a declaração duplicada de `configurarBtnTopo()` (e seus listeners de scroll) e eliminado o bloco comentado morto de `configurarEstadoAtivoNavbar` (~110 linhas removidas).
+- **Segurança do proxy local (`T-16`):** Restrito o endpoint `/admin/reset` em `tools/openrouter-proxy/main.py` para aceitar apenas `127.0.0.1`, `::1` e `localhost` (retornando HTTP `403` para outros hosts).
+- **Conformidade com a regra f) (`T-02` a `T-05`):** Removidas ocorrências residuais do termo restrito em `start-portal.bat`, `autor.html`, `js/data.js` e `specs/001-spec-drive-portal/ISSUES-RELEASE_V100.md` (exceção mantida apenas para a URL do repositório remoto no GitHub).
 
 ---
 
@@ -95,6 +115,7 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR
 
 
 [Unreleased]: https://github.com/idelfrides/speckit-with-claudecode-openrouter/compare/v1.0.0...HEAD
+[1.4.0]: https://github.com/idelfrides/speckit-with-claudecode-openrouter/pull/9
 [1.3.0]: https://github.com/idelfrides/speckit-with-claudecode-openrouter/pull/7
 [1.2.0]: https://github.com/idelfrides/speckit-with-claudecode-openrouter/pull/5
 [1.1.0]: https://github.com/idelfrides/speckit-with-claudecode-openrouter/pull/2
