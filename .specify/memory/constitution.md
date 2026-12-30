@@ -5,13 +5,13 @@ Added sections: none
 Removed sections: none
 Follow-up TODOs: none
 -->
-# POC Spec Kit + Claude Code + Open Router Constitution
+# Spec Kit + Claude Code + Open Router Constitution
 
 ## Core Principles
 
 ### I. Stack Técnica Exclusiva
 
-Toda interface do portal POC deve ser construída exclusivamente com HTML5 semântico, CSS3 moderno (Grid, Flexbox, Custom Properties) e JavaScript Vanilla (ES6+). É proibido o uso de frameworks frontend (React, Vue, Tailwind, etc.), bundlers, Node.js em runtime ou bancos de dados. Toda persistência de estado (checklists, progresso de leitura) deve usar exclusivamente `localStorage` no cliente.
+Toda interface do portal deve ser construída exclusivamente com HTML5 semântico, CSS3 moderno (Grid, Flexbox, Custom Properties) e JavaScript Vanilla (ES6+). É proibido o uso de frameworks frontend (React, Vue, Tailwind, etc.), bundlers, Node.js em runtime ou bancos de dados. Toda persistência de estado (checklists, progresso de leitura) deve usar exclusivamente `localStorage` no cliente.
 Cada tecnologia deve ser mantida em um arquivo específico.
 
 **Rationale:** garante um portal estático, leve, portável e pronto para GitHub Pages, sem dependências de servidor ou runtime.
@@ -66,7 +66,7 @@ Respeitar sempre os artefatos gerados em `.specify/` (`constitution.md`, `spec.m
 
 A constituição supreende todas as outras práticas do projeto. Alterações exigem documentação, aprovação e plano de migração. Toda revisão de código ou pull request deve verificar a conformidade com a constituição. A complexidade introduzida deve ser justificada. O versionamento segue semântica: MAJOR para remoções ou redefinições incompatíveis, MINOR para novos princípios ou expansões materiais, PATCH para esclarecimentos e ajustes de texto.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-05 | **Last Amended**: 2026-12-26
+**Version**: 1.0.0 | **Ratified**: 2026-12-05 | **Last Amended**: 2026-12-29
 
 ## Regras Consolidadas e Correções Invioláveis (Não Regredir)
 
@@ -81,6 +81,8 @@ c) **Alto contraste obrigatório** em botões `:hover` e itens `.active`: texto 
 d) **Página `autor.html` sempre com layout em coluna única centralizada**, imagem alinhada à largura do texto, fundo limpo sem orbs/gradientes brilhantes atrás da biografia, e logotipos padronizados (LinkedIn, GitHub, Lattes).
 
 e) **Responsividade Mobile-First estrita (360px a 1920px+)** com `overflow-x: clip` e menu drawer desacoplado do contexto de empilhamento do `<header>`.
+
+f) **Proibição do termo "POC":** Nunca citar, referir ou incluir o termo `POC` (em nenhuma variação: maiúscula, minúscula, título ou sigla) em lugar nenhum do projeto — nem em código-fonte, documentação, comentários de código, nomes de arquivos/pastas, branches, mensagens de commit, Pull Requests, artefatos `.specify/` ou `constitution.md`. O portal é o Spec Kit Guide (release v1.0.0+), nunca um POC.
 
 ## Regras de Preservação e Não-Regressão
 
