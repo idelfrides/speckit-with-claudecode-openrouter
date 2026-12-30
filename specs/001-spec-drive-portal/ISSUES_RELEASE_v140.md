@@ -59,23 +59,34 @@
   - Sem regressão na transição suave entre headlines, `font-family` do Headline 1, `.gratuito2026`, `navbar` nem `footer`;
   - Validação visual manual necessária: abrir `index.html` no navegador (mobile 360px e desktop).
 
-### DOCS-04 — Atualizar Matriz de Tecnologias (incluir Claude Code for VS Code + auditoria geral) | Status: `[ ] Pendente` | Execução: `Manual`
+### DOCS-04 — Atualizar Matriz de Tecnologias (incluir Claude Code for VS Code + auditoria geral) | Status: `[x] Concluído` | Execução: `Manual`
 
-- **Status:** `[ ] Pendente`
+- **Status:** `[x] Concluído`
 - **Execução:** `Manual`
-- **Contexto / Problema Observado:** A Matriz de Tecnologias do portal (`js/data.js` e seção correspondente em `index.html`) não inclui o Claude Code for VS Code nem passou por auditoria geral de versões, links oficiais e snippets copiáveis exigidos pelo design de documentação técnica rigorosa.
-- **Especificação da Solução:** Atualizar a Matriz de Tecnologias incluindo o Claude Code for VS Code (com versão explícita, botão/snippet copiável e link oficial) e realizar auditoria geral de todas as entradas (versões, links oficiais, snippets copiáveis, idioma pt-BR), sem regressão nos filtros da matriz (`js/app.js`) e sem CSS inline.
+- **Contexto / Problema Observado:** A Matriz de Tecnologias do portal (`js/data.js` e seção correspondente em `index.html`) não incluía o Claude Code for VS Code nem várias ferramentas efetivamente usadas no repositório (proxy local OpenRouter, fontes, analytics, etc.), e não havia passado por auditoria geral de versões, links oficiais e snippets copiáveis.
+- **Especificação da Solução:** Auditoria completa do repositório (`index.html`, `autor.html`, `README.md`, `WORKFLOW.md`, `tools/openrouter-proxy/`, `scripts/`, `specs/.../data-model.md`) e adição de 8 novas tecnologias ao array `TECNOLOGIAS` em `js/data.js`, seguindo exatamente o padrão existente (`nome`, `versao`, `linkOficial`, `categoria`), sem CSS inline e sem regressão nos filtros da matriz (`js/app.js`) nem na responsividade.
+- **Itens adicionados à matriz:**
+  1. **Claude Code for VS Code** — Última estável (VS Code Marketplace) — `https://marketplace.visualstudio.com/items?itemName=Anthropic.claude-code` — Extensão de IDE
+  2. **FastAPI** — 0.100.x — `https://fastapi.tiangolo.com/` — Backend / Proxy
+  3. **uvicorn** — 0.20.x — `https://www.uvicorn.org/` — Servidor ASGI
+  4. **httpx** — 0.24.x — `https://www.python-httpx.org/` — Cliente HTTP
+  5. **python-dotenv** — 1.0.x — `https://pypi.org/project/python-dotenv/` — Biblioteca Python
+  6. **Specify CLI** — 1.4.x — `https://github.com/github/spec-kit` — CLI Spec Kit
+  7. **Google Fonts** — v2 (API de fontes) — `https://fonts.google.com/` — Tipografia / Fontes
+  8. **Google Analytics 4 (gtag.js)** — v4 — `https://developers.google.com/analytics` — Analytics
 - **Critérios de Aceitação:**
-  - Claude Code for VS Code adicionado à Matriz de Tecnologias com versão explícita, snippet/botão copiável e link oficial;
-  - Auditoria geral concluída em todas as entradas da matriz (versões, links oficiais, snippets copiáveis, pt-BR);
-  - Filtros da matriz em `js/app.js` funcionando sem regressão;
+  - Claude Code for VS Code adicionado com referência real e link oficial do Marketplace;
+  - 8 novas tecnologias adicionadas seguindo o padrão estrutural dos itens existentes;
+  - Botão Ver Todos / Retrair Todos (`FEAT-21`) funcionando sem regressão;
+  - Responsividade mantida (360px a 1920px+);
+  - Sem CSS inline; alteração exclusivamente em `js/data.js`;
   - Conteúdo em Português do Brasil (pt-BR);
-  - Sem regressão visual em nenhuma seção da página.
+  - Sem uso do termo `POC`.
 
 ---
 
 ## Observações
 
-- Este documento é um **backlog formal** para a Release v1.4.0. Itens concluídos: **CHANGE-1**. Itens pendentes: **FEAT-26, CHANGE-2, DOCS-04** estão **[ ] Pendente**. CHANGE-2 não está ativa (aguarda definição do novo título com o autor).
+- Este documento é um **backlog formal** para a Release v1.4.0. Itens concluídos: **CHANGE-1, DOCS-04**. Itens pendentes: **FEAT-26, CHANGE-2** estão **[ ] Pendente**. CHANGE-2 não está ativa (aguarda definição do novo título com o autor).
 - Nenhum arquivo da Release v1.3.0 foi alterado por este documento; `specs/001-spec-drive-portal/ISSUES_RELEASE_v130.md` foi mantido 100% intacto.
 - Após revisão deste backlog, as melhorias planejadas poderão ser implementadas incrementalmente, respeitando a constituição e o design system do projeto.

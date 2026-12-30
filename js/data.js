@@ -236,6 +236,54 @@ const TECNOLOGIAS = [
     versao: '2.1.1',
     linkOficial: 'https://gnome-terminator.org/',
     categoria: 'IDE e Terminal'
+  },
+  {
+    nome: 'Claude Code for VS Code',
+    versao: 'Última estável (VS Code Marketplace)',
+    linkOficial: 'https://marketplace.visualstudio.com/items?itemName=Anthropic.claude-code',
+    categoria: 'Extensão de IDE'
+  },
+  {
+    nome: 'FastAPI',
+    versao: '0.100.x',
+    linkOficial: 'https://fastapi.tiangolo.com/',
+    categoria: 'Backend / Proxy'
+  },
+  {
+    nome: 'uvicorn',
+    versao: '0.20.x',
+    linkOficial: 'https://www.uvicorn.org/',
+    categoria: 'Servidor ASGI'
+  },
+  {
+    nome: 'httpx',
+    versao: '0.24.x',
+    linkOficial: 'https://www.python-httpx.org/',
+    categoria: 'Cliente HTTP'
+  },
+  {
+    nome: 'python-dotenv',
+    versao: '1.0.x',
+    linkOficial: 'https://pypi.org/project/python-dotenv/',
+    categoria: 'Biblioteca Python'
+  },
+  {
+    nome: 'Specify CLI',
+    versao: '1.4.x',
+    linkOficial: 'https://github.com/github/spec-kit',
+    categoria: 'CLI Spec Kit'
+  },
+  {
+    nome: 'Google Fonts',
+    versao: 'v2 (API de fontes)',
+    linkOficial: 'https://fonts.google.com/',
+    categoria: 'Tipografia / Fontes'
+  },
+  {
+    nome: 'Google Analytics 4 (gtag.js)',
+    versao: 'v4',
+    linkOficial: 'https://developers.google.com/analytics',
+    categoria: 'Analytics'
   }
 ];
 
