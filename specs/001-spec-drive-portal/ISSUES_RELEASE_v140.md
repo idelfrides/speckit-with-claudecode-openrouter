@@ -1,0 +1,81 @@
+# Backlog & Melhorias — Release v1.4.0
+
+**Branch**: `feature/melhorias_v4`
+**Data**: 2026-12-29
+**Status**: Planejado — backlog de melhorias e documentação para a Release v1.4.0 do portal Spec Kit + Claude Code + OpenRouter Guide, após a conclusão da v1.3.0 na branch `feature/melhorias_v3`.
+**Contexto**: Este documento registra inicialmente os itens planejados para a Release v1.4.0. Nenhum arquivo de código (`index.html`, `css/`, `js/` nem artefatos da v1.3.0) é alterado por este documento; ele serve apenas como registro de backlog para implementação posterior.
+
+---
+
+## Convenções adotadas
+
+- **Ordem LIFO (Last In, First Out):** os itens mais recentes ficam sempre no topo do arquivo.
+- **Numeração contínua:** continuação da Release v1.3.0 (`FEAT-25` → `FEAT-26`+, `BUG-08` → `BUG-09`+, `DOCS-03` → `DOCS-04`+; novos prefixos `CHANGE-1`, `CHANGE-2`).
+- **Flag de execução obrigatória:** cada item informa `Execução: [Manual | Automático]`, preenchida quando o item for concluído.
+
+---
+
+### FEAT-26 — Background animado/movimento em todas as páginas | Status: `[ ] Pendente` | Execução: `Automático`
+
+- **Status:** `[ ] Pendente`
+- **Execução:** `Automático`
+- **Contexto / Problema Observado:** O portal exibe fundo estático (`#050811`, Cyber Dark Ambient) em todas as páginas, sem movimento que reforce a estética cyber dark electric neon do design system, tornando as páginas visualmente planas em comparação com o restante da proposta visual.
+- **Especificação da Solução:** Adicionar animação de background/movimento (malha de gradiente animada, orbs ou partículas sutis) em todas as páginas (`index.html` e `autor.html`), respeitando `prefers-reduced-motion: reduce`, abordagem mobile-first (360px a 1920px+), sem CSS inline (todo estilo em `css/styles.css`, mapeado a tokens `:root`) e sem sobrepor ou degradar o `<header>` (que deve manter `z-index: 2000`) nem o conteúdo visível.
+- **Critérios de Aceitação:**
+  - Animação de background presente e em movimento em todas as páginas;
+  - Respeita `prefers-reduced-motion: reduce` (animação desativada);
+  - Sem CSS inline; todo estilo em `css/styles.css`, mapeado a tokens `:root`;
+  - Sem regressão visual nem impacto na navbar (`z-index: 2000`) em desktop (`1440px+`) e mobile (`360px`);
+  - Validação visual manual necessária: abrir `index.html` e `autor.html` no navegador (mobile 360px, tablet, desktop) para confirmar movimento do background sem overflow horizontal e sem sobreposição de elementos.
+
+### CHANGE-2 — Mudar o título do portal (a definir) | Status: `[ ] Pendente` | Execução: `Manual`
+
+- **Status:** `[ ] Pendente`
+- **Execução:** `Manual`
+- **Contexto / Problema Observado:** O título do portal (tag `<title>`, `navbar` e hero de `index.html`, bem como título da `autor.html`) precisa ser revisado e alinhado com a nova identidade da release v1.4.0; o texto exato ainda está a definir.
+- **Especificação da Solução:** Definir o novo título do portal com o autor e aplicá-lo em todas as páginas (`index.html` e `autor.html`) e metadados relevantes, sem CSS inline, sem alterar a estrutura de coluna única centralizada da `autor.html` e sem regressão na navbar nem no drawer mobile.
+- **Critérios de Aceitação:**
+  - Novo título do portal definido e aplicado em `<title>` e em todos os locais onde o título antigo aparecia;
+  - Aplicação em `index.html` e `autor.html`;
+  - Sem CSS inline; todo estilo em `css/styles.css`;
+  - Sem regressão na `navbar` (desktop e drawer mobile) nem na coluna única centralizada da `autor.html`;
+  - Validação manual necessária: confirmar o novo título nas abas do navegador e nas páginas renderizadas.
+
+### CHANGE-1 — Mudar o estilo dos Headlines 1 e 2 | Status: `[x] Concluído` | Execução: `Automático`
+
+- **Status:** `[x] Concluído`
+- **Execução:** `Automático`
+- **Contexto / Problema Observado:** Os Headlines 1 e 2 da seção Hero em `index.html` precisavam de um novo estilo visual alinhado ao refinamento da release v1.4.0 do design system Cyber Dark Electric Neon.
+- **Especificação da Solução:** Alterações exclusivamente em `css/styles.css` (sem CSS inline), respeitando `prefers-reduced-motion: reduce` e mobile-first (360px a 1920px+):
+  - **Headline 1 (texto):** animação contínua e sutil `@keyframes hero-headline-1-pulse` (leve pulso de escala/opacidade, distinta da `hero-badge-float`), aplicada em todos os dispositivos; conectores `+` com cores distintas — primeiro conector em `--accent-secondary` (Emerald) e segundo em `--accent-warning` (Âmbar, terciária reaproveitada de `:root`).
+  - **Headline 2 (containers `.svg`):** bordas com as cores hex dominantes reais extraídas de cada `.svg` (`#C8FF00` spec-kit, `#D97757` claude-code, `#FF34CC` openrouter), espessura `2px`, brilho sutil apenas na borda em repouso (sem glow difuso no fundo do card, sem `filter: drop-shadow` nos `.svg` internos), animação `hero-badge-float` mantida em repouso, destaque neon mais forte exclusivamente em `:hover` / `:focus-visible`.
+- **Critérios de Aceitação:**
+  - Animação sutil contínua no Headline 1 em desktop e mobile, respeitando `prefers-reduced-motion: reduce`;
+  - Conectores `+` do Headline 1 com cores secundária e terciária do tema;
+  - Bordas dos containers do Headline 2 com cores hex reais e espessura 2px;
+  - Sem glow difuso no fundo dos cards nem drop-shadow nos SVGs internos;
+  - Sem CSS inline; todo estilo em `css/styles.css`;
+  - Query string de cache-busting (`?v=`) do CSS atualizada em `index.html` (`?v=71`);
+  - Sem regressão na transição suave entre headlines, `font-family` do Headline 1, `.gratuito2026`, `navbar` nem `footer`;
+  - Validação visual manual necessária: abrir `index.html` no navegador (mobile 360px e desktop).
+
+### DOCS-04 — Atualizar Matriz de Tecnologias (incluir Claude Code for VS Code + auditoria geral) | Status: `[ ] Pendente` | Execução: `Manual`
+
+- **Status:** `[ ] Pendente`
+- **Execução:** `Manual`
+- **Contexto / Problema Observado:** A Matriz de Tecnologias do portal (`js/data.js` e seção correspondente em `index.html`) não inclui o Claude Code for VS Code nem passou por auditoria geral de versões, links oficiais e snippets copiáveis exigidos pelo design de documentação técnica rigorosa.
+- **Especificação da Solução:** Atualizar a Matriz de Tecnologias incluindo o Claude Code for VS Code (com versão explícita, botão/snippet copiável e link oficial) e realizar auditoria geral de todas as entradas (versões, links oficiais, snippets copiáveis, idioma pt-BR), sem regressão nos filtros da matriz (`js/app.js`) e sem CSS inline.
+- **Critérios de Aceitação:**
+  - Claude Code for VS Code adicionado à Matriz de Tecnologias com versão explícita, snippet/botão copiável e link oficial;
+  - Auditoria geral concluída em todas as entradas da matriz (versões, links oficiais, snippets copiáveis, pt-BR);
+  - Filtros da matriz em `js/app.js` funcionando sem regressão;
+  - Conteúdo em Português do Brasil (pt-BR);
+  - Sem regressão visual em nenhuma seção da página.
+
+---
+
+## Observações
+
+- Este documento é um **backlog formal** para a Release v1.4.0. Itens concluídos: **CHANGE-1**. Itens pendentes: **FEAT-26, CHANGE-2, DOCS-04** estão **[ ] Pendente**. CHANGE-2 não está ativa (aguarda definição do novo título com o autor).
+- Nenhum arquivo da Release v1.3.0 foi alterado por este documento; `specs/001-spec-drive-portal/ISSUES_RELEASE_v130.md` foi mantido 100% intacto.
+- Após revisão deste backlog, as melhorias planejadas poderão ser implementadas incrementalmente, respeitando a constituição e o design system do projeto.
