@@ -41,7 +41,7 @@
 - 🚀 [Deploy no GitHub Pages](#-deploy-no-github-pages)
 - 📄 [Licença](#-licença)
 - 🔗 [Referências Oficiais](#-referências-oficiais)
-<!-- - 🗺️ [Melhorias Futuras (Roadmap v1.1.0)](#️-melhorias-futuras-roadmap-v110) -->
+- 🚀 [Histórico de Entregas e Releases](#-histórico-de-entregas-e-releases)
 
 ---
 
@@ -224,22 +224,11 @@ O ambiente utiliza um proxy local em FastAPI (`tools/openrouter-proxy/`) integra
 
 ---
 
-<!-- ## 🚀 Entregas da Release v1.1.0
+## 🚀 Histórico de Entregas e Releases
 
-Todas as melhorias e correções da Release v1.1.0 já foram aplicadas e validadas na branch `feature/melhorias_v1`, estando prontas para lançamento oficial na release `v1.1.0`. O detalhamento completo, critérios de aceite e status de cada item estão no backlog técnico do projeto:
+Todas as novidades, melhorias, correções de bugs e histórico completo das versões publicadas do **Spec Kit Guide** estão centralizados no registro oficial de mudanças do projeto:
 
-| ID | Tipo | Entrega | Status |
-| :--- | :--- | :--- | :--- |
-| **`BUG-01` / `FEAT-09`** | Correção | Reativação e correção definitiva dos botões **"Copiar comando"** e **"Copiar configuração"** em 100% dos cards | ✅ Aplicado (v1.1.0) |
-| **`FEAT-10`** | Melhoria | Botão dinâmico **"Marcar Tudo / Desmarcar Tudo"** no cabeçalho da **Checklist de Progresso** | ✅ Aplicado (v1.1.0) |
-| **`FEAT-11`** | Correção | Destaque visual ativo nos filtros da **Matriz de Tecnologias** ao alternar categorias | ✅ Aplicado (v1.1.0) |
-| **`FEAT-13`** | UI / Design | Tipografia fluida e ajuste responsivo das badges de cabeçalho de seção | ✅ Aplicado (v1.1.0) |
-| **`FEAT-14`** | UI / Design | Acabamento visual e tipografia da **Checklist de Progresso** | ✅ Aplicado (v1.1.0) |
-| **`BUG-02`** | Correção | Indicador de expansão do card **"Requisitos do Sistema"** | ✅ Aplicado (v1.1.0) |
-| **`BUG-03`** | Correção | Navbar fixa no topo em viewports mobile | ✅ Aplicado (v1.1.0) |
-
-> 📋 **Acompanhe o detalhamento completo, critérios de aceite e status de cada item em [`specs/001-spec-drive-portal/ISSUES_RELEASE_v110.md`](./specs/001-spec-drive-portal/ISSUES_RELEASE_v110.md).**
- -->
+> 📋 **Consulte o histórico completo de entregas no [`CHANGELOG.md`](./CHANGELOG.md).**
 
 ## 🔗 Referências Oficiais
 

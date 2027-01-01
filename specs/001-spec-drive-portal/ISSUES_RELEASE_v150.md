@@ -142,6 +142,20 @@
 - **Contexto / Problema Observado:** Mudança pontual para a release v1.5.0, escopo a ser definido com o autor.
 - **Critérios de Aceitação:** a definir.
 
+### CHANGE-3 — Melhorias estruturais e operacionais | Status: `[x] Concluído` | Execução: `Automático`
+
+- **Status:** `[x] Concluído`
+- **Execução:** `Automático`
+- **Contexto / Problema Observado:** A automação de sincronização de versão (`scripts/sync-version.mjs` + `.githooks/pre-commit`) estava limitada a `js/app.js`, `index.html` e `autor.html`, deixando `README.md` e `CLAUDE.md` fora do fluxo de release. Além disso, o `README.md` mantinha uma seção comentada obsoleta (`v1.1.0`) em vez de apontar para o `CHANGELOG.md`.
+- **Critérios de Aceitação:**
+  - `scripts/sync-version.mjs` atualiza `README.md` (badge `shields.io`, link da tag GitHub e título da seção da release atual) e `CLAUDE.md` (título principal e subtítulo da estrutura de ficheiros), mantendo `CHANGELOG.md` como fonte única somente leitura e ignorando `ISSUES_RELEASE_*.md`, `.claude/skills/` e `.specify/`.
+  - `.githooks/pre-commit` inclui `README.md` e `CLAUDE.md` no `git add` automático em branches `release/*` com `CHANGELOG.md` staged.
+  - Seção comentada antiga (`v1.1.0`) substituída por referência ativa ao `CHANGELOG.md` no `README.md`, com entrada correspondente no sumário.
+- **Escopo Concluído:**
+  1. Expansão de `scripts/sync-version.mjs` para sincronizar também `README.md` (badge `shields.io`, link da tag no GitHub e título da seção da release atual) e `CLAUDE.md` (título principal e subtítulo da estrutura de ficheiros), mantendo `CHANGELOG.md` como fonte única somente leitura e ignorando ficheiros históricos (`ISSUES_RELEASE_*.md`) e versões do Spec Kit (`1.4.7`).
+  2. Atualização de `.githooks/pre-commit` para incluir `README.md` e `CLAUDE.md` no `git add` automático em branches `release/*` com `CHANGELOG.md` staged.
+  3. Substituição da seção comentada antiga (`v1.1.0`) no `README.md` por uma referência ativa e permanente ao `CHANGELOG.md`.
+
 ### BUG-9 — (a definir) | Status: `[ ] Planejado` | Execução: `Manual`
 
 - **Status:** `[ ] Planejado`

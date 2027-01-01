@@ -34,9 +34,9 @@ if ! node scripts/sync-version.mjs; then
 fi
 
 # Se houve alterações, adiciona ao commit
-if git diff --name-only | grep -qE '^(js/app.js|index.html|autor.html)$'; then
+if git diff --name-only | grep -qE '^(js/app.js|index.html|autor.html|README.md|CLAUDE.md)$'; then
   echo "[pre-commit] Adicionando arquivos sincronizados ao commit..."
-  git add js/app.js index.html autor.html
+  git add js/app.js index.html autor.html README.md CLAUDE.md
 fi
 
 echo "[pre-commit] Concluído com sucesso."
