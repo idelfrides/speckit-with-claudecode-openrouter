@@ -185,7 +185,7 @@ const TECNOLOGIAS = [
   },
   {
     nome: 'Node.js',
-    versao: '12.22.9',
+    versao: '20.x',
     linkOficial: 'https://nodejs.org/',
     categoria: 'Linguagem de Programação'
   },
