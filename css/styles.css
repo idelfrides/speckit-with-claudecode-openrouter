@@ -1327,9 +1327,18 @@ a.btn-primary:focus-visible {
   opacity: 0.9;
 }
 
-.hero-conector {
-  font-size: 0.6em;
-  color: var(--text-secondary);
+/* Cores dedicadas (substituem styles inline removidos de index.html) */
+.hero-kicker-accent {
+  color: #F59E0B;
+}
+
+.hero-speckit-commands {
+  color: #00F0FF;
+}
+
+.hero-spec-kit {
+  color: #00F0FF;
+  font-weight: bold;
 }
 
 .hero-titulo {

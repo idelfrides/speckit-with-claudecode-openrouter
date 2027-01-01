@@ -97,7 +97,7 @@
 }
 
 .autor-cargo {
-  color: var(--accent-primary);
+  color: var(--accent-secondary);
   font-weight: 700;
   font-size: 1.1rem;
   text-transform: uppercase;
