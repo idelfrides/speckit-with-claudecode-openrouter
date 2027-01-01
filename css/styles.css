@@ -177,6 +177,49 @@ a:hover {
   overflow: hidden;
 }
 
+/* ---------- FEAT-26: Feixes verticais ambiente (7 feixes, cadência 3-2-2) ---------- */
+.bg-beams {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.beam {
+  position: absolute;
+  bottom: 0;
+  width: 4px;
+  height: 220px;
+  will-change: transform, opacity;
+  opacity: 0;
+}
+
+@keyframes beam-rise {
+  0%   { transform: translate3d(0, 100%, 0); opacity: 0; }
+  12%  { opacity: 0.5; }
+  55%  { opacity: 0.5; }
+  85%  { opacity: 0; }
+  100% { transform: translate3d(0, -75vh, 0); opacity: 0; }
+}
+
+.beam-1 { left: 10%; background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(0, 240, 255, 0.35)); animation: beam-rise 10s ease-in-out infinite; animation-delay: 0s; }
+.beam-2 { left: 22%; background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(16, 185, 129, 0.35)); animation: beam-rise 11s ease-in-out infinite; animation-delay: 2s; }
+.beam-3 { left: 35%; background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(245, 158, 11, 0.3)); animation: beam-rise 9s ease-in-out infinite; animation-delay: 4s; }
+.beam-4 { left: 48%; background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(227, 6, 19, 0.25)); animation: beam-rise 12s ease-in-out infinite; animation-delay: 1s; }
+.beam-5 { left: 62%; background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(139, 92, 246, 0.3)); animation: beam-rise 10s ease-in-out infinite; animation-delay: 3s; }
+.beam-6 { left: 75%; background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(56, 189, 248, 0.3)); animation: beam-rise 11s ease-in-out infinite; animation-delay: 2.5s; }
+.beam-7 { left: 88%; background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(16, 185, 129, 0.2)); animation: beam-rise 9s ease-in-out infinite; animation-delay: 5s; }
+.beam-8 { left: 2%; background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(56, 189, 248, 0.35)); animation: beam-rise 10s ease-in-out infinite; animation-delay: 1.5s; }
+.beam-9 { left: 98%; background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(236, 72, 153, 0.3)); animation: beam-rise 11s ease-in-out infinite; animation-delay: 3.5s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .beam {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+}
+
 .orb {
   position: absolute;
   border-radius: 50%;
