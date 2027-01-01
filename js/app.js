@@ -848,9 +848,7 @@
       socials.innerHTML = dados.links
         .map(
           (link) =>
-            `<a href="${escapeHtml(link.url)}" class="btn-social" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(
-              link.rotulo
-            )}">
+            `<a href="${escapeHtml(link.url)}" class="btn-social tooltip" data-tooltip="${escapeHtml(link.rotulo)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(link.rotulo)}">
             ${ICONES_SOCIAIS[link.icone] || ''}
             <span>${escapeHtml(link.rotulo)}</span>
           </a>`
