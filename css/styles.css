@@ -1637,6 +1637,14 @@ footer::after {
   box-shadow: 0 0 10px rgba(0, 240, 255, 0.35), 0 0 14px rgba(16, 185, 129, 0.25), 0 0 14px rgba(245, 158, 11, 0.25), 0 0 16px rgba(227, 6, 19, 0.25);
 }
 
+.footer-divider {
+  border: 0;
+  height: 1px;
+  margin: 1rem 0;
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: none;
+}
+
 footer a {
   color: var(--accent-primary);
   margin: 0 0.5rem;
