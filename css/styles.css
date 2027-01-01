@@ -146,21 +146,6 @@ a:hover {
   color: var(--accent-secondary);
 }
 
-/* ---------- Animação de fundo contínua (Cyber-Neo) ---------- */
-@keyframes gradient-move {
-  0% {
-    background-position: 0% 50%;
-  }
-
-  50% {
-    background-position: 100% 50%;
-  }
-
-  100% {
-    background-position: 0% 50%;
-  }
-}
-
 @keyframes orb-move {
   0% {
     transform: translate(0, 0) scale(1);
@@ -188,15 +173,56 @@ a:hover {
   inset: 0;
   z-index: -1;
   background: linear-gradient(-45deg, var(--bg-canvas), var(--bg-surface), var(--bg-canvas), #0f0f19);
-  background-size: 400% 400%;
-  animation: gradient-move 12s ease infinite;
+  background-size: 100% 100%;
   overflow: hidden;
+}
+
+/* ---------- FEAT-26: Feixes verticais ambiente (7 feixes, cadência 3-2-2) ---------- */
+.bg-beams {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.beam {
+  position: absolute;
+  bottom: 0;
+  width: 4px;
+  height: 220px;
+  will-change: transform, opacity;
+  opacity: 0;
+}
+
+@keyframes beam-rise {
+  0%   { transform: translate3d(0, 100%, 0); opacity: 0; }
+  12%  { opacity: 0.5; }
+  55%  { opacity: 0.5; }
+  85%  { opacity: 0; }
+  100% { transform: translate3d(0, -75vh, 0); opacity: 0; }
+}
+
+.beam-1 { left: 10%; background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(0, 240, 255, 0.35)); animation: beam-rise 10s ease-in-out infinite; animation-delay: 0s; }
+.beam-2 { left: 22%; background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(16, 185, 129, 0.35)); animation: beam-rise 11s ease-in-out infinite; animation-delay: 2s; }
+.beam-3 { left: 35%; background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(245, 158, 11, 0.3)); animation: beam-rise 9s ease-in-out infinite; animation-delay: 4s; }
+.beam-4 { left: 48%; background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(227, 6, 19, 0.25)); animation: beam-rise 12s ease-in-out infinite; animation-delay: 1s; }
+.beam-5 { left: 62%; background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(139, 92, 246, 0.3)); animation: beam-rise 10s ease-in-out infinite; animation-delay: 3s; }
+.beam-6 { left: 75%; background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(56, 189, 248, 0.3)); animation: beam-rise 11s ease-in-out infinite; animation-delay: 2.5s; }
+.beam-7 { left: 88%; background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(16, 185, 129, 0.2)); animation: beam-rise 9s ease-in-out infinite; animation-delay: 5s; }
+.beam-8 { left: 2%; background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(56, 189, 248, 0.35)); animation: beam-rise 10s ease-in-out infinite; animation-delay: 1.5s; }
+.beam-9 { left: 98%; background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(236, 72, 153, 0.3)); animation: beam-rise 11s ease-in-out infinite; animation-delay: 3.5s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .beam {
+    animation: none !important;
+    opacity: 0 !important;
+  }
 }
 
 .orb {
   position: absolute;
   border-radius: 50%;
-  filter: blur(60px);
   animation: orb-move 14s ease-in-out infinite;
   opacity: 0.5;
   pointer-events: none;
@@ -207,7 +233,7 @@ a:hover {
   left: 10%;
   width: 400px;
   height: 400px;
-  background: var(--accent-primary);
+  background: radial-gradient(circle, var(--accent-primary) 0%, transparent 70%);
 }
 
 .orb-2 {
@@ -215,7 +241,7 @@ a:hover {
   right: 10%;
   width: 350px;
   height: 350px;
-  background: var(--accent-secondary);
+  background: radial-gradient(circle, var(--accent-secondary) 0%, transparent 70%);
   animation-delay: -5s;
 }
 
@@ -224,7 +250,7 @@ a:hover {
   left: 60%;
   width: 300px;
   height: 300px;
-  background: var(--orb-tertiary);
+  background: radial-gradient(circle, var(--orb-tertiary) 0%, transparent 70%);
   animation-delay: -10s;
 }
 
@@ -825,6 +851,196 @@ p {
   border-top-color: var(--accent-secondary);
 }
 
+/* ---------- FEAT-27: Tooltip customizado via data-tooltip (estética dark neon) ---------- */
+.tooltip {
+  position: relative;
+  display: inline-block;
+}
+
+.tooltip::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  z-index: 2100;
+  background: linear-gradient(135deg, rgba(5, 8, 17, 0.94), rgba(5, 8, 17, 0.88));
+  color: var(--text-primary);
+  border: 1px solid rgba(0, 240, 255, 0.35);
+  border-radius: var(--radius-tag);
+  padding: 0.35rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.25);
+}
+
+/* Seta indicadora */
+.tooltip::before {
+  content: "";
+  position: absolute;
+  z-index: 2100;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  transition: opacity 0.22s ease;
+}
+
+/* Posição padrão: acima do elemento */
+.tooltip::after {
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) translateY(6px);
+}
+.tooltip::before {
+  bottom: calc(100% + 2px);
+  left: 50%;
+  transform: translateX(-50%);
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 6px solid rgba(0, 240, 255, 0.35);
+}
+
+/* Tooltips exibidos apenas em desktop (evita balões travados em mobile/tablet) */
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .tooltip:hover::after,
+  .tooltip:focus-visible::after {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .tooltip:hover::before,
+  .tooltip:focus-visible::before {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 1023px), not all and (hover: hover) {
+  .tooltip::after,
+  .tooltip::before {
+    display: none !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+}
+
+/* Posição à esquerda (elementos na borda direita, ex.: btn-topo) */
+.tooltip-left::after {
+  right: calc(100% + 8px);
+  left: auto;
+  bottom: auto;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.tooltip-left::before {
+  right: calc(100% + 2px);
+  top: 50%;
+  left: auto;
+  bottom: auto;
+  transform: translateY(-50%);
+  border-right: 6px solid rgba(0, 240, 255, 0.35);
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+}
+
+/* Posição à direita (elementos na borda esquerda, ex.: logo) */
+.tooltip-right::after {
+  left: calc(100% + 8px);
+  right: auto;
+  bottom: auto;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.tooltip-right::before {
+  left: calc(100% + 2px);
+  top: 50%;
+  right: auto;
+  bottom: auto;
+  transform: translateY(-50%);
+  border-left: 6px solid rgba(0, 240, 255, 0.35);
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+}
+
+/* Posição abaixo (elementos na borda inferior, ex.: btn-topo quando necessário) */
+.tooltip-bottom::after {
+  top: calc(100% + 8px);
+  bottom: auto;
+  left: 50%;
+  transform: translateX(-50%) translateY(-6px);
+}
+.tooltip-bottom::before {
+  top: calc(100% + 2px);
+  bottom: auto;
+  left: 50%;
+  transform: translateX(-50%);
+  border-top: 5px solid transparent;
+  border-bottom: 6px solid rgba(0, 240, 255, 0.35);
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+}
+
+/* Posição acima e centralizada (imagem de capa) */
+.tooltip-top-center::after {
+  bottom: calc(100% + 10px);
+  top: auto;
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+}
+.tooltip-top-center::before {
+  bottom: calc(100% + 4px);
+  top: auto;
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  border-top: 6px solid rgba(0, 240, 255, 0.35);
+  border-bottom: 5px solid transparent;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+}
+
+/* Posição abaixo e centralizada (imagem de capa - mantido para compatibilidade) */
+.tooltip-bottom-center::after {
+  top: calc(100% + 8px);
+  bottom: auto;
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+}
+.tooltip-bottom-center::before {
+  top: calc(100% + 2px);
+  bottom: auto;
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  border-top: 5px solid transparent;
+  border-bottom: 6px solid rgba(0, 240, 255, 0.35);
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+}
+
+/* Posição acima e alinhado à direita (botão voltar ao topo, canto inferior direito) */
+.tooltip-top-right::after {
+  bottom: calc(100% + 10px);
+  top: auto;
+  right: 0;
+  left: auto;
+  transform: none;
+}
+.tooltip-top-right::before {
+  bottom: calc(100% + 4px);
+  top: auto;
+  right: 0;
+  left: auto;
+  transform: none;
+  border-top: 6px solid rgba(0, 240, 255, 0.35);
+  border-bottom: 5px solid transparent;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+}
+
 /* ---------- Posicionamento dos botões de cópia ---------- */
 
 /* Card com 1 bloco: botão no cabeçalho do card (canto superior direito) */
@@ -937,7 +1153,7 @@ p {
 }
 
 /* ---------- Contenção mobile estrita (max-width: 768px) ---------- */
-@media (max-width: 768px) {
+@media (max-width: 1023px) {
 
   html,
   body {
@@ -947,7 +1163,7 @@ p {
     position: relative;
   }
 
-  /* Esconde orbs decorativos em mobile para evitar estouro horizontal */
+  /* Esconde orbs decorativos em telas menores (até 1023px) para evitar estouro horizontal */
   .orb {
     display: none !important;
   }
@@ -1111,9 +1327,18 @@ a.btn-primary:focus-visible {
   opacity: 0.9;
 }
 
-.hero-conector {
-  font-size: 0.6em;
-  color: var(--text-secondary);
+/* Cores dedicadas (substituem styles inline removidos de index.html) */
+.hero-kicker-accent {
+  color: #F59E0B;
+}
+
+.hero-speckit-commands {
+  color: #00F0FF;
+}
+
+.hero-spec-kit {
+  color: #00F0FF;
+  font-weight: bold;
 }
 
 .hero-titulo {
@@ -1652,6 +1877,14 @@ footer::after {
   background: linear-gradient(90deg, #00F0FF 0%, #10B981 33%, #F59E0B 66%, #E30613 100%);
   pointer-events: none;
   box-shadow: 0 0 10px rgba(0, 240, 255, 0.35), 0 0 14px rgba(16, 185, 129, 0.25), 0 0 14px rgba(245, 158, 11, 0.25), 0 0 16px rgba(227, 6, 19, 0.25);
+}
+
+.footer-divider {
+  border: 0;
+  height: 1px;
+  margin: 1rem 0;
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: none;
 }
 
 footer a {
@@ -2491,7 +2724,7 @@ details[open]>.sys-req-summary .sys-req-toggle .sys-req-chevron {
 
 .hero-badge-wrap.claude-code:hover,
 .hero-badge-wrap.claude-code:focus-visible {
-  box-shadow: 0 0 38px rgba(16, 185, 129, 0.6);
+  box-shadow: 0 0 38px rgba(217, 119, 87, 0.6);
   transform: translateY(-3px);
 }
 

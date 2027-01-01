@@ -12,8 +12,8 @@
   const STORAGE_KEY = 'speckit_checklist_progress';
   const FALLBACK_MSG = 'Em breve — conteúdo deste comando será adicionado em uma próxima atualização.';
   const APP_VERSION = 'v1.4.0';
-  const RELEASES_URL = 'https://github.com/idelfrides/poc-speckit-with-claudecode-openrouter/releases';
-  const HEADLINE_SWAP_INTERVAL_MS = 4000; // 3 minutos — alternância de headlines do Hero
+  const RELEASES_URL = 'https://github.com/idelfrides/speckit-with-claudecode-openrouter/releases';
+  const HEADLINE_SWAP_INTERVAL_MS = 4000; // 4 segundos — alternância de headlines do Hero
 
   // ---------- Estado ----------
   let estado = {
@@ -848,9 +848,7 @@
       socials.innerHTML = dados.links
         .map(
           (link) =>
-            `<a href="${escapeHtml(link.url)}" class="btn-social" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(
-              link.rotulo
-            )}">
+            `<a href="${escapeHtml(link.url)}" class="btn-social tooltip" data-tooltip="${escapeHtml(link.rotulo)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(link.rotulo)}">
             ${ICONES_SOCIAIS[link.icone] || ''}
             <span>${escapeHtml(link.rotulo)}</span>
           </a>`
