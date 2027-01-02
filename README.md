@@ -9,7 +9,7 @@
 
 ***Guia prático para desenvolvedores e entusiastas criarem software de forma rápida, profissional, eficiente e com o menor custo possível usando Spec Kit, Claude Code e OpenRouter (:free).***
 
-[![release](https://img.shields.io/badge/release-v1.5.1-blue)](https://github.com/idelfrides/speckit-with-claudecode-openrouter/releases/tag/v1.5.1)
+[![release](https://img.shields.io/badge/release-v1.6.0-blue)](https://github.com/idelfrides/speckit-with-claudecode-openrouter/releases/tag/v1.6.0)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 [![deploy](https://img.shields.io/badge/deploy-GitHub%20Pages-blue)](https://idelfrides.github.io/speckit-with-claudecode-openrouter/)
 [![stack](https://img.shields.io/badge/stack-HTML5%20%C2%B7%20CSS3%20%C2%B7%20JS%20Vanilla-cyan)](https://github.com/idelfrides/speckit-with-claudecode-openrouter)
@@ -189,7 +189,7 @@ Não é necessário instalar dependências no servidor; basta servir o `index.ht
 
 ---
 
-## 🔄 Fluxo de Trabalho com Spec Kit Executado nesta Release v1.5.1
+## 🔄 Fluxo de Trabalho com Spec Kit Executado nesta Release v1.6.0
 
 A construção do código segue rigorosamente a sequência de comandos slash do GitHub Spec Kit:
 
