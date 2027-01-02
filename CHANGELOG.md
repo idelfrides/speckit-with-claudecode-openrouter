@@ -7,6 +7,41 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR
 
 ---
 
+## [1.5.1] - 2027-01-01
+
+### Fixed
+- **Cor do cargo atual em `autor.html` (`hotfix/estilo_cargo_autor`):** Restaurada a cor de acento secundário (`#10B981`) no texto do cargo atual após regressão visual causada pela remoção de CSS inline na auditoria `AUD-01`. A especificidade do seletor foi elevada de `.autor-cargo` (`0,1,0`) para `.card .autor-cargo` (`0,2,0`) em `css/autor_style.css`, evitando a sobrescrita pela regra `.card p` (`0,1,1`) de `css/styles.css` e mantendo conformidade com a regra a) da `constitution.md`.
+- **Cache-busting em `autor.html`:** Incrementada a query string de `css/autor_style.css` para garantir o carregamento imediato da correção sem cache antigo.
+
+---
+
+## [1.5.0] - 2027-01-01
+
+### Added
+- **Animação de feixes verticais (`FEAT-26`):** Adicionados 9 feixes verticais de luz (`4px`) nas laterais do canvas com animação **GPU-only** e trajetória ajustada para melhor visibilidade.
+- **Tooltips CSS customizados (`FEAT-27`):** Implementados tooltips nativos em CSS (*desktop-only*) alinhados ao design system do portal, removidos do logo e do `btn-topo`.
+- **Metadados de SEO (`T-15`):** Adicionadas tags `canonical`, Open Graph e Twitter Cards em `index.html` e `autor.html`.
+- **Backlog da release (`ISSUES_RELEASE_v150.md`):** Criado o controle LIFO da `v1.5.0` e validadas as regras na `constitution.md`.
+
+### Changed
+- **Performance de CSS (`T-08`, `T-09`):** Gradiente de fundo tornado estático, blur dos orbs substituído por `radial-gradient` e cache-busting atualizado.
+- **Otimização de assets (`T-06`, `T-07`):** Otimizado o favicon multiescala, gerado o `apple-touch-icon` e convertido o logo para WebP (`160x160`).
+- **Footer (`CHANGE-2`):** Mantida a borda luminosa superior e alinhada a linha divisória antes dos links.
+- **Automação de versionamento (`CHANGE-3`):** Expandido `scripts/sync-version.mjs` para sincronizar `README.md` (badge, link da tag e título da release) e `CLAUDE.md`, mantendo `CHANGELOG.md` como fonte única somente leitura; atualizado `.githooks/pre-commit` para incluir esses arquivos no `git add` automático em branches `release/*`; substituída a seção comentada antiga (`v1.1.0`) do `README.md` por referência ativa ao `CHANGELOG.md`.
+- **Infraestrutura e revisão (`T-17`, `T-19`, `T-20`):** Atualizadas as URLs do repositório renomeado, configurado o CORS no proxy e revisado o `WORKFLOW`.
+- **Versão da release:** Atualizado `APP_VERSION` em `js/app.js` de `v1.4.0` para `v1.5.0` e sincronizadas as referências via `sync-version.mjs`.
+
+### Fixed
+- **Card Claude Code (`BUG-9`):** Alinhado o glow de hover do card com a cor da borda em repouso.
+- **CSS inline (`AUD-01`):** Removidos estilos `style="color:..."` de `index.html` e `autor.html`, movendo-os para classes dedicadas conforme a `constitution.md`.
+- **URL de releases (`AUD-02`):** Corrigido o typo em `RELEASES_URL` (`claudezcode-openrouter` → `claudecode-openrouter`) em `js/app.js`.
+- **Versão de referência do Node.js (`AUD-04`):** Atualizada de `12.22.9` para `20.x` em `js/data.js`, alinhando com o guia de instalação.
+- **Comentário de intervalo (`AUD-07`):** Ajustado o comentário de `HEADLINE_SWAP_INTERVAL_MS` em `js/app.js` para refletir o valor real (`4s`).
+- **Seletor CSS morto (`AUD-08`):** Removida/corrigida a regra não utilizada `.hero-conector` em `css/styles.css`.
+- **Hook de pre-commit (`AUD-010`):** Alterado `git diff --name-only` para `git diff --cached --name-only` em `.githooks/pre-commit` para inspecionar apenas arquivos staged.
+
+---
+
 ## [1.4.0] - 2026-12-29
 
 ### Added
@@ -115,6 +150,8 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR
 
 
 [Unreleased]: https://github.com/idelfrides/speckit-with-claudecode-openrouter/compare/v1.0.0...HEAD
+[1.5.1]: https://github.com/idelfrides/speckit-with-claudecode-openrouter/pull/12
+[1.5.0]: https://github.com/idelfrides/speckit-with-claudecode-openrouter/pull/11
 [1.4.0]: https://github.com/idelfrides/speckit-with-claudecode-openrouter/pull/9
 [1.3.0]: https://github.com/idelfrides/speckit-with-claudecode-openrouter/pull/7
 [1.2.0]: https://github.com/idelfrides/speckit-with-claudecode-openrouter/pull/5
