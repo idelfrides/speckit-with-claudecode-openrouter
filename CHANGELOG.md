@@ -7,6 +7,14 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR
 
 ---
 
+## [1.5.1] - 2027-01-01
+
+### Fixed
+- **Cor do cargo atual em `autor.html` (`hotfix/estilo_cargo_autor`):** Restaurada a cor de acento secundário (`#10B981`) no texto do cargo atual após regressão visual causada pela remoção de CSS inline na auditoria `AUD-01`. A especificidade do seletor foi elevada de `.autor-cargo` (`0,1,0`) para `.card .autor-cargo` (`0,2,0`) em `css/autor_style.css`, evitando a sobrescrita pela regra `.card p` (`0,1,1`) de `css/styles.css` e mantendo conformidade com a regra a) da `constitution.md`.
+- **Cache-busting em `autor.html`:** Incrementada a query string de `css/autor_style.css` para garantir o carregamento imediato da correção sem cache antigo.
+
+---
+
 ## [1.5.0] - 2027-01-01
 
 ### Added
@@ -142,6 +150,7 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR
 
 
 [Unreleased]: https://github.com/idelfrides/speckit-with-claudecode-openrouter/compare/v1.0.0...HEAD
+[1.5.1]: https://github.com/idelfrides/speckit-with-claudecode-openrouter/pull/12
 [1.5.0]: https://github.com/idelfrides/speckit-with-claudecode-openrouter/pull/11
 [1.4.0]: https://github.com/idelfrides/speckit-with-claudecode-openrouter/pull/9
 [1.3.0]: https://github.com/idelfrides/speckit-with-claudecode-openrouter/pull/7
