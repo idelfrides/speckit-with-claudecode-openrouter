@@ -35,17 +35,19 @@ Follow-up TODOs: none
   - Sem regressão na operação existente para `release/*`;
   - Zero ocorrências do termo proibido (`POC`) no hook e scripts relacionados.
 
-### CHANGE-4 `[Manual]` — Melhorias nas etapas de `fix` e `hotfix` no `GIT_DEV_WORKFLOW` | Status: `[ ] Pendente` | Execução: `Manual`
+### CHANGE-4 `[Manual + Automático]` — Melhorias nas etapas de `fix` e `hotfix` no `GIT_DEV_WORKFLOW` | Status: `[x] Concluído` | Execução: `Manual + Automático`
 
-- **Status:** `[ ] Pendente`
-- **Execução:** `Manual`
+- **Status:** `[x] Concluído`
+- **Execução:** `Manual + Automático`
 - **Contexto / Problema Observado:** O `GIT_DEV_WORKFLOW` (ou `WORKFLOW.md`) documenta o fluxo de branches para funcionalidades (`feature/*`), mas as etapas de `fix/*` e `hotfix/*` precisam de melhorias de clareza e padronização (destino do PR, merge Squash and merge, atualização do `CHANGELOG.md`, tag semântica e `cherry-pick` de volta para `feature/develop`).
 - **Especificação da Solução:** Revisar e aprimorar a seção de `fix/*` e `hotfix/*` no `GIT_DEV_WORKFLOW`/`WORKFLOW.md`, alinhando-a ao fluxo consolidado (PR com destino `main`, merge Squash and merge, atualização do `CHANGELOG.md`, criação de tag na `main` e `cherry-pick` do commit de correção de volta para `feature/develop`).
 - **Critérios de Aceitação:**
   - Etapas de `fix/*` e `hotfix/*` documentadas de forma clara e padronizada;
   - Alinhamento com as Regras Consolidadas da constitution.md (sem regressão);
-  - Execução manual pelo autor, conforme flag `[Manual]`;
+  - Execução inicial manual pelo autor; complementos no `GIT_DEV_WORKFLOW` finalizados com auxílio do Claude Code;
   - Zero ocorrências do termo proibido (`POC`).
+
+- **Observação de Execução:** Parte inicial realizada manualmente pelo autor; complementos no `GIT_DEV_WORKFLOW.md` finalizados com auxílio do Claude Code.
 
 ---
 
