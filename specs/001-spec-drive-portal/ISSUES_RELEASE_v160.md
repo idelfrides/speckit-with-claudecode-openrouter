@@ -23,9 +23,9 @@ Follow-up TODOs: none
 
 ---
 
-### FEAT-28 — Expandir a operação de `.githooks/pre-commit` para branches `fix/*` e `hotfix/*` | Status: `[ ] Pendente` | Execução: `Manual`
+### FEAT-28 — Expandir a operação de `.githooks/pre-commit` para branches `fix/*` e `hotfix/*` | Status: `[x] Concluído` | Execução: `Manual`
 
-- **Status:** `[ ] Pendente`
+- **Status:** `[x] Concluído`
 - **Execução:** `Manual`
 - **Contexto / Problema Observado:** O `.githooks/pre-commit` da automação de versão (`scripts/sync-version.mjs`) opera atualmente em branches `release/*`, deixando as branches de correção (`fix/*` e `hotfix/*`) fora do fluxo de staging automático dos arquivos afetados pelo commit de correção.
 - **Especificação da Solução:** Estender `.githooks/pre-commit` para que, em branches `fix/*` e `hotfix/*`, execute o `git add` automático dos arquivos alterados pelo commit de correção, mantendo o `CHANGELOG.md` staged quando aplicável e respeitando o `.gitignore` (sem adicionar chaves reais nem a pasta `EXPERIMENTS/`).
