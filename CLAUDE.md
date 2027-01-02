@@ -1,11 +1,11 @@
-# Contexto Global do Projeto — Spec Kit Guide — Portal Spec-Driven Development com Claude Code + Open Router (Release v1.5.0)
+# Contexto Global do Projeto — Spec Kit Guide — Portal Spec-Driven Development com Claude Code + Open Router (Release v1.5.1)
 
 ## Visão Geral e Stack
 Este repositório contém o portal Spec Kit Guide — um portal web moderno, interativo e didático que ensina como utilizar o **GitHub Spec Kit** com o **Claude Code** para desenvolver sistemas (Spec-Driven Development), incluindo alternativas gratuitas no Brasil em 2026 via **OpenRouter**.
 
 O portal é 100% estático, construído exclusivamente com **HTML5 semântico**, **CSS3 modular** (Grid, Flexbox, Custom Properties) e **JavaScript Vanilla (ES6+)**, com persistência de estado via **`localStorage`**. Não há backend, não há banco de dados, não há frameworks frontend (React, Vue, Tailwind, etc.), não há bundlers e não há Node.js em runtime. Todo o conteúdo visível, comentários de código e documentação está em **Português do Brasil (pt-BR)**. Estrutura estática na raiz do repositório, pronta para **GitHub Pages**.
 
-## Estrutura de Ficheiros (Release v1.5.0)
+## Estrutura de Ficheiros (Release v1.5.1)
 
 | Caminho | Descrição |
 |---------|-----------|
