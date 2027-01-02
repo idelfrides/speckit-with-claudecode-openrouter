@@ -7,6 +7,19 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR
 
 ---
 
+## [1.6.0] - 2027-01-02
+
+### Added
+- **Backlog da release (`ISSUES_RELEASE_v160.md`):** Criado o arquivo de acompanhamento em ordem **LIFO** em `specs/001-spec-drive-portal/`, registrando as entregas concluídas da `v1.6.0` (`FEAT-28` e `CHANGE-4`).
+
+### Changed
+- **Expansão do hook `pre-commit` (`FEAT-28`):** Atualizado `.githooks/pre-commit` para operar também em branches `fix/*` e `hotfix/*` (além de `release/*`), mantendo o gatilho de `CHANGELOG.md` *staged* para executar `scripts/sync-version.mjs` e incluir no `git add` automático os arquivos sincronizados (`js/app.js`, `index.html`, `autor.html`, `README.md`, `CLAUDE.md`).
+- **Melhorias no workflow (`CHANGE-4` — *Manual + Automático*):** Refinadas as etapas de `fix` e `hotfix` no `GIT_DEV_WORKFLOW` para cobrir as lacunas identificadas durante o hotfix `v1.5.1`, com parte inicial realizada manualmente e complementos finalizados com auxílio do Claude Code.
+- **Governança (`constitution.md`):** Verificada e confirmada a integridade das 4 regras fundamentais de sustentabilidade, preservação de estado, abordagem *Mobile first* e proibição do termo legado.
+- **Versão da release:** Atualizado `APP_VERSION` em `js/app.js` para `v1.6.0` e sincronizadas as referências via `scripts/sync-version.mjs`.
+
+---
+
 ## [1.5.1] - 2027-01-01
 
 ### Fixed
@@ -150,6 +163,7 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR
 
 
 [Unreleased]: https://github.com/idelfrides/speckit-with-claudecode-openrouter/compare/v1.0.0...HEAD
+[1.6.0]: https://github.com/idelfrides/speckit-with-claudecode-openrouter/pull/15
 [1.5.1]: https://github.com/idelfrides/speckit-with-claudecode-openrouter/pull/12
 [1.5.0]: https://github.com/idelfrides/speckit-with-claudecode-openrouter/pull/11
 [1.4.0]: https://github.com/idelfrides/speckit-with-claudecode-openrouter/pull/9
