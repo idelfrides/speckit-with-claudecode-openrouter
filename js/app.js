@@ -11,7 +11,7 @@
   // ---------- Constantes ----------
   const STORAGE_KEY = 'speckit_checklist_progress';
   const FALLBACK_MSG = 'Em breve — conteúdo deste comando será adicionado em uma próxima atualização.';
-  const APP_VERSION = 'v1.4.0';
+  const APP_VERSION = 'v1.5.0';
   const RELEASES_URL = 'https://github.com/idelfrides/speckit-with-claudecode-openrouter/releases';
   const HEADLINE_SWAP_INTERVAL_MS = 4000; // 4 segundos — alternância de headlines do Hero
 
