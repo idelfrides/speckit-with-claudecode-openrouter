@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # ============================================================================
-# .githooks/pre-commit — Sincroniza APP_VERSION automaticamente em releases.
+# .githooks/pre-commit — Sincroniza APP_VERSION automaticamente em releases e correções.
 #
 # Dispara APENAS quando:
-#   - A branch atual começa com "release/"
+#   - A branch atual começa com "release/", "fix/" ou "hotfix/"
 #   - CHANGELOG.md está staged (git diff --cached --name-only)
 #
 # Fora dessas condições, sai com exit 0 sem tocar em nada.
@@ -15,17 +15,18 @@ set -e
 
 CURRENT_BRANCH=$(git symbolic-ref --short HEAD 2>/dev/null || echo "")
 
-# Só processa em branches release/*
-if [[ ! "$CURRENT_BRANCH" =~ ^release/ ]]; then
-  exit 0
-fi
+# Só processa em branches release/*, fix/* e hotfix/*
+case "$CURRENT_BRANCH" in
+  release/*|fix/*|hotfix/*) ;;
+  *) exit 0 ;;
+esac
 
 # Só processa se CHANGELOG.md está staged
 if ! git diff --cached --name-only | grep -q '^CHANGELOG.md$'; then
   exit 0
 fi
 
-echo "[pre-commit] Branch release detectada com CHANGELOG.md staged. Executando sync-version..."
+echo "[pre-commit] Branch release/*, fix/* ou hotfix/* detectada com CHANGELOG.md staged. Executando sync-version..."
 
 # Executa o script de sincronização
 if ! node scripts/sync-version.mjs; then
