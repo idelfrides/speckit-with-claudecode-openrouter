@@ -96,7 +96,7 @@
   margin: 0 0 0.5rem 0;
 }
 
-.autor-cargo {
+.card .autor-cargo {
   color: var(--accent-secondary);
   font-weight: 700;
   font-size: 1.1rem;
