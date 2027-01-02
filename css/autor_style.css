@@ -97,7 +97,7 @@
 }
 
 .autor-cargo {
-  color: var(--accent-primary);
+  color: var(--accent-secondary);
   font-weight: 700;
   font-size: 1.1rem;
   text-transform: uppercase;
@@ -207,7 +207,6 @@
 footer .copyright {
   margin-top: 1rem;
   padding-top: 1rem;
-  border-top: var(--border-divider);
   font-size: 0.8rem;
   color: var(--text-muted);
 }

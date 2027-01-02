@@ -22,6 +22,7 @@ from typing import Any, Dict, List, Optional
 import httpx
 from dotenv import load_dotenv
 from fastapi import FastAPI, Header, HTTPException, Request, Response, status
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, StreamingResponse
 
 load_dotenv()
@@ -137,6 +138,15 @@ def all_disabled() -> bool:
 # FastAPI app
 # ---------------------------------------------------------------------------
 app = FastAPI(title="OpenRouter Proxy", version="1.0.0")
+
+# CORS restrito a origens locais (proxy de desenvolvimento local apenas)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origin_regex=r"https?://(localhost|127\.0\.0\.1)(:\d+)?",
+    allow_credentials=True,
+    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS", "HEAD"],
+    allow_headers=["*"],
+)
 
 # Headers hop-by-hop que NÃO devem ser repassados (RFC 7230)
 HOP_BY_HOP = {

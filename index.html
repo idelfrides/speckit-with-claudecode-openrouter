@@ -12,25 +12,48 @@
     gtag('js', new Date());
     gtag('config', 'G-DJM08H661L');
   </script>
-  <link rel="icon" href="favicon.ico" sizes="any">
-  <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
-  <link rel="apple-touch-icon" href="favicon.ico">
+  <link rel="icon" href="favicon.ico?v=2" type="image/x-icon">
+  <link rel="shortcut icon" href="favicon.ico?v=2" type="image/x-icon">
+  <link rel="apple-touch-icon" href="assets/media/apple-touch-icon.png?v=2" sizes="180x180">
   <title>SDD: Spec Kit e Claude Code e OpenRouter</title>
   <meta name="description"
     content="Portal interativo que ensina Spec-Driven Development com Spec Kit + Claude Code + OpenRouter, incluindo alternativas gratuitas no Brasil em 2026 via OpenRouter (:free).">
+  <link rel="canonical" href="https://idelfrides.github.io/speckit-with-claudecode-openrouter/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Spec Kit Guide">
+  <meta property="og:title" content="SDD: Spec Kit e Claude Code e OpenRouter">
+  <meta property="og:description" content="Portal interativo que ensina Spec-Driven Development com Spec Kit + Claude Code + OpenRouter, incluindo alternativas gratuitas no Brasil em 2026 via OpenRouter (:free).">
+  <meta property="og:url" content="https://idelfrides.github.io/speckit-with-claudecode-openrouter/">
+  <meta property="og:image" content="https://idelfrides.github.io/speckit-with-claudecode-openrouter/assets/media/apple-touch-icon.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="SDD: Spec Kit e Claude Code e OpenRouter">
+  <meta name="twitter:description" content="Portal interativo que ensina Spec-Driven Development com Spec Kit + Claude Code + OpenRouter, incluindo alternativas gratuitas no Brasil em 2026 via OpenRouter (:free).">
+  <meta name="twitter:image" content="https://idelfrides.github.io/speckit-with-claudecode-openrouter/assets/media/apple-touch-icon.png">
   <!-- Fontes dedicadas por tema (Google Fonts) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&family=JetBrains+Mono:wght@400;700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=74">
+  <link rel="stylesheet" href="css/styles.css?v=91">
 </head>
 
 <body>
 
   <!-- Animação de fundo contínua (SKILL.md § Background & Atmosphere) -->
   <div class="bg-animation"></div>
+  <div class="bg-beams">
+    <div class="beam beam-1" style="left: 10%;"></div>
+    <div class="beam beam-2" style="left: 22%;"></div>
+    <div class="beam beam-3" style="left: 35%;"></div>
+    <div class="beam beam-4" style="left: 48%;"></div>
+    <div class="beam beam-5" style="left: 62%;"></div>
+    <div class="beam beam-6" style="left: 75%;"></div>
+    <div class="beam beam-7" style="left: 88%;"></div>
+    <div class="beam beam-8" style="left: 2%;"></div>
+    <div class="beam beam-9" style="left: 98%;"></div>
+  </div>
   <div class="orb orb-1"></div>
   <div class="orb orb-2"></div>
   <div class="orb orb-3"></div>
@@ -41,9 +64,11 @@
   <!-- Header fixo com navegação mobile-first -->
   <header>
     <div class="logo">
-      <a href="#hero"><img src="assets/media/S3K_CC_OP_Guide_Logo_transparente.png" alt="Logo Spec Kit Guide"
-          class="logo-img"></a>
-      <a href="https://github.com/idelfrides/poc-speckit-with-claudecode-openrouter/releases" target="_blank"
+      <a href="#hero"><picture>
+        <source type="image/webp" srcset="assets/media/S3K_CC_OP_Guide_Logo_transparente.webp?v=2">
+        <img src="assets/media/S3K_CC_OP_Guide_Logo_transparente.png?v=2" alt="Logo Spec Kit Guide" width="80" height="80" class="logo-img">
+      </picture></a>
+      <a href="https://github.com/idelfrides/speckit-with-claudecode-openrouter/releases" target="_blank"
         rel="noopener noreferrer" class="version-badge version-badge--nav" data-app-version>v1.1.0</a>
     </div>
     <button class="hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false">
@@ -78,7 +103,7 @@
     <section id="hero" aria-label="Hero e Visão Geral">
       <div class="hero">
         <h1>
-          <span class="hero-kicker">Spec-Driven Development (<span style="color: #F59E0B;">SDD</span>)</span><br>
+          <span class="hero-kicker">Spec-Driven Development (<span class="hero-kicker-accent">SDD</span>)</span><br>
           <span class="texto-complementar">WORKFLOW COMPLETO DE DESENVOLVIMENTO COM</span><br>
           <!-- FEAT-24: Headlines alternantes no Hero (Headline 2 = default, badges SVG; Headline 1 = texto) -->
           <div class="hero-headlines-wrap" id="heroHeadlinesWrap">
@@ -111,7 +136,7 @@
         </h1>
         <p class="lead">Aprenda o paradigma Spec-Driven Development (SDD) e descubra por que a combinação Spec Kit +
           Claude Code reduz alucinações em código, com alternativas gratuitas no Brasil em 2026 via OpenRouter.</p>
-        <a href="#laboratorio" class="btn btn-primary">Explorar o Laboratório</a>
+        <a href="#laboratorio" class="btn btn-primary tooltip" data-tooltip="Acessar o laboratório interativo">Explorar o Laboratório</a>
       </div>
 
       <div class="section-title">
@@ -637,7 +662,7 @@ export CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY=1" data-tooltip="Copiar config
     <section id="laboratorio" aria-label="Laboratório Interativo /speckit-*">
       <div class="section-title">
         <span class="badge">P2</span>
-        <h2>Laboratório Interativo dos Comandos <span style="color: #00F0FF;">/speckit-*</span></h2>
+        <h2>Laboratório Interativo dos Comandos <span class="hero-speckit-commands">/speckit-*</span></h2>
       </div>
 
       <p>Selecione cada comando slash para ver o que acontece nos bastidores (quais arquivos <code>.md</code> são
@@ -684,7 +709,7 @@ export CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY=1" data-tooltip="Copiar config
         <span class="badge">P3</span>
         <h2>Matriz de Tecnologias, Versões e Links Oficiais</h2>
       </div>
-      <p>Apresenta as tecnologias utilizadas no desenvolvimento do <span style="color: #00F0FF; font-weight: bold;">Spec
+      <p>Apresenta as tecnologias utilizadas no desenvolvimento do <span class="hero-spec-kit">Spec
           Kit + Claude Code + OpenRouter Guide</span>, incluindo versão e link de documentação oficial de cada.</p>
       <div class="tech-filters" id="techFilters"></div>
 
@@ -696,13 +721,14 @@ export CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY=1" data-tooltip="Copiar config
   <!-- Rodapé -->
   <footer>
     <div class="footer-brand-wrap">
-      <a href="index.html" class="footer-brand">Spec Kit Guide</a>
-      <a href="https://github.com/idelfrides/poc-speckit-with-claudecode-openrouter/releases" target="_blank"
+      <a href="index.html" class="footer-brand tooltip" data-tooltip="Portal Spec Kit Guide">Spec Kit Guide</a>
+      <a href="https://github.com/idelfrides/speckit-with-claudecode-openrouter/releases" target="_blank"
         rel="noopener noreferrer" class="version-badge version-badge--footer" data-app-version>v1.1.0</a>
     </div>
     <p>Spec Kit + Claude Code + OpenRouter — Português do Brasil (pt-BR) &middot; 2026</p>
     <p class="copyright">© 2026 Idelfrides Jorge — Spec Kit Guide. Todos os direitos
       reservados.</p>
+    <hr class="footer-divider">
     <p>
       <a href="https://github.com/github/spec-kit" target="_blank" rel="noopener noreferrer">GitHub Spec Kit</a>
       &middot;
@@ -723,7 +749,7 @@ export CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY=1" data-tooltip="Copiar config
   </button>
 
   <script src="js/data.js?v=1"></script>
-  <script src="js/app.js?v=1.4.0"></script>
+  <script src="js/app.js?v=1.5.0"></script>
 </body>
 
 </html>
